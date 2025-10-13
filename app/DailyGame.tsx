@@ -1,0 +1,409 @@
+'use client'
+
+import { useState, useEffect, useMemo } from 'react'
+import { motion } from 'framer-motion'
+import Link from 'next/link'
+import GameBoard from '@/components/GameBoard'
+import HintList from '@/components/HintList'
+import LeaderboardCard from '@/components/LeaderboardCard'
+import ScoreSummary from '@/components/ScoreSummary'
+import SubscriptionPrompt from '@/components/SubscriptionPrompt'
+import type { Puzzle, PlayerProfile, LeaderboardEntry, BoardSlot } from '@/types/game'
+import { buildBoardTemplate, evaluateGuess, isGuessCorrect } from '@/lib/utils/game'
+
+interface DailyGameProps {
+  puzzle: Puzzle | null
+  profile: PlayerProfile | null
+  leaderboard: LeaderboardEntry[]
+  isAuthenticated: boolean
+}
+
+export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticated }: DailyGameProps) {
+  const [guess, setGuess] = useState('')
+  const [attemptIndex, setAttemptIndex] = useState(0)
+  const [hintsUnlocked, setHintsUnlocked] = useState<number[]>([])
+  const [points, setPoints] = useState(0)
+  const [solved, setSolved] = useState(false)
+  const [statusMessage, setStatusMessage] = useState<{ type: string; text: string } | null>(null)
+  const [rows, setRows] = useState<BoardSlot[][]>([])
+  const [sessionUlid, setSessionUlid] = useState<string | null>(null)
+  const [sessionToken, setSessionToken] = useState<string | null>(null)
+  const [startTime, setStartTime] = useState<Date | null>(null)
+
+  const maxAttempts = 2
+
+  const boardTemplate = useMemo(() => {
+    if (!puzzle) return []
+    return buildBoardTemplate(puzzle.solution, false)
+  }, [puzzle])
+
+  const solutionLetters = useMemo(() => {
+    return boardTemplate.filter((slot) => slot.type === 'letter').map((slot) => slot.solution!)
+  }, [boardTemplate])
+
+  useEffect(() => {
+    if (puzzle) {
+      initializeGame()
+    }
+  }, [puzzle])
+
+  const createEmptyRow = () => {
+    return boardTemplate.map((slot) => {
+      if (slot.type === 'space') {
+        return { type: 'space', char: '', state: 'space' } as BoardSlot
+      }
+      if (slot.type === 'visible') {
+        return { ...slot } as BoardSlot
+      }
+      return {
+        type: 'letter',
+        char: '',
+        solution: slot.solution,
+        raw: slot.raw ?? slot.solution,
+        state: 'empty',
+      } as BoardSlot
+    })
+  }
+
+  const initializeGame = async () => {
+    if (!puzzle) return
+
+    setRows(Array.from({ length: maxAttempts }, () => createEmptyRow()))
+    setAttemptIndex(0)
+    setGuess('')
+    setHintsUnlocked([])
+    setPoints(profile?.points_balance || puzzle.starting_points || 100)
+    setStatusMessage(null)
+    setSolved(false)
+
+    // Start a game session
+    try {
+      const response = await fetch('/api/game/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_token: sessionToken }),
+      })
+
+      const data = await response.json()
+
+      if (response.ok) {
+        setSessionUlid(data.session.ulid)
+        setSessionToken(data.session_token)
+        setStartTime(new Date())
+
+        // Restore session state if it exists
+        if (data.session.guesses && data.session.guesses.length > 0) {
+          // Restore guesses
+          const newRows = [...rows]
+          data.session.guesses.forEach((g: any, index: number) => {
+            if (g.guess) {
+              const evaluation = evaluateGuess(g.guess, puzzle.solution)
+              newRows[index] = evaluation
+              if (g.correct) {
+                setSolved(true)
+              }
+            }
+          })
+          setRows(newRows)
+          setAttemptIndex(data.session.guesses.length)
+        }
+
+        if (data.session.hints_unlocked) {
+          setHintsUnlocked(data.session.hints_unlocked)
+        }
+      } else if (response.status === 422) {
+        setStatusMessage({ type: 'info', text: 'You have already completed this puzzle!' })
+        setSolved(true)
+      }
+    } catch (error) {
+      console.error('Error starting game:', error)
+    }
+  }
+
+  const submitGuess = async () => {
+    if (!puzzle || !sessionUlid) return
+    if (solved || attemptIndex >= maxAttempts) return
+
+    if (!guess.trim()) {
+      setStatusMessage({ type: 'error', text: 'Enter a guess to continue.' })
+      return
+    }
+
+    try {
+      const response = await fetch(`/api/game/${sessionUlid}/guess`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ guess }),
+      })
+
+      const data = await response.json()
+
+      const evaluation = evaluateGuess(guess, puzzle.solution)
+      const newRows = [...rows]
+      newRows[attemptIndex] = evaluation
+      setRows(newRows)
+
+      const win = data.correct
+
+      if (win) {
+        setSolved(true)
+        setStatusMessage({ type: 'success', text: 'You solved it! Keep your streak going tomorrow.' })
+        
+        // Complete the game
+        if (startTime) {
+          const elapsed = Math.floor((Date.now() - startTime.getTime()) / 1000)
+          await fetch(`/api/game/${sessionUlid}/complete`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ elapsed_seconds: elapsed }),
+          })
+        }
+      } else if (data.game_over) {
+        setStatusMessage({ type: 'error', text: `Out of guesses. The answer was ${data.solution}.` })
+        setAttemptIndex(maxAttempts)
+      } else {
+        setStatusMessage({ type: 'info', text: 'Not quite. Adjust your guess and try again.' })
+        setAttemptIndex(attemptIndex + 1)
+      }
+
+      setGuess('')
+    } catch (error) {
+      console.error('Error submitting guess:', error)
+      setStatusMessage({ type: 'error', text: 'An error occurred. Please try again.' })
+    }
+  }
+
+  const handleUnlockHint = async (hintId: number) => {
+    if (!puzzle || !sessionUlid) return
+    if (hintsUnlocked.includes(hintId)) return
+
+    const hint = puzzle.hints?.find((h) => h.id === hintId)
+    if (!hint) return
+
+    if (points < hint.cost) {
+      setStatusMessage({ type: 'error', text: 'Not enough points to reveal that hint.' })
+      return
+    }
+
+    try {
+      const response = await fetch(`/api/game/${sessionUlid}/hint/${hintId}`, {
+        method: 'POST',
+      })
+
+      const data = await response.json()
+
+      if (response.ok) {
+        setPoints(points - hint.cost)
+        setHintsUnlocked(data.hints_unlocked)
+        setStatusMessage({ type: 'success', text: `${hint.label || `Hint ${hint.sequence}`} unlocked.` })
+      } else {
+        setStatusMessage({ type: 'error', text: data.error || 'Failed to unlock hint.' })
+      }
+    } catch (error) {
+      console.error('Error unlocking hint:', error)
+      setStatusMessage({ type: 'error', text: 'An error occurred. Please try again.' })
+    }
+  }
+
+  if (!puzzle) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-6">
+        <div className="text-center max-w-md">
+          <div className="text-7xl mb-6 animate-bounce">🎬</div>
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent mb-4">
+            No Puzzle Available
+          </h1>
+          <p className="text-amber-300/60">Check back later for the daily puzzle!</p>
+        </div>
+      </div>
+    )
+  }
+
+  const toneStyles = {
+    success: 'border-2 border-amber-500/40 bg-gradient-to-r from-amber-600/20 to-amber-700/10 text-amber-100 shadow-lg shadow-amber-600/20',
+    error: 'border-2 border-rose-500/40 bg-gradient-to-r from-rose-500/10 to-rose-500/5 text-rose-200 shadow-lg shadow-rose-500/10',
+    info: 'border-2 border-amber-700/40 bg-gradient-to-r from-amber-900/20 to-amber-950/10 text-amber-200 shadow-lg shadow-amber-900/10',
+  }
+
+  const statusTone = statusMessage?.type || 'info'
+  const statusClasses = toneStyles[statusTone as keyof typeof toneStyles]
+
+  const subscriptionData = profile?.subscription_tier === 'plus'
+    ? {
+        highlight: 'Thanks for being a Plus member.',
+        monthly_price: null,
+        yearly_price: null,
+        cta: null,
+        cta_route: null,
+        perks: ['Archive unlocked', 'Bonus hints applied automatically', 'Ad-free sessions active'],
+      }
+    : {
+        highlight: 'Upgrade for bonus hints, archive access, and ad-free sessions.',
+        monthly_price: '$1.99',
+        yearly_price: '$20.00',
+        cta: 'Upgrade to Cast Party Plus',
+        cta_route: isAuthenticated ? '/billing' : '/auth/register',
+        perks: [
+          'Daily streak multipliers',
+          'Three bonus hints each month',
+          'Full puzzle archive access',
+          'Ad-free experience',
+        ],
+      }
+
+  return (
+    <div className="min-h-screen text-amber-50">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <motion.header
+          className="flex flex-col gap-6 text-center lg:text-left"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
+        >
+          <div className="flex flex-col items-center gap-4 lg:flex-row lg:justify-between">
+            <div>
+              <p className="text-xs uppercase tracking-[0.4em] text-amber-600 mb-2 font-semibold">
+                Daily Challenge
+              </p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent leading-tight">
+                {puzzle.title}
+              </h1>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-amber-600/40 bg-amber-900/30 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300">
+                <span>⚡</span> {puzzle.difficulty || 'Standard'}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-amber-700/40 bg-amber-950/30 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300">
+                <span>🎭</span> {puzzle.puzzle_type}
+              </span>
+              {profile?.subscription_tier === 'plus' && (
+                <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-amber-500/40 bg-amber-600/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-200">
+                  <span>⭐</span> Plus
+                </span>
+              )}
+            </div>
+          </div>
+          {!isAuthenticated && (
+            <div className="flex flex-wrap justify-center gap-3 text-sm lg:justify-start">
+              <Link
+                href="/auth/login"
+                className="inline-flex items-center rounded-xl border-2 border-amber-800/40 bg-amber-950/30 px-5 py-2.5 font-medium text-amber-200 transition-all duration-300 hover:border-amber-700/50 hover:bg-amber-900/40 hover:text-amber-100"
+              >
+                Log in to track your streak
+              </Link>
+              <Link
+                href="/auth/register"
+                className="inline-flex items-center rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 px-5 py-2.5 font-bold text-black shadow-lg shadow-amber-500/30 transition-all duration-300 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 hover:shadow-amber-500/50 ring-1 ring-amber-400/50"
+              >
+                Create free account
+              </Link>
+            </div>
+          )}
+          <p className="mx-auto max-w-3xl text-sm leading-relaxed text-amber-200/70 lg:mx-0">
+            Keep your streak alive by solving the daily movie title within {maxAttempts} attempts. Use hints wisely to stay above the leaderboard cutoff.
+          </p>
+        </motion.header>
+
+        {statusMessage && (
+          <motion.div
+            key={`${statusTone}-${statusMessage.text}`}
+            className={`rounded-2xl px-5 py-4 text-sm font-medium ${statusClasses}`}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            {statusMessage.text}
+          </motion.div>
+        )}
+
+        <motion.main
+          className="grid gap-6 lg:grid-cols-[1.65fr,1fr]"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.1, ease: 'easeOut' }}
+        >
+          <section className="space-y-6">
+            <div className="relative overflow-hidden rounded-3xl border-2 border-amber-900/40 bg-gradient-to-br from-amber-950/30 via-amber-950/10 to-transparent p-6 sm:p-8 backdrop-blur-sm shadow-lg shadow-amber-950/20">
+              <div className="absolute top-0 right-0 w-40 h-40 bg-amber-600/10 rounded-full blur-3xl" />
+              
+              <div className="relative flex flex-col gap-6">
+                <div className="flex items-center justify-between text-xs uppercase tracking-widest font-semibold">
+                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/30 border-2 border-amber-800/40 text-amber-300">
+                    <span className="text-amber-400">📝</span> Attempt {attemptIndex + 1} / {maxAttempts}
+                  </span>
+                  {solved && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-600/20 border-2 border-amber-500/40 text-amber-200">
+                      <span>✓</span> Solved
+                    </span>
+                  )}
+                  {!solved && attemptIndex >= maxAttempts - 1 && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/20 border-2 border-rose-500/30 text-rose-300 animate-pulse">
+                      <span>⚠️</span> Final Attempt
+                    </span>
+                  )}
+                </div>
+                
+                <GameBoard rows={rows} />
+                
+                <form className="flex flex-col gap-3 sm:flex-row" onSubmit={(e) => { e.preventDefault(); submitGuess(); }}>
+                  <input
+                    value={guess}
+                    onChange={(e) => setGuess(e.target.value)}
+                    type="text"
+                    placeholder="Enter your best guess..."
+                    className="w-full rounded-xl border-2 border-amber-900/40 bg-black/40 px-5 py-3.5 text-base text-amber-100 placeholder-amber-700/50 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-amber-600/50 focus:ring-amber-700/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled={solved || attemptIndex >= maxAttempts}
+                  />
+                  <button
+                    type="submit"
+                    className="shrink-0 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 px-8 py-3.5 text-sm font-bold text-black shadow-lg shadow-amber-500/30 transition-all duration-300 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 hover:shadow-amber-500/50 disabled:from-stone-700 disabled:to-stone-800 disabled:shadow-none disabled:cursor-not-allowed disabled:opacity-50 ring-1 ring-amber-400/50"
+                    disabled={solved || attemptIndex >= maxAttempts}
+                  >
+                    Submit Guess
+                  </button>
+                </form>
+                
+                <div className="flex flex-wrap items-center gap-3 text-xs">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/30 border-2 border-amber-800/40 text-amber-300">
+                    <span className="text-amber-400">📏</span> {solutionLetters.length} letters
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/30 border-2 border-amber-800/40 text-amber-300">
+                    <span className="text-amber-400">💡</span> {hintsUnlocked.length}/{puzzle.hint_allowance} hints unlocked
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative overflow-hidden rounded-3xl border-2 border-amber-900/40 bg-gradient-to-br from-amber-950/30 via-amber-950/10 to-transparent p-6 sm:p-8 backdrop-blur-sm shadow-lg shadow-amber-950/20">
+              <div className="absolute top-0 left-0 w-32 h-32 bg-amber-600/10 rounded-full blur-3xl" />
+              
+              <div className="relative">
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="text-lg font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent">
+                    💡 Available Hints
+                  </h2>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-600/20 border-2 border-amber-500/40 text-xs font-semibold text-amber-200">
+                    <span>💰</span> {points} pts
+                  </span>
+                </div>
+                <HintList
+                  hints={puzzle.hints || []}
+                  unlocked={hintsUnlocked}
+                  remaining={points}
+                  onUnlock={handleUnlockHint}
+                />
+              </div>
+            </div>
+          </section>
+
+          <aside className="space-y-6">
+            <ScoreSummary points={points} streak={profile?.current_streak || 0} puzzle={puzzle} />
+            <LeaderboardCard entries={leaderboard} />
+            {subscriptionData.cta && <SubscriptionPrompt subscription={subscriptionData} />}
+          </aside>
+        </motion.main>
+      </div>
+    </div>
+  )
+}
+
