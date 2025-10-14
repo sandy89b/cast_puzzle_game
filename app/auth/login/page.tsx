@@ -45,10 +45,10 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-lg overflow-hidden shadow-lg shadow-amber-500/30 ring-2 ring-amber-500/40">
+            {/* <div className="w-12 h-12 rounded-lg overflow-hidden shadow-lg shadow-amber-500/30 ring-2 ring-amber-500/40">
               <img src="/logo.png" alt="Cast Party" className="w-full h-full object-cover" />
-            </div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent">
+            </div> */}
+            <h1 className="text-5xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent">
               Cast Party
             </h1>
           </div>

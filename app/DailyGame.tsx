@@ -255,7 +255,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
         monthly_price: '$1.99',
         yearly_price: '$20.00',
         cta: 'Upgrade to Cast Party Plus',
-        cta_route: isAuthenticated ? '/billing' : '/auth/register',
+        cta_route: isAuthenticated ? '/subscription' : '/auth/register',
         perks: [
           'Daily streak multipliers',
           'Three bonus hints each month',
@@ -285,10 +285,10 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
               </div>
               <div>
                 <p className="text-xs uppercase tracking-[0.4em] text-amber-600 mb-2 font-semibold">
-                  Daily Challenge
+                  "1990s Movie" or "2002-2008 TV Show"
                 </p>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent leading-tight">
-                  {puzzle.title}
+                  Daily Movie Title Puzzle
                 </h1>
               </div>
             </div>
