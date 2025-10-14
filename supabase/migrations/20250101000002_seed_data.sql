@@ -5,23 +5,23 @@ INSERT INTO scoring_profiles (name, slug, base_points, hint_costs, speed_bonus, 
   'Free Tier',
   'free-tier',
   100,
-  '{"1": 15, "2": 20, "3": 25}'::JSONB,
-  '{"under_30": {"window_seconds": 30, "bonus_points": 25}, "under_60": {"window_seconds": 60, "bonus_points": 15}}'::JSONB,
+  '{"1": 5, "2": 10, "3": 15}'::JSONB,
+  '{"under_30": {"window_seconds": 30, "bonus_points": 10}, "under_60": {"window_seconds": 60, "bonus_points": 10}}'::JSONB,
   NULL,
   TRUE,
-  NULL
+  '{"description": "Standard scoring for free tier users"}'::JSONB
 );
 
 -- Plus tier scoring profile
 INSERT INTO scoring_profiles (name, slug, base_points, hint_costs, speed_bonus, streak_bonus, is_default, metadata) VALUES (
   'Plus Tier',
   'plus-tier',
-  100,
-  '{"1": 10, "2": 15, "3": 20}'::JSONB,
-  '{"under_30": {"window_seconds": 30, "bonus_points": 30}, "under_60": {"window_seconds": 60, "bonus_points": 20}}'::JSONB,
+  125,
+  '{"1": 5, "2": 10, "3": 15}'::JSONB,
+  '{"under_30": {"window_seconds": 30, "bonus_points": 10}, "under_60": {"window_seconds": 60, "bonus_points": 10}}'::JSONB,
   '{"daily_increment": 1, "cap": 50}'::JSONB,
   FALSE,
-  '{"description": "Enhanced scoring for Plus subscribers with streak bonuses"}'::JSONB
+  '{"description": "Enhanced scoring for Plus subscribers with streak bonuses and higher starting points"}'::JSONB
 );
 
 -- Insert sample puzzles
@@ -43,22 +43,22 @@ INSERT INTO puzzle_hints (puzzle_id, sequence, label, body, cost) VALUES
   (
     (SELECT id FROM puzzles WHERE title = 'Classic Mystery Thriller'),
     1,
-    'Genre Hint',
+    'Hint 1',
     'This 1995 neo-noir mystery thriller was directed by Bryan Singer.',
-    15
+    5
   ),
   (
     (SELECT id FROM puzzles WHERE title = 'Classic Mystery Thriller'),
     2,
-    'Cast Hint',
+    'Hint 2',
     'Stars Kevin Spacey, Gabriel Byrne, and Benicio del Toro.',
-    20
+    10
   ),
   (
     (SELECT id FROM puzzles WHERE title = 'Classic Mystery Thriller'),
     3,
-    'Plot Hint',
+    'Hint 3',
     'The film revolves around a heist gone wrong and the mysterious crime lord Keyser Söze.',
-    25
+    15
   );
 

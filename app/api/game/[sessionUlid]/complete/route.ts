@@ -9,7 +9,7 @@ export async function POST(
   try {
     const { sessionUlid } = await params
     const body = await request.json()
-    const { elapsed_seconds } = body
+    const { elapsed_seconds, correct_on_first_guess } = body
 
     if (typeof elapsed_seconds !== 'number' || elapsed_seconds < 0) {
       return NextResponse.json(
@@ -17,6 +17,8 @@ export async function POST(
         { status: 400 }
       )
     }
+
+    const correctOnFirstGuess = correct_on_first_guess === true
 
     const supabase = await createServerSupabaseClient()
 
@@ -82,7 +84,8 @@ export async function POST(
       hintsUsedCount,
       wrongGuessCount,
       streakDays,
-      subscriptionTier
+      subscriptionTier,
+      correctOnFirstGuess
     )
 
     // Update session

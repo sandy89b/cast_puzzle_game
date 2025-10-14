@@ -1,3 +1,29 @@
+/**
+ * Cast Party Game - Core Game Logic Utilities
+ * 
+ * This module contains the core game mechanics for the daily movie title puzzle game.
+ * 
+ * GAME RULES:
+ * - Players have 2 attempts to guess the movie title
+ * - Starting points: 125 for Plus subscribers, 100 for Free users
+ * - Each wrong guess deducts 5 points
+ * - Hints cost: 5, 10, and 15 points respectively
+ * - Bonuses:
+ *   - +10 points for correct guess on first attempt
+ *   - +10 points for solving in under 30 seconds
+ *   - Streak bonuses for Plus subscribers
+ * 
+ * TITLE MASKING:
+ * - All letters (A-Z) are hidden
+ * - Spaces, punctuation, and numbers remain visible
+ * - Example: "Back to the Future" → "_ _ _ _   _ _   _ _ _   _ _ _ _ _ _"
+ * 
+ * GUESS EVALUATION:
+ * - Guesses are normalized (uppercase, no punctuation)
+ * - Each letter is compared position by position
+ * - States: correct (exact match), present (letter exists), absent (wrong letter)
+ */
+
 import type { BoardSlot, TileState } from '@/types/game'
 
 export function generateULID(): string {

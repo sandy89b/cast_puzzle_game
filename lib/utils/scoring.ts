@@ -16,23 +16,31 @@ export class ScoreCalculator {
     hintsUsed: number,
     wrongGuesses: number,
     streakDays: number,
-    subscriptionTier: string
+    subscriptionTier: string,
+    correctOnFirstGuess: boolean = false
   ): ScoreCalculation {
     const base = scoringProfile.base_points
     const hintPenalty = this.calculateHintPenalty(scoringProfile.hint_costs, hintsUsed)
     const wrongGuessPenalty = this.calculateWrongGuessPenalty(subscriptionTier, wrongGuesses)
-    const speedBonus = this.calculateSpeedBonus(scoringProfile.speed_bonus, elapsedSeconds)
+    
+    // Speed bonus: +10 if solved in under 30 seconds
+    const speedBonus = elapsedSeconds <= 30 ? 10 : 0
+    
+    // First guess bonus: +10 if correct on first guess
+    const firstGuessBonus = correctOnFirstGuess ? 10 : 0
+    
+    // Streak bonus (Plus members only)
     const streakBonus = subscriptionTier === 'plus' 
       ? this.calculateStreakBonus(scoringProfile.streak_bonus, streakDays)
       : 0
 
-    const total = Math.max(0, base - hintPenalty - wrongGuessPenalty + speedBonus + streakBonus)
+    const total = Math.max(0, base - hintPenalty - wrongGuessPenalty + speedBonus + firstGuessBonus + streakBonus)
 
     return {
       base,
       hint_penalty: hintPenalty,
       wrong_guess_penalty: wrongGuessPenalty,
-      speed_bonus: speedBonus,
+      speed_bonus: speedBonus + firstGuessBonus, // Combine both bonuses in speed_bonus field
       streak_bonus: streakBonus,
       total,
     }
@@ -52,17 +60,8 @@ export class ScoreCalculator {
   }
 
   private calculateWrongGuessPenalty(tier: string, wrongGuessCount: number): number {
-    if (wrongGuessCount === 0) return 0
-
-    if (tier === 'plus') {
-      let penalty = 25
-      if (wrongGuessCount > 1) {
-        penalty += 20
-      }
-      return penalty
-    }
-
-    return wrongGuessCount * 25
+    // Each wrong guess deducts 5 points (regardless of tier)
+    return wrongGuessCount * 5
   }
 
   private calculateSpeedBonus(

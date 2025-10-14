@@ -6,9 +6,12 @@ interface ScoreSummaryProps {
   points: number
   streak: number
   puzzle: Puzzle
+  subscriptionTier?: string
 }
 
-export default function ScoreSummary({ points, streak, puzzle }: ScoreSummaryProps) {
+export default function ScoreSummary({ points, streak, puzzle, subscriptionTier = 'free' }: ScoreSummaryProps) {
+  const startingPoints = subscriptionTier === 'plus' ? 125 : 100
+
   return (
     <div className="relative overflow-hidden bg-gradient-to-br from-amber-950/30 via-amber-950/10 to-transparent border-2 border-amber-900/40 rounded-3xl p-6 backdrop-blur-sm shadow-lg shadow-amber-950/20">
       <div className="absolute top-0 left-0 w-32 h-32 bg-amber-600/10 rounded-full blur-3xl" />
@@ -45,7 +48,7 @@ export default function ScoreSummary({ points, streak, puzzle }: ScoreSummaryPro
 
           <div className="p-4 rounded-2xl bg-amber-950/20 border-2 border-amber-900/30 hover:border-amber-800/40 transition-all duration-300">
             <p className="text-xs text-amber-400 uppercase tracking-widest mb-2 font-semibold">Starting Points</p>
-            <p className="text-xl font-bold text-amber-200">{puzzle.starting_points}</p>
+            <p className="text-xl font-bold text-amber-200">{startingPoints}</p>
           </div>
         </div>
       </div>

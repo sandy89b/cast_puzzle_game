@@ -5,7 +5,6 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import GameBoard from '@/components/GameBoard'
 import HintList from '@/components/HintList'
-import LeaderboardCard from '@/components/LeaderboardCard'
 import ScoreSummary from '@/components/ScoreSummary'
 import SubscriptionPrompt from '@/components/SubscriptionPrompt'
 import type { Puzzle, PlayerProfile, LeaderboardEntry, BoardSlot } from '@/types/game'
@@ -29,6 +28,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
   const [sessionUlid, setSessionUlid] = useState<string | null>(null)
   const [sessionToken, setSessionToken] = useState<string | null>(null)
   const [startTime, setStartTime] = useState<Date | null>(null)
+  const [gameStarted, setGameStarted] = useState(false)
 
   const maxAttempts = 2
 
@@ -43,7 +43,17 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
 
   useEffect(() => {
     if (puzzle) {
-      initializeGame()
+      // Initialize game state but don't start automatically
+      const tier = profile?.subscription_tier || 'free'
+      const startingPoints = tier === 'plus' ? 125 : 100
+      setPoints(startingPoints)
+      setRows(Array.from({ length: maxAttempts }, () => createEmptyRow()))
+      setAttemptIndex(0)
+      setGuess('')
+      setHintsUnlocked([])
+      setStatusMessage(null)
+      setSolved(false)
+      setGameStarted(false)
     }
   }, [puzzle])
 
@@ -65,16 +75,11 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
     })
   }
 
-  const initializeGame = async () => {
+  const startGame = async () => {
     if (!puzzle) return
 
-    setRows(Array.from({ length: maxAttempts }, () => createEmptyRow()))
-    setAttemptIndex(0)
-    setGuess('')
-    setHintsUnlocked([])
-    setPoints(profile?.points_balance || puzzle.starting_points || 100)
-    setStatusMessage(null)
-    setSolved(false)
+    setGameStarted(true)
+    setStartTime(new Date())
 
     // Start a game session
     try {
@@ -89,7 +94,6 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
       if (response.ok) {
         setSessionUlid(data.session.ulid)
         setSessionToken(data.session_token)
-        setStartTime(new Date())
 
         // Restore session state if it exists
         if (data.session.guesses && data.session.guesses.length > 0) {
@@ -152,17 +156,23 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
         // Complete the game
         if (startTime) {
           const elapsed = Math.floor((Date.now() - startTime.getTime()) / 1000)
+          const correctOnFirstGuess = attemptIndex === 0
           await fetch(`/api/game/${sessionUlid}/complete`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ elapsed_seconds: elapsed }),
+            body: JSON.stringify({ 
+              elapsed_seconds: elapsed,
+              correct_on_first_guess: correctOnFirstGuess
+            }),
           })
         }
       } else if (data.game_over) {
         setStatusMessage({ type: 'error', text: `Out of guesses. The answer was ${data.solution}.` })
         setAttemptIndex(maxAttempts)
       } else {
-        setStatusMessage({ type: 'info', text: 'Not quite. Adjust your guess and try again.' })
+        // Deduct 5 points for wrong guess
+        setPoints(points - 5)
+        setStatusMessage({ type: 'info', text: 'Not quite. Adjust your guess and try again. (-5 points)' })
         setAttemptIndex(attemptIndex + 1)
       }
 
@@ -195,7 +205,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
       if (response.ok) {
         setPoints(points - hint.cost)
         setHintsUnlocked(data.hints_unlocked)
-        setStatusMessage({ type: 'success', text: `${hint.label || `Hint ${hint.sequence}`} unlocked.` })
+        setStatusMessage({ type: 'success', text: `${hint.label || `Hint ${hint.sequence}`} unlocked. (-${hint.cost} points)` })
       } else {
         setStatusMessage({ type: 'error', text: data.error || 'Failed to unlock hint.' })
       }
@@ -251,6 +261,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
         ],
       }
 
+
   return (
     <div className="min-h-screen text-amber-50">
       <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
@@ -261,13 +272,22 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
           <div className="flex flex-col items-center gap-4 lg:flex-row lg:justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-[0.4em] text-amber-600 mb-2 font-semibold">
-                Daily Challenge
-              </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent leading-tight">
-                {puzzle.title}
-              </h1>
+            <div className="flex items-center gap-6">
+              <div className="w-28 h-28 rounded-xl overflow-hidden shadow-lg shadow-amber-500/30 ring-2 ring-amber-500/40">
+                <img 
+                  src="/logo.png" 
+                  alt="Cast Party" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-[0.4em] text-amber-600 mb-2 font-semibold">
+                  Daily Challenge
+                </p>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent leading-tight">
+                  {puzzle.title}
+                </h1>
+              </div>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-amber-600/40 bg-amber-900/30 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300">
@@ -299,7 +319,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
               </Link>
             </div>
           )}
-          <p className="mx-auto max-w-3xl text-sm leading-relaxed text-amber-200/70 lg:mx-0">
+          <p className="mx-auto max-w-3xl text-sm leading-relaxed text-amber-200/70 lg:mx-0 whitespace-nowrap">
             Keep your streak alive by solving the daily movie title within {maxAttempts} attempts. Use hints wisely to stay above the leaderboard cutoff.
           </p>
         </motion.header>
@@ -327,78 +347,131 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
               <div className="absolute top-0 right-0 w-40 h-40 bg-amber-600/10 rounded-full blur-3xl" />
               
               <div className="relative flex flex-col gap-6">
-                <div className="flex items-center justify-between text-xs uppercase tracking-widest font-semibold">
-                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/30 border-2 border-amber-800/40 text-amber-300">
-                    <span className="text-amber-400">📝</span> Attempt {attemptIndex + 1} / {maxAttempts}
-                  </span>
-                  {solved && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-600/20 border-2 border-amber-500/40 text-amber-200">
-                      <span>✓</span> Solved
-                    </span>
-                  )}
-                  {!solved && attemptIndex >= maxAttempts - 1 && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/20 border-2 border-rose-500/30 text-rose-300 animate-pulse">
-                      <span>⚠️</span> Final Attempt
-                    </span>
-                  )}
-                </div>
-                
-                <GameBoard rows={rows} />
-                
-                <form className="flex flex-col gap-3 sm:flex-row" onSubmit={(e) => { e.preventDefault(); submitGuess(); }}>
-                  <input
-                    value={guess}
-                    onChange={(e) => setGuess(e.target.value)}
-                    type="text"
-                    placeholder="Enter your best guess..."
-                    className="w-full rounded-xl border-2 border-amber-900/40 bg-black/40 px-5 py-3.5 text-base text-amber-100 placeholder-amber-700/50 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-amber-600/50 focus:ring-amber-700/20 disabled:opacity-50 disabled:cursor-not-allowed"
-                    disabled={solved || attemptIndex >= maxAttempts}
-                  />
-                  <button
-                    type="submit"
-                    className="shrink-0 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 px-8 py-3.5 text-sm font-bold text-black shadow-lg shadow-amber-500/30 transition-all duration-300 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 hover:shadow-amber-500/50 disabled:from-stone-700 disabled:to-stone-800 disabled:shadow-none disabled:cursor-not-allowed disabled:opacity-50 ring-1 ring-amber-400/50"
-                    disabled={solved || attemptIndex >= maxAttempts}
-                  >
-                    Submit Guess
-                  </button>
-                </form>
-                
-                <div className="flex flex-wrap items-center gap-3 text-xs">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/30 border-2 border-amber-800/40 text-amber-300">
-                    <span className="text-amber-400">📏</span> {solutionLetters.length} letters
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/30 border-2 border-amber-800/40 text-amber-300">
-                    <span className="text-amber-400">💡</span> {hintsUnlocked.length}/{puzzle.hint_allowance} hints unlocked
-                  </span>
-                </div>
+                {!gameStarted ? (
+                  // Start Game Section
+                  <div className="text-center py-12">
+                    <div className="mb-8">
+                      <div className="w-24 h-24 mx-auto mb-6 rounded-2xl overflow-hidden shadow-lg shadow-amber-500/30 ring-2 ring-amber-500/40">
+                        <img 
+                          src="/logo.png" 
+                          alt="Cast Party" 
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <h2 className="text-3xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent mb-4">
+                        Ready to Play?
+                      </h2>
+                      <p className="text-amber-200/70 mb-8 max-w-md mx-auto">
+                        You have {maxAttempts} attempts to guess the movie title. Use hints wisely to maximize your score!
+                      </p>
+                    </div>
+                    
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-amber-300 mb-1">{points}</div>
+                        <div className="text-xs text-amber-400 uppercase tracking-wider">Starting Points</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-amber-300 mb-1">{maxAttempts}</div>
+                        <div className="text-xs text-amber-400 uppercase tracking-wider">Attempts</div>
+                      </div>
+                      <div className="text-center">
+                        <div className="text-2xl font-bold text-amber-300 mb-1">{puzzle.hint_allowance}</div>
+                        <div className="text-xs text-amber-400 uppercase tracking-wider">Hints Available</div>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={startGame}
+                      className="inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 px-12 py-4 text-lg font-bold text-black shadow-lg shadow-amber-500/30 transition-all duration-300 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 hover:shadow-amber-500/50 hover:scale-105 ring-1 ring-amber-400/50"
+                    >
+                      <span className="text-2xl">🎬</span>
+                      Start Game
+                    </button>
+                  </div>
+                ) : (
+                  // Game Board Section
+                  <>
+                    <div className="flex items-center justify-between text-xs uppercase tracking-widest font-semibold">
+                      <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/30 border-2 border-amber-800/40 text-amber-300">
+                        <span className="text-amber-400">📝</span> Attempt {attemptIndex + 1} / {maxAttempts}
+                      </span>
+                      {solved && (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-600/20 border-2 border-amber-500/40 text-amber-200">
+                          <span>✓</span> Solved
+                        </span>
+                      )}
+                      {!solved && attemptIndex >= maxAttempts - 1 && (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-500/20 border-2 border-rose-500/30 text-rose-300 animate-pulse">
+                          <span>⚠️</span> Final Attempt
+                        </span>
+                      )}
+                    </div>
+                    
+                    <GameBoard rows={rows} />
+                    
+                    <form className="flex flex-col gap-3 sm:flex-row" onSubmit={(e) => { e.preventDefault(); submitGuess(); }}>
+                      <input
+                        value={guess}
+                        onChange={(e) => setGuess(e.target.value)}
+                        type="text"
+                        placeholder="Enter your best guess..."
+                        className="w-full rounded-xl border-2 border-amber-900/40 bg-black/40 px-5 py-3.5 text-base text-amber-100 placeholder-amber-700/50 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-amber-600/50 focus:ring-amber-700/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                        disabled={solved || attemptIndex >= maxAttempts}
+                      />
+                      <button
+                        type="submit"
+                        className="shrink-0 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 px-8 py-3.5 text-sm font-bold text-black shadow-lg shadow-amber-500/30 transition-all duration-300 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 hover:shadow-amber-500/50 disabled:from-stone-700 disabled:to-stone-800 disabled:shadow-none disabled:cursor-not-allowed disabled:opacity-50 ring-1 ring-amber-400/50"
+                        disabled={solved || attemptIndex >= maxAttempts}
+                      >
+                        Submit Guess
+                      </button>
+                    </form>
+                    
+                    <div className="flex flex-wrap items-center gap-3 text-xs">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/30 border-2 border-amber-800/40 text-amber-300">
+                        <span className="text-amber-400">📏</span> {solutionLetters.length} letters
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-950/30 border-2 border-amber-800/40 text-amber-300">
+                        <span className="text-amber-400">💡</span> {hintsUnlocked.length}/{puzzle.hint_allowance} hints unlocked
+                      </span>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-3xl border-2 border-amber-900/40 bg-gradient-to-br from-amber-950/30 via-amber-950/10 to-transparent p-6 sm:p-8 backdrop-blur-sm shadow-lg shadow-amber-950/20">
-              <div className="absolute top-0 left-0 w-32 h-32 bg-amber-600/10 rounded-full blur-3xl" />
-              
-              <div className="relative">
-                <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-lg font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent">
-                    💡 Available Hints
-                  </h2>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-600/20 border-2 border-amber-500/40 text-xs font-semibold text-amber-200">
-                    <span>💰</span> {points} pts
-                  </span>
+            {gameStarted && (
+              <div className="relative overflow-hidden rounded-3xl border-2 border-amber-900/40 bg-gradient-to-br from-amber-950/30 via-amber-950/10 to-transparent p-6 sm:p-8 backdrop-blur-sm shadow-lg shadow-amber-950/20">
+                <div className="absolute top-0 left-0 w-32 h-32 bg-amber-600/10 rounded-full blur-3xl" />
+                
+                <div className="relative">
+                  <div className="flex items-center justify-between mb-6">
+                    <h2 className="text-lg font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent">
+                      💡 Available Hints
+                    </h2>
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-600/20 border-2 border-amber-500/40 text-xs font-semibold text-amber-200">
+                      <span>💰</span> {points} pts
+                    </span>
+                  </div>
+                  <HintList
+                    hints={puzzle.hints || []}
+                    unlocked={hintsUnlocked}
+                    remaining={points}
+                    onUnlock={handleUnlockHint}
+                  />
                 </div>
-                <HintList
-                  hints={puzzle.hints || []}
-                  unlocked={hintsUnlocked}
-                  remaining={points}
-                  onUnlock={handleUnlockHint}
-                />
               </div>
-            </div>
+            )}
           </section>
 
           <aside className="space-y-6">
-            <ScoreSummary points={points} streak={profile?.current_streak || 0} puzzle={puzzle} />
-            <LeaderboardCard entries={leaderboard} />
+            <ScoreSummary 
+              points={points} 
+              streak={profile?.current_streak || 0} 
+              puzzle={puzzle}
+              subscriptionTier={profile?.subscription_tier || 'free'}
+            />
             {subscriptionData.cta && <SubscriptionPrompt subscription={subscriptionData} />}
           </aside>
         </motion.main>

@@ -45,13 +45,6 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-lg overflow-hidden shadow-lg shadow-amber-500/30 group-hover:shadow-amber-500/60 transition-all duration-300 ring-2 ring-amber-500/40 group-hover:ring-amber-400/60">
-              <img 
-                src="/logo.png" 
-                alt="Cast Party" 
-                className="w-full h-full object-cover"
-              />
-            </div>
             <span className="text-xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent">
               Cast Party
             </span>
@@ -67,6 +60,18 @@ export default function Navigation() {
                   className="hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium text-amber-200 hover:text-amber-100 transition-colors rounded-lg hover:bg-amber-900/30"
                 >
                   Dashboard
+                </Link>
+                <Link
+                  href="/subscription"
+                  className="inline-flex items-center px-4 py-2 text-sm font-medium text-amber-200 hover:text-amber-100 transition-colors rounded-lg hover:bg-amber-900/30"
+                >
+                  Subscription
+                </Link>
+                <Link
+                  href="/ranking"
+                  className="inline-flex items-center px-4 py-2 text-sm font-medium text-amber-200 hover:text-amber-100 transition-colors rounded-lg hover:bg-amber-900/30"
+                >
+                  Ranking
                 </Link>
                 <Link
                   href="/profile"
