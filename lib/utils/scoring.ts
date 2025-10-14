@@ -50,11 +50,12 @@ export class ScoreCalculator {
     hintCosts: Record<string, number> | null,
     hintsUsed: number
   ): number {
-    if (!hintCosts) return 0
-    
+    // Use fixed hint costs: Hint 1 = -5, Hint 2 = -10, Hint 3 = -15
     let penalty = 0
     for (let i = 1; i <= hintsUsed; i++) {
-      penalty += hintCosts[i.toString()] || 0
+      if (i === 1) penalty += 5
+      else if (i === 2) penalty += 10
+      else if (i === 3) penalty += 15
     }
     return penalty
   }

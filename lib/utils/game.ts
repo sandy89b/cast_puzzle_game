@@ -7,7 +7,7 @@
  * - Players have 2 attempts to guess the movie title
  * - Starting points: 125 for Plus subscribers, 100 for Free users
  * - Each wrong guess deducts 5 points
- * - Hints cost: 5, 10, and 15 points respectively
+ * - Hints cost: Hint 1 = -5, Hint 2 = -10, Hint 3 = -15 points
  * - Bonuses:
  *   - +10 points for correct guess on first attempt
  *   - +10 points for solving in under 30 seconds

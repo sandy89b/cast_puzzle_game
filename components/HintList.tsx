@@ -24,7 +24,9 @@ export default function HintList({ hints, unlocked, remaining, onUnlock }: HintL
     <div className="space-y-3">
       {hints.map((hint, index) => {
         const isUnlocked = unlocked.includes(hint.id)
-        const canAfford = remaining >= hint.cost
+        // Calculate hint cost based on sequence: Hint 1 = -5, Hint 2 = -10, Hint 3 = -15
+        const hintCost = hint.sequence === 1 ? 5 : hint.sequence === 2 ? 10 : 15
+        const canAfford = remaining >= hintCost
 
         return (
           <motion.div
@@ -53,7 +55,7 @@ export default function HintList({ hints, unlocked, remaining, onUnlock }: HintL
                   </span>
                   {!isUnlocked && (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-amber-500/20 text-amber-300 rounded-full border border-amber-500/40">
-                      <span className="text-amber-300">💰</span> {hint.cost}
+                      <span className="text-amber-300">💰</span> {hintCost}
                     </span>
                   )}
                 </div>
@@ -63,7 +65,7 @@ export default function HintList({ hints, unlocked, remaining, onUnlock }: HintL
                   </p>
                 ) : (
                   <p className="text-sm text-amber-300/60 italic">
-                    Spend {hint.cost} points to reveal this hint
+                    Spend {hintCost} points to reveal this hint
                   </p>
                 )}
               </div>

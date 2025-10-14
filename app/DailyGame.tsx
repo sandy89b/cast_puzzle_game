@@ -190,7 +190,10 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
     const hint = puzzle.hints?.find((h) => h.id === hintId)
     if (!hint) return
 
-    if (points < hint.cost) {
+    // Calculate hint cost based on sequence: Hint 1 = -5, Hint 2 = -10, Hint 3 = -15
+    const hintCost = hint.sequence === 1 ? 5 : hint.sequence === 2 ? 10 : 15
+
+    if (points < hintCost) {
       setStatusMessage({ type: 'error', text: 'Not enough points to reveal that hint.' })
       return
     }
@@ -203,9 +206,9 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
       const data = await response.json()
 
       if (response.ok) {
-        setPoints(points - hint.cost)
+        setPoints(points - hintCost)
         setHintsUnlocked(data.hints_unlocked)
-        setStatusMessage({ type: 'success', text: `${hint.label || `Hint ${hint.sequence}`} unlocked. (-${hint.cost} points)` })
+        setStatusMessage({ type: 'success', text: `${hint.label || `Hint ${hint.sequence}`} unlocked. (-${hintCost} points)` })
       } else {
         setStatusMessage({ type: 'error', text: data.error || 'Failed to unlock hint.' })
       }
