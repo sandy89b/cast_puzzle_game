@@ -43,8 +43,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Update user profile with subscription info
-        await supabase
-          .from('player_profiles')
+        await (supabase.from('player_profiles') as any)
           .update({
             subscription_tier: 'plus',
             subscription_status: 'active',
@@ -65,7 +64,7 @@ export async function POST(request: NextRequest) {
           .from('player_profiles')
           .select('user_id')
           .eq('stripe_customer_id', customerId)
-          .single()
+          .single() as { data: { user_id: string } | null }
 
         if (!profile) {
           console.error('No profile found for customer:', customerId)
@@ -79,8 +78,7 @@ export async function POST(request: NextRequest) {
           ? 'past_due' 
           : 'canceled'
 
-        await supabase
-          .from('player_profiles')
+        await (supabase.from('player_profiles') as any)
           .update({
             subscription_status: status,
             subscription_tier: status === 'active' ? 'plus' : 'free',
@@ -100,7 +98,7 @@ export async function POST(request: NextRequest) {
           .from('player_profiles')
           .select('user_id')
           .eq('stripe_customer_id', customerId)
-          .single()
+          .single() as { data: { user_id: string } | null }
 
         if (!profile) {
           console.error('No profile found for customer:', customerId)
@@ -108,8 +106,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Downgrade to free tier
-        await supabase
-          .from('player_profiles')
+        await (supabase.from('player_profiles') as any)
           .update({
             subscription_tier: 'free',
             subscription_status: 'canceled',
@@ -130,7 +127,7 @@ export async function POST(request: NextRequest) {
           .from('player_profiles')
           .select('user_id')
           .eq('stripe_customer_id', customerId)
-          .single()
+          .single() as { data: { user_id: string } | null }
 
         if (!profile) {
           console.error('No profile found for customer:', customerId)
@@ -138,8 +135,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Mark subscription as past due
-        await supabase
-          .from('player_profiles')
+        await (supabase.from('player_profiles') as any)
           .update({
             subscription_status: 'past_due',
           })

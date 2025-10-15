@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
       .from('player_profiles')
       .select('stripe_customer_id')
       .eq('user_id', user.id)
-      .single()
+      .single() as { data: { stripe_customer_id: string | null } | null }
 
     let customerId = profile?.stripe_customer_id
 
@@ -46,8 +46,7 @@ export async function POST(request: NextRequest) {
       customerId = customer.id
 
       // Update profile with customer ID
-      await supabase
-        .from('player_profiles')
+      await (supabase.from('player_profiles') as any)
         .update({ stripe_customer_id: customerId })
         .eq('user_id', user.id)
     }

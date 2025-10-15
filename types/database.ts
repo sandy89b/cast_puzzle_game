@@ -42,6 +42,9 @@ export interface Database {
           monthly_score: number
           lifetime_score: number
           subscription_tier: string
+          subscription_status: string | null
+          stripe_customer_id: string | null
+          stripe_subscription_id: string | null
           last_puzzle_completed_date: string | null
           metadata: Json | null
           created_at: string
@@ -56,6 +59,9 @@ export interface Database {
           monthly_score?: number
           lifetime_score?: number
           subscription_tier?: string
+          subscription_status?: string | null
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
           last_puzzle_completed_date?: string | null
           metadata?: Json | null
           created_at?: string
@@ -70,6 +76,9 @@ export interface Database {
           monthly_score?: number
           lifetime_score?: number
           subscription_tier?: string
+          subscription_status?: string | null
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
           last_puzzle_completed_date?: string | null
           metadata?: Json | null
           created_at?: string

@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
       .from('player_profiles')
       .select('stripe_customer_id')
       .eq('user_id', user.id)
-      .single()
+      .single() as { data: { stripe_customer_id: string | null } | null }
 
     if (!profile?.stripe_customer_id) {
       return NextResponse.json(
