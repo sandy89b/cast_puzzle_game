@@ -2,12 +2,16 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
+import { loadStripe } from '@stripe/stripe-js'
 import Link from 'next/link'
+
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '')
 
 interface Profile {
   id: number
   user_id: string
   subscription_tier: string
+  subscription_status?: string
   points_balance: number
   current_streak: number
   longest_streak: number
@@ -19,6 +23,8 @@ export default function DashboardPage() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<'monthly' | 'yearly'>('monthly')
+  const [processingCheckout, setProcessingCheckout] = useState(false)
+  const [processingPortal, setProcessingPortal] = useState(false)
   const supabase = createClient()
 
   useEffect(() => {
@@ -37,6 +43,60 @@ export default function DashboardPage() {
 
     getProfile()
   }, [supabase])
+
+  const handleCheckout = async (billingPeriod: 'monthly' | 'yearly') => {
+    setProcessingCheckout(true)
+    try {
+      const priceId = billingPeriod === 'monthly' 
+        ? process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PRICE_ID 
+        : process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID
+
+      const response = await fetch('/api/stripe/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ priceId, billingPeriod }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to create checkout session')
+      }
+
+      if (data.url) {
+        window.location.href = data.url
+      }
+    } catch (error) {
+      console.error('Checkout error:', error)
+      alert('Failed to start checkout. Please try again.')
+    } finally {
+      setProcessingCheckout(false)
+    }
+  }
+
+  const handleManageSubscription = async () => {
+    setProcessingPortal(true)
+    try {
+      const response = await fetch('/api/stripe/portal', {
+        method: 'POST',
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to access billing portal')
+      }
+
+      if (data.url) {
+        window.location.href = data.url
+      }
+    } catch (error) {
+      console.error('Portal error:', error)
+      alert('Failed to access billing portal. Please try again.')
+    } finally {
+      setProcessingPortal(false)
+    }
+  }
 
   if (loading) {
     return (
@@ -150,6 +210,13 @@ export default function DashboardPage() {
                       Enjoy all premium features!
                     </p>
                   </div>
+                  <button
+                    onClick={handleManageSubscription}
+                    disabled={processingPortal}
+                    className="w-full bg-amber-950/30 border-2 border-amber-800/40 hover:border-amber-700/50 text-amber-200 font-semibold py-2 px-4 rounded-lg transition-all duration-300 text-sm disabled:opacity-50"
+                  >
+                    {processingPortal ? 'Loading...' : '⚙️ Manage Subscription'}
+                  </button>
                 </div>
               ) : (
                 <div className="space-y-6">
@@ -189,12 +256,13 @@ export default function DashboardPage() {
                         </span>
                         <span className="text-amber-300/60">/month</span>
                       </div>
-                      <Link
-                        href="/subscription"
-                        className="inline-block w-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 text-black font-bold py-2 px-4 rounded-lg shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-300 ring-1 ring-amber-400/50 text-sm"
+                      <button
+                        onClick={() => handleCheckout('monthly')}
+                        disabled={processingCheckout}
+                        className="w-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 text-black font-bold py-2 px-4 rounded-lg shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-300 ring-1 ring-amber-400/50 text-sm disabled:opacity-50"
                       >
-                        Subscribe Monthly
-                      </Link>
+                        {processingCheckout ? 'Processing...' : 'Subscribe Monthly'}
+                      </button>
                     </div>
                   ) : (
                     <div className="text-center p-6 rounded-xl bg-amber-950/20 border-2 border-amber-900/30">
@@ -210,12 +278,13 @@ export default function DashboardPage() {
                         </span>
                         <span className="text-amber-300/60">/year</span>
                       </div>
-                      <Link
-                        href="/subscription"
-                        className="inline-block w-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 text-black font-bold py-2 px-4 rounded-lg shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-300 ring-1 ring-amber-400/50 text-sm"
+                      <button
+                        onClick={() => handleCheckout('yearly')}
+                        disabled={processingCheckout}
+                        className="w-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 text-black font-bold py-2 px-4 rounded-lg shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-300 ring-1 ring-amber-400/50 text-sm disabled:opacity-50"
                       >
-                        Subscribe Yearly
-                      </Link>
+                        {processingCheckout ? 'Processing...' : 'Subscribe Yearly'}
+                      </button>
                     </div>
                   )}
 
