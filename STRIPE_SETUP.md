@@ -63,6 +63,7 @@ Create a `.env.local` file in your project root and add:
 # Supabase Configuration
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 
 # Stripe Configuration
 STRIPE_SECRET_KEY=sk_test_your_stripe_secret_key
@@ -76,6 +77,8 @@ NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID=price_your_yearly_price_id
 # App Configuration
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
+
+**Important:** The `SUPABASE_SERVICE_ROLE_KEY` is required for webhooks to bypass RLS policies and update user profiles. You can find this in your Supabase project settings under API.
 
 Replace the placeholder values with your actual keys from steps 1-3.
 

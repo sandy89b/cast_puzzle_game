@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { stripe } from '@/lib/stripe/config'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createServiceRoleClient } from '@/lib/supabase/server'
 import Stripe from 'stripe'
 
 const WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET || ''
@@ -29,7 +29,8 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const supabase = await createServerSupabaseClient()
+    // Use service role client to bypass RLS policies
+    const supabase = createServiceRoleClient()
 
     // Handle the event
     switch (event.type) {
@@ -42,14 +43,35 @@ export async function POST(request: NextRequest) {
           break
         }
 
+        console.log('Processing checkout.session.completed for user:', userId)
+        console.log('Session data:', {
+          customer: session.customer,
+          subscription: session.subscription,
+          payment_status: session.payment_status
+        })
+
+        // Only process if payment is successful
+        if (session.payment_status !== 'paid') {
+          console.log('Payment not completed yet, skipping update')
+          break
+        }
+
         // Update user profile with subscription info
-        await (supabase.from('player_profiles') as any)
+        const { data, error } = await (supabase.from('player_profiles') as any)
           .update({
             subscription_tier: 'plus',
             subscription_status: 'active',
+            stripe_customer_id: session.customer as string,
             stripe_subscription_id: session.subscription as string,
           })
           .eq('user_id', userId)
+          .select()
+
+        if (error) {
+          console.error('Error updating player profile:', error)
+        } else {
+          console.log('Successfully updated player profile:', data)
+        }
 
         console.log('Subscription activated for user:', userId)
         break
@@ -78,12 +100,16 @@ export async function POST(request: NextRequest) {
           ? 'past_due' 
           : 'canceled'
 
-        await (supabase.from('player_profiles') as any)
+        const { error: updateError } = await (supabase.from('player_profiles') as any)
           .update({
             subscription_status: status,
             subscription_tier: status === 'active' ? 'plus' : 'free',
           })
           .eq('user_id', profile.user_id)
+
+        if (updateError) {
+          console.error('Error updating subscription status:', updateError)
+        }
 
         console.log('Subscription updated for user:', profile.user_id, 'Status:', status)
         break
