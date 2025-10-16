@@ -289,22 +289,16 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                 </h1>
               </div>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center justify-end gap-3 w-3/4">
               <a
                 href="https://instagram.com/castpartygame"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-amber-600/40 bg-amber-900/30 px-4 py-2.5 text-sm font-medium text-amber-200 hover:text-amber-100 transition-all duration-300 hover:border-amber-500/50 hover:bg-amber-800/40"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-amber-600/40 bg-amber-900/30 px-4 py-2.5 text-sm font-medium text-amber-200 hover:text-amber-100 transition-all duration-300 hover:border-amber-500/50 hover:bg-amber-800/40 whitespace-nowrap"
               >
-                <span className="text-lg">📸</span>
-                Follow us on IG for a free daily hint!
+                Follow us on IG for a&nbsp;free daily hint!
               </a>
 
-              {profile?.subscription_tier === 'plus' && (
-                <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-amber-500/40 bg-amber-600/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-200">
-                  <span>⭐</span> Plus
-                </span>
-              )}
             </div>
           </div>
           {!isAuthenticated && (
