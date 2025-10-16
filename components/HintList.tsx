@@ -55,7 +55,7 @@ export default function HintList({ hints, unlocked, remaining, onUnlock }: HintL
                   </span>
                   {!isUnlocked && (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-amber-500/20 text-amber-300 rounded-full border border-amber-500/40">
-                      <span className="text-amber-300">💰</span> {hintCost}
+                       Cost: {hintCost} points
                     </span>
                   )}
                 </div>

@@ -30,13 +30,13 @@ This guide will help you set up Stripe payments for Cast Party subscriptions.
 4. Click **Save product**
 5. Copy the **Price ID** (starts with `price_`)
 
-### Create Yearly Subscription
+### Create Annual Subscription
 1. Click **Add Product** again
 2. Set up:
-   - **Name**: Cast Party Plus - Yearly
-   - **Description**: Yearly subscription to Cast Party Plus
+   - **Name**: Cast Party Plus - Annual
+   - **Description**: Annual subscription to Cast Party Plus
    - **Pricing**: $20.00 USD / year
-   - **Billing period**: Yearly
+   - **Billing period**: Annual
    - **Payment type**: Recurring
 4. Click **Save product**
 5. Copy the **Price ID** (starts with `price_`)
@@ -72,7 +72,7 @@ STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret
 
 # Stripe Price IDs
 NEXT_PUBLIC_STRIPE_MONTHLY_PRICE_ID=price_your_monthly_price_id
-NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID=price_your_yearly_price_id
+NEXT_PUBLIC_STRIPE_Annual_PRICE_ID=price_your_Annual_price_id
 
 # App Configuration
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
@@ -134,7 +134,7 @@ The integration includes three API endpoints:
   ```json
   {
     "priceId": "price_xxx",
-    "billingPeriod": "monthly" | "yearly"
+    "billingPeriod": "monthly" | "Annual"
   }
   ```
 - **Response**: Stripe checkout session URL

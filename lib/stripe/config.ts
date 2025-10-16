@@ -12,7 +12,7 @@ export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
 export const STRIPE_CONFIG = {
   // Price IDs (create these in your Stripe Dashboard)
   MONTHLY_PRICE_ID: process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PRICE_ID || '',
-  YEARLY_PRICE_ID: process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID || '',
+  ANNUAL_PRICE_ID: process.env.NEXT_PUBLIC_STRIPE_Annual_PRICE_ID || '',
   
   // URLs
   SUCCESS_URL: `${process.env.NEXT_PUBLIC_SITE_URL}/dashboard?session_id={CHECKOUT_SESSION_ID}`,

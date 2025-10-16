@@ -22,7 +22,7 @@ interface Profile {
 export default function DashboardPage() {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(true)
-  const [activeTab, setActiveTab] = useState<'monthly' | 'yearly'>('monthly')
+  const [activeTab, setActiveTab] = useState<'monthly' | 'annual'>('monthly')
   const [processingCheckout, setProcessingCheckout] = useState(false)
   const [processingPortal, setProcessingPortal] = useState(false)
   const supabase = createClient()
@@ -44,12 +44,12 @@ export default function DashboardPage() {
     getProfile()
   }, [supabase])
 
-  const handleCheckout = async (billingPeriod: 'monthly' | 'yearly') => {
+  const handleCheckout = async (billingPeriod: 'monthly' | 'annual') => {
     setProcessingCheckout(true)
     try {
       const priceId = billingPeriod === 'monthly' 
         ? process.env.NEXT_PUBLIC_STRIPE_MONTHLY_PRICE_ID 
-        : process.env.NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID
+        : process.env.NEXT_PUBLIC_STRIPE_ANNUAL_PRICE_ID
 
       const response = await fetch('/api/stripe/checkout', {
         method: 'POST',
@@ -234,14 +234,14 @@ export default function DashboardPage() {
                         Monthly
                       </button>
                       <button
-                        onClick={() => setActiveTab('yearly')}
+                        onClick={() => setActiveTab('annual')}
                         className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
-                          activeTab === 'yearly'
+                          activeTab === 'annual'
                             ? 'bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 text-black shadow-lg shadow-amber-500/30'
                             : 'text-amber-300 hover:text-amber-200'
                         }`}
                       >
-                        Yearly
+                        Annual
                       </button>
                     </div>
                   </div>
@@ -267,7 +267,7 @@ export default function DashboardPage() {
                   ) : (
                     <div className="text-center p-6 rounded-xl bg-amber-950/20 border-2 border-amber-900/30">
                       <div className="flex items-center justify-center gap-2 mb-2">
-                        <h3 className="text-xl font-bold text-amber-100">Yearly Plan</h3>
+                        <h3 className="text-xl font-bold text-amber-100">Annual Plan</h3>
                         <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-gradient-to-r from-amber-400 to-amber-500 text-black rounded-full">
                           Save 16%
                         </span>
@@ -279,11 +279,11 @@ export default function DashboardPage() {
                         <span className="text-amber-300/60">/year</span>
                       </div>
                       <button
-                        onClick={() => handleCheckout('yearly')}
+                        onClick={() => handleCheckout('annual')}
                         disabled={processingCheckout}
                         className="w-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 text-black font-bold py-2 px-4 rounded-lg shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-300 ring-1 ring-amber-400/50 text-sm disabled:opacity-50"
                       >
-                        {processingCheckout ? 'Processing...' : 'Subscribe Yearly'}
+                        {processingCheckout ? 'Processing...' : 'Subscribe Annual'}
                       </button>
                     </div>
                   )}

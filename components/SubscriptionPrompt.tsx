@@ -6,7 +6,7 @@ interface SubscriptionPromptProps {
   subscription: {
     highlight: string
     monthly_price?: string | null
-    yearly_price?: string | null
+    annual_price?: string | null
     cta?: string | null
     cta_route?: string | null
     perks: string[]
@@ -40,9 +40,9 @@ export default function SubscriptionPrompt({ subscription }: SubscriptionPromptP
               )}
               <span className="text-sm text-amber-300/60 font-medium">/month</span>
             </div>
-            {subscription.yearly_price && (
+            {subscription.annual_price && (
               <p className="text-xs text-amber-400/60 mt-1">
-                or {subscription.yearly_price}/year <span className="text-amber-400">(Save 16%)</span>
+                or {subscription.annual_price}/year <span className="text-amber-400">(Save 16%)</span>
               </p>
             )}
           </div>

@@ -245,7 +245,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
     ? {
         highlight: 'Thanks for being a Plus member.',
         monthly_price: null,
-        yearly_price: null,
+        annual_price: null,
         cta: null,
         cta_route: null,
         perks: ['Archive unlocked', 'Bonus hints applied automatically', 'Ad-free sessions active'],
@@ -253,13 +253,13 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
     : {
         highlight: 'Upgrade for bonus hints, archive access, and ad-free sessions.',
         monthly_price: '$1.99',
-        yearly_price: '$20.00',
+        annual_price: '$20.00',
         cta: 'Upgrade to Cast Party Plus',
         cta_route: isAuthenticated ? '/subscription' : '/auth/register',
         perks: [
           'Daily streak multipliers',
-          'Three bonus hints each month',
-          'Full puzzle archive access',
+          'Full archive access',
+          'Bonus archive puzzles added each month',
           'Ad-free experience',
         ],
       }
@@ -284,21 +284,22 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                 />
               </div>
               <div>
-                <p className="text-xs uppercase tracking-[0.4em] text-amber-600 mb-2 font-semibold">
-                  "1990s Movie" or "2002-2008 TV Show"
-                </p>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent leading-tight">
-                  Daily Movie Title Puzzle
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent leading-tight whitespace-nowrap">
+                  Your Daily Movie & TV Word Game
                 </h1>
               </div>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-amber-600/40 bg-amber-900/30 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300">
-                <span>⚡</span> {puzzle.difficulty || 'Standard'}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-amber-700/40 bg-amber-950/30 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300">
-                <span>🎭</span> {puzzle.puzzle_type}
-              </span>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="https://instagram.com/castpartygame"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-amber-600/40 bg-amber-900/30 px-4 py-2.5 text-sm font-medium text-amber-200 hover:text-amber-100 transition-all duration-300 hover:border-amber-500/50 hover:bg-amber-800/40"
+              >
+                <span className="text-lg">📸</span>
+                Follow us on IG for a free daily hint!
+              </a>
+
               {profile?.subscription_tier === 'plus' && (
                 <span className="inline-flex items-center gap-1.5 rounded-xl border-2 border-amber-500/40 bg-amber-600/20 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-200">
                   <span>⭐</span> Plus
@@ -323,7 +324,8 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
             </div>
           )}
           <p className="mx-auto max-w-3xl text-sm leading-relaxed text-amber-200/70 lg:mx-0 whitespace-nowrap">
-            Keep your streak alive by solving the daily movie title within {maxAttempts} attempts. Use hints wisely to stay above the leaderboard cutoff.
+          Test your knowledge of film and TV. Each hint reveals an additional actor/actress, but costs points. Some answers will be obvious, others devious!
+
           </p>
         </motion.header>
 
@@ -365,7 +367,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                         Ready to Play?
                       </h2>
                       <p className="text-amber-200/70 mb-8 max-w-md mx-auto">
-                        You have {maxAttempts} attempts to guess the movie title. Use hints wisely to maximize your score!
+                        You have {maxAttempts} attempts to guess the movie title. Use hints wisely to maximize your score! Check out our subscriber bonuses!
                       </p>
                     </div>
                     

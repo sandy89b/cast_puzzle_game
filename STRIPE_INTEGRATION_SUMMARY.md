@@ -2,7 +2,7 @@
 
 ## ✅ Implementation Complete
 
-The Cast Party application now has full Stripe subscription integration with monthly and yearly billing options.
+The Cast Party application now has full Stripe subscription integration with monthly and Annual billing options.
 
 ---
 
@@ -18,7 +18,7 @@ The Cast Party application now has full Stripe subscription integration with mon
 2. **`app/api/stripe/checkout/route.ts`**
    - Creates Stripe checkout sessions
    - Manages Stripe customers
-   - Handles monthly/yearly subscriptions
+   - Handles monthly/Annual subscriptions
 
 3. **`app/api/stripe/webhook/route.ts`**
    - Processes Stripe webhook events
@@ -43,7 +43,7 @@ The Cast Party application now has full Stripe subscription integration with mon
 
 1. **`app/subscription/page.tsx`**
    - Added Stripe checkout integration
-   - Monthly/yearly subscription buttons
+   - Monthly/Annual subscription buttons
    - Customer portal access for managing subscriptions
 
 2. **`app/dashboard/page.tsx`**
@@ -68,7 +68,7 @@ STRIPE_WEBHOOK_SECRET=whsec_...
 
 # Stripe Price IDs
 NEXT_PUBLIC_STRIPE_MONTHLY_PRICE_ID=price_...
-NEXT_PUBLIC_STRIPE_YEARLY_PRICE_ID=price_...
+NEXT_PUBLIC_STRIPE_Annual_PRICE_ID=price_...
 
 # Site URL
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
@@ -80,7 +80,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 ### **1. Subscription Checkout**
 - ✅ Monthly plan: $1.99/month
-- ✅ Yearly plan: $20.00/year (16% savings)
+- ✅ Annual plan: $20.00/year (16% savings)
 - ✅ Secure Stripe Checkout
 - ✅ Automatic customer creation
 - ✅ Success/cancel redirect handling
@@ -105,7 +105,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 ### **5. UI/UX**
 - ✅ Beautiful subscription pages
-- ✅ Monthly/yearly tab navigation
+- ✅ Monthly/Annual tab navigation
 - ✅ Loading states during checkout
 - ✅ Subscription status indicators
 - ✅ Manage subscription buttons
@@ -142,7 +142,7 @@ stripe listen --forward-to localhost:3000/api/stripe/webhook
 
 ### **5. Test Subscription Flow**
 1. Go to http://localhost:3000/subscription
-2. Click "Subscribe Monthly" or "Subscribe Yearly"
+2. Click "Subscribe Monthly" or "Subscribe Annual"
 3. Use test card: `4242 4242 4242 4242`
 4. Complete checkout
 5. Verify subscription appears in dashboard
@@ -260,7 +260,7 @@ stripe trigger invoice.payment_failed
 
 Your Cast Party application now has a fully functional Stripe subscription system! Users can:
 
-- **Subscribe** to monthly or yearly plans
+- **Subscribe** to monthly or Annual plans
 - **Manage** their subscriptions via Stripe Customer Portal
 - **Cancel** or update payment methods anytime
 - **Enjoy** automatic Plus tier benefits

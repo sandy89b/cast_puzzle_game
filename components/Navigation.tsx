@@ -51,6 +51,12 @@ export default function Navigation() {
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/how-to-play"
+              className="inline-flex items-center px-4 py-2 text-sm font-medium text-amber-200 hover:text-amber-100 transition-colors rounded-lg hover:bg-amber-900/30"
+            >
+              How to Play
+            </Link>
             {loading ? (
               <div className="w-24 h-9 bg-amber-900/20 animate-pulse rounded-xl" />
             ) : user ? (
