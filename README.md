@@ -2,7 +2,7 @@
 
 A Next.js + TypeScript + Tailwind CSS + Supabase application where players guess daily movie titles, similar to Wordle but for cinema fans.
 
-## 🎮 Features
+## 🎮 Features 
 
 - **Daily Movie Puzzles**: Guess movie titles with limited attempts
 - **Hint System**: Unlock hints using points
