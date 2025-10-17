@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import Navigation from '@/components/Navigation'
+import { SubscriptionUpsellBanner, AdAnalytics } from '@/components/AdSense'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -17,9 +18,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* AdSense Script */}
+        <script 
+          async 
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3378826033639929"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className={inter.className}>
         <Navigation />
         {children}
+        <SubscriptionUpsellBanner />
+        <AdAnalytics />
       </body>
     </html>
   )

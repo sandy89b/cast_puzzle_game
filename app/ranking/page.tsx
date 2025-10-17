@@ -4,6 +4,11 @@ import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
+import { AdBanner } from '@/components/AdSense'
+
+interface PlayerProfile {
+  subscription_tier: string
+}
 
 interface LeaderboardEntry {
   id: string
@@ -19,11 +24,25 @@ interface LeaderboardEntry {
 export default function RankingPage() {
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([])
   const [loading, setLoading] = useState(true)
+  const [userTier, setUserTier] = useState<'free' | 'plus'>('free')
   const supabase = createClient()
 
   useEffect(() => {
     const getLeaderboardData = async () => {
       const { data: { user } } = await supabase.auth.getUser()
+      
+      // Get user tier
+      if (user) {
+        const { data: profile, error } = await supabase
+          .from('player_profiles')
+          .select('subscription_tier')
+          .eq('user_id', user.id)
+          .single() as { data: PlayerProfile | null, error: any }
+        
+        if (profile && !error) {
+          setUserTier((profile.subscription_tier as 'free' | 'plus') || 'free')
+        }
+      }
       
       // Get leaderboard data
       const { data: leaderboardData } = await supabase
@@ -62,6 +81,8 @@ export default function RankingPage() {
       </div>
     )
   }
+
+  const shouldShowAds = userTier === 'free'
 
   return (
     <div className="min-h-screen text-amber-50">
@@ -181,6 +202,13 @@ export default function RankingPage() {
             </div>
           </div>
         </div>
+
+        {/* Footer ad placement */}
+        {shouldShowAds && (
+          <div className="mt-8 pt-8 border-t border-amber-800/30">
+            <AdBanner position="bottom" className="mb-4" />
+          </div>
+        )}
 
         <div className="mt-8 text-center">
           <Link 

@@ -15,9 +15,10 @@ interface DailyGameProps {
   profile: PlayerProfile | null
   leaderboard: LeaderboardEntry[]
   isAuthenticated: boolean
+  onGameComplete?: () => void
 }
 
-export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticated }: DailyGameProps) {
+export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticated, onGameComplete }: DailyGameProps) {
   const [guess, setGuess] = useState('')
   const [attemptIndex, setAttemptIndex] = useState(0)
   const [hintsUnlocked, setHintsUnlocked] = useState<number[]>([])
@@ -152,6 +153,11 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
       if (win) {
         setSolved(true)
         setStatusMessage({ type: 'success', text: 'You solved it! Keep your streak going tomorrow.' })
+        
+        // Call the game completion callback
+        if (onGameComplete) {
+          onGameComplete()
+        }
         
         // Complete the game
         if (startTime) {
@@ -296,7 +302,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl border-2 border-amber-600/40 bg-amber-900/30 px-4 py-2.5 text-sm font-medium text-amber-200 hover:text-amber-100 transition-all duration-300 hover:border-amber-500/50 hover:bg-amber-800/40 whitespace-nowrap"
               >
-                Follow us on IG for a&nbsp;free daily hint!
+                Follow us on IG for<br /> a free daily hint!
               </a>
 
             </div>

@@ -1,5 +1,5 @@
 import { createServerSupabaseClient } from '@/lib/supabase/server'
-import DailyGame from './DailyGame'
+import GameWithAds from './GameWithAds'
 
 export const dynamic = 'force-dynamic'
 
@@ -82,7 +82,7 @@ export default async function HomePage() {
   const { puzzle, profile, leaderboard, user } = await getPuzzleData()
 
   return (
-    <DailyGame
+    <GameWithAds
       puzzle={puzzle}
       profile={profile}
       leaderboard={leaderboard}
