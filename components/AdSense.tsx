@@ -244,7 +244,7 @@ export function SubscriptionUpsellBanner() {
           <div className="text-2xl">⭐</div>
           <div className="flex-1">
             <h3 className="text-amber-100 font-bold text-sm mb-1">
-              Go Ad-Free with Cast Party Plus
+                      Go Ad-Free with Cast Party Plus
             </h3>
             <p className="text-amber-200/80 text-xs mb-3">
               Remove ads, unlock archive, and get bonus points!

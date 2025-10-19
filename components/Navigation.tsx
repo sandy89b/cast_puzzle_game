@@ -11,12 +11,17 @@ export default function Navigation() {
   const router = useRouter()
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
+  const [isAdminUser, setIsAdminUser] = useState(false)
   const supabase = createClient()
 
   useEffect(() => {
     const getUser = async () => {
       const { data: { user } } = await supabase.auth.getUser()
       setUser(user)
+      
+      // Any logged-in user can access admin panel
+      setIsAdminUser(!!user)
+      
       setLoading(false)
     }
 
@@ -24,6 +29,8 @@ export default function Navigation() {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null)
+      // Any logged-in user can access admin panel
+      setIsAdminUser(!!session?.user)
     })
 
     return () => subscription.unsubscribe()
@@ -85,6 +92,14 @@ export default function Navigation() {
                 >
                   Profile
                 </Link>
+                {isAdminUser && (
+                  <Link
+                    href="/admin"
+                    className="inline-flex items-center px-4 py-2 text-sm font-medium text-amber-200 hover:text-amber-100 transition-colors rounded-lg hover:bg-amber-900/30"
+                  >
+                    Admin
+                  </Link>
+                )}
                 <button
                   onClick={handleLogout}
                   className="inline-flex items-center px-4 py-2 text-sm font-medium text-amber-300/60 hover:text-amber-300 transition-colors"
