@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json()
 
     // Create the puzzle
-    const { data: puzzle, error: puzzleError } = await supabase
+    const { data: puzzle, error: puzzleError } = await (supabase as any)
       .from('puzzles')
       .insert({
         title: body.title,
@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
         ...hint,
       }))
 
-      const { error: hintsError } = await supabase
+      const { error: hintsError } = await (supabase as any)
         .from('puzzle_hints')
         .insert(hintsToInsert)
 

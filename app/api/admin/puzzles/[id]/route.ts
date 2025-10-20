@@ -4,7 +4,7 @@ import { isAdmin } from '@/lib/utils/admin'
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     // Check if user is admin
@@ -14,7 +14,8 @@ export async function DELETE(
     }
 
     const supabase = await createServerSupabaseClient()
-    const puzzleId = parseInt(params.id)
+    const { id } = await params
+    const puzzleId = parseInt(id)
 
     // Delete hints first (foreign key constraint)
     await supabase
@@ -41,7 +42,7 @@ export async function DELETE(
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     // Check if user is admin
@@ -51,10 +52,11 @@ export async function PATCH(
     }
 
     const supabase = await createServerSupabaseClient()
-    const puzzleId = parseInt(params.id)
+    const { id } = await params
+    const puzzleId = parseInt(id)
     const body = await request.json()
 
-    const { error } = await supabase
+    const { error } = await (supabase as any)
       .from('puzzles')
       .update(body)
       .eq('id', puzzleId)

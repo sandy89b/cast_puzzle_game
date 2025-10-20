@@ -4,7 +4,7 @@ import { isAdmin } from '@/lib/utils/admin'
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     // Check if user is admin
@@ -14,10 +14,11 @@ export async function PATCH(
     }
 
     const supabase = await createServerSupabaseClient()
-    const userId = parseInt(params.id)
+    const { id } = await params
+    const userId = parseInt(id)
     const body = await request.json()
 
-    const { error } = await supabase
+    const { error } = await (supabase as any)
       .from('player_profiles')
       .update({
         points_balance: body.points_balance,
@@ -42,7 +43,7 @@ export async function PATCH(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     // Check if user is admin
@@ -52,10 +53,11 @@ export async function DELETE(
     }
 
     const supabase = await createServerSupabaseClient()
-    const userId = parseInt(params.id)
+    const { id } = await params
+    const userId = parseInt(id)
 
     // Get the user_id from player_profiles
-    const { data: profile } = await supabase
+    const { data: profile } = await (supabase as any)
       .from('player_profiles')
       .select('user_id')
       .eq('id', userId)
@@ -66,13 +68,13 @@ export async function DELETE(
     }
 
     // Delete game sessions first (foreign key constraint)
-    await supabase
+    await (supabase as any)
       .from('game_sessions')
       .delete()
       .eq('user_id', profile.user_id)
 
     // Delete player profile
-    const { error: profileError } = await supabase
+    const { error: profileError } = await (supabase as any)
       .from('player_profiles')
       .delete()
       .eq('id', userId)

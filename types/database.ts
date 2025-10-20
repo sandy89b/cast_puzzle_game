@@ -45,6 +45,9 @@ export interface Database {
           subscription_status: string | null
           stripe_customer_id: string | null
           stripe_subscription_id: string | null
+          primary_role_id: number | null
+          is_admin: boolean
+          role_updated_at: string | null
           last_puzzle_completed_date: string | null
           metadata: Json | null
           created_at: string
@@ -62,6 +65,9 @@ export interface Database {
           subscription_status?: string | null
           stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
+          primary_role_id?: number | null
+          is_admin?: boolean
+          role_updated_at?: string | null
           last_puzzle_completed_date?: string | null
           metadata?: Json | null
           created_at?: string
@@ -79,6 +85,9 @@ export interface Database {
           subscription_status?: string | null
           stripe_customer_id?: string | null
           stripe_subscription_id?: string | null
+          primary_role_id?: number | null
+          is_admin?: boolean
+          role_updated_at?: string | null
           last_puzzle_completed_date?: string | null
           metadata?: Json | null
           created_at?: string
@@ -272,6 +281,122 @@ export interface Database {
           score_breakdown?: Json | null
           final_score?: number | null
           status?: string
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      user_roles: {
+        Row: {
+          id: number
+          name: string
+          display_name: string
+          description: string | null
+          is_system_role: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: number
+          name: string
+          display_name: string
+          description?: string | null
+          is_system_role?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          name?: string
+          display_name?: string
+          description?: string | null
+          is_system_role?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      permissions: {
+        Row: {
+          id: number
+          name: string
+          display_name: string
+          description: string | null
+          resource: string
+          action: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: number
+          name: string
+          display_name: string
+          description?: string | null
+          resource: string
+          action: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          name?: string
+          display_name?: string
+          description?: string | null
+          resource?: string
+          action?: string
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      role_permissions: {
+        Row: {
+          id: number
+          role_id: number
+          permission_id: number
+          created_at: string
+        }
+        Insert: {
+          id?: number
+          role_id: number
+          permission_id: number
+          created_at?: string
+        }
+        Update: {
+          id?: number
+          role_id?: number
+          permission_id?: number
+          created_at?: string
+        }
+      }
+      user_role_assignments: {
+        Row: {
+          id: number
+          user_id: string
+          role_id: number
+          assigned_by: string | null
+          assigned_at: string
+          expires_at: string | null
+          is_active: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: number
+          user_id: string
+          role_id: number
+          assigned_by?: string | null
+          assigned_at?: string
+          expires_at?: string | null
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          user_id?: string
+          role_id?: number
+          assigned_by?: string | null
+          assigned_at?: string
+          expires_at?: string | null
+          is_active?: boolean
           created_at?: string
           updated_at?: string
         }

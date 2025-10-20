@@ -29,7 +29,7 @@ export default async function AdminUsersPage() {
   }
 
   // Merge profile data with auth data
-  const users = profiles?.map(profile => {
+  const users = (profiles as any[])?.map(profile => {
     const authUser = authUsers?.find(u => u.id === profile.user_id)
     return {
       ...profile,
@@ -49,9 +49,9 @@ export default async function AdminUsersPage() {
         </div>
       </div>
 
-      {error ? (
+      {profilesError ? (
         <div className="bg-red-950/30 border border-red-900/40 rounded-xl p-4 text-red-200">
-          Error loading users: {error.message}
+          Error loading users: {(profilesError as any).message}
         </div>
       ) : (
         <UserTable users={users || []} />

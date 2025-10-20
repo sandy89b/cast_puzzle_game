@@ -2,9 +2,10 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import PuzzleEditForm from '@/components/admin/PuzzleEditForm'
 
-export default async function EditPuzzlePage({ params }: { params: { id: string } }) {
+export default async function EditPuzzlePage({ params }: { params: Promise<{ id: string }> }) {
   const supabase = await createServerSupabaseClient()
-  const puzzleId = parseInt(params.id)
+  const { id } = await params
+  const puzzleId = parseInt(id)
 
   const { data: puzzle, error } = await supabase
     .from('puzzles')

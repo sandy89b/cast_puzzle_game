@@ -25,20 +25,14 @@ export async function GET() {
       )
     }
 
-    // Get user names from auth.users
-    const leaderboard = await Promise.all(
-      (profiles || []).map(async (profile: any, index: number) => {
-        const { data: { user } } = await supabase.auth.admin.getUserById(profile.user_id)
-        
-        return {
-          id: profile.id.toString(),
-          name: user?.user_metadata?.name || user?.email?.split('@')[0] || `Player ${profile.id}`,
-          score: profile.monthly_score,
-          streak: profile.current_streak,
-          position: index + 1,
-        }
-      })
-    )
+    // Create leaderboard with simplified names
+    const leaderboard = (profiles || []).map((profile: any, index: number) => ({
+      id: profile.id.toString(),
+      name: `Player ${profile.id}`,
+      score: profile.monthly_score,
+      streak: profile.current_streak,
+      position: index + 1,
+    }))
 
     return NextResponse.json({ data: leaderboard })
   } catch (error) {
