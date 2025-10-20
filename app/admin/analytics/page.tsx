@@ -1,44 +1,97 @@
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+'use client'
 
-export default async function AdminAnalyticsPage() {
-  const supabase = await createServerSupabaseClient()
+import { useState, useEffect } from 'react'
+import { createClient } from '@/lib/supabase/client'
 
-  // Fetch analytics data
-  const [
-    { count: totalPuzzles },
-    { count: publishedPuzzles },
-    { count: draftPuzzles },
-    { count: totalUsers },
-    { count: plusUsers },
-    { count: totalSessions },
-    { count: completedSessions },
-    { data: recentSessions }
-  ] = await Promise.all([
-    supabase.from('puzzles').select('*', { count: 'exact', head: true }),
-    supabase.from('puzzles').select('*', { count: 'exact', head: true }).eq('status', 'published'),
-    supabase.from('puzzles').select('*', { count: 'exact', head: true }).eq('status', 'draft'),
-    supabase.from('player_profiles').select('*', { count: 'exact', head: true }),
-    supabase.from('player_profiles').select('*', { count: 'exact', head: true }).eq('subscription_tier', 'plus'),
-    supabase.from('game_sessions').select('*', { count: 'exact', head: true }),
-    supabase.from('game_sessions').select('*', { count: 'exact', head: true }).eq('status', 'completed'),
-    supabase
-      .from('game_sessions')
-      .select('final_score, elapsed_seconds, status, created_at')
-      .order('created_at', { ascending: false })
-      .limit(100)
-  ])
+export default function AdminAnalyticsPage() {
+  const [loading, setLoading] = useState(true)
+  const [stats, setStats] = useState({
+    totalPuzzles: 0,
+    publishedPuzzles: 0,
+    draftPuzzles: 0,
+    totalUsers: 0,
+    plusUsers: 0,
+    totalSessions: 0,
+    completedSessions: 0,
+    avgScore: 0,
+    avgTime: 0,
+    completionRate: 0,
+    subscriptionRate: 0,
+    completedSessionsData: [] as any[]
+  })
+  const supabase = createClient()
 
-  // Calculate average score and time
-  const completedSessionsData = recentSessions?.filter((s: any) => s.status === 'completed' && s.final_score) || []
-  const avgScore = completedSessionsData.length > 0
-    ? Math.round(completedSessionsData.reduce((acc: number, s: any) => acc + (s.final_score || 0), 0) / completedSessionsData.length)
-    : 0
-  const avgTime = completedSessionsData.length > 0
-    ? Math.round(completedSessionsData.reduce((acc: number, s: any) => acc + (s.elapsed_seconds || 0), 0) / completedSessionsData.length)
-    : 0
+  useEffect(() => {
+    const fetchAnalytics = async () => {
+      // Fetch analytics data
+      const [
+        { count: totalPuzzles },
+        { count: publishedPuzzles },
+        { count: draftPuzzles },
+        { count: totalUsers },
+        { count: plusUsers },
+        { count: totalSessions },
+        { count: completedSessions },
+        { data: recentSessions }
+      ] = await Promise.all([
+        supabase.from('puzzles').select('*', { count: 'exact', head: true }),
+        supabase.from('puzzles').select('*', { count: 'exact', head: true }).eq('status', 'published'),
+        supabase.from('puzzles').select('*', { count: 'exact', head: true }).eq('status', 'draft'),
+        supabase.from('player_profiles').select('*', { count: 'exact', head: true }),
+        supabase.from('player_profiles').select('*', { count: 'exact', head: true }).eq('subscription_tier', 'plus'),
+        supabase.from('game_sessions').select('*', { count: 'exact', head: true }),
+        supabase.from('game_sessions').select('*', { count: 'exact', head: true }).eq('status', 'completed'),
+        supabase
+          .from('game_sessions')
+          .select('final_score, elapsed_seconds, status, created_at')
+          .order('created_at', { ascending: false })
+          .limit(100)
+      ])
 
-  const completionRate = totalSessions ? Math.round((completedSessions! / totalSessions!) * 100) : 0
-  const subscriptionRate = totalUsers ? Math.round((plusUsers! / totalUsers!) * 100) : 0
+      // Calculate average score and time
+      const completedSessionsData = recentSessions?.filter((s: any) => s.status === 'completed' && s.final_score) || []
+      const avgScore = completedSessionsData.length > 0
+        ? Math.round(completedSessionsData.reduce((acc: number, s: any) => acc + (s.final_score || 0), 0) / completedSessionsData.length)
+        : 0
+      const avgTime = completedSessionsData.length > 0
+        ? Math.round(completedSessionsData.reduce((acc: number, s: any) => acc + (s.elapsed_seconds || 0), 0) / completedSessionsData.length)
+        : 0
+
+      const completionRate = totalSessions ? Math.round((completedSessions! / totalSessions!) * 100) : 0
+      const subscriptionRate = totalUsers ? Math.round((plusUsers! / totalUsers!) * 100) : 0
+
+      setStats({
+        totalPuzzles: totalPuzzles || 0,
+        publishedPuzzles: publishedPuzzles || 0,
+        draftPuzzles: draftPuzzles || 0,
+        totalUsers: totalUsers || 0,
+        plusUsers: plusUsers || 0,
+        totalSessions: totalSessions || 0,
+        completedSessions: completedSessions || 0,
+        avgScore,
+        avgTime,
+        completionRate,
+        subscriptionRate,
+        completedSessionsData
+      })
+      setLoading(false)
+    }
+
+    fetchAnalytics()
+  }, [supabase])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen text-amber-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-amber-300">Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
+  const { totalPuzzles, publishedPuzzles, draftPuzzles, totalUsers, plusUsers, totalSessions, completedSessions, avgScore, avgTime, completionRate, subscriptionRate, completedSessionsData } = stats
 
   return (
     <div className="space-y-8">

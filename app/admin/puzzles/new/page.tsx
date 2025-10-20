@@ -1,3 +1,5 @@
+'use client'
+
 import PuzzleForm from '@/components/admin/PuzzleForm'
 
 export default function NewPuzzlePage() {

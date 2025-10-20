@@ -1,9 +1,28 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 
 export default function HowToPlay() {
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    // Simulate loading to show spinner during navigation
+    setLoading(false)
+  }, [])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen text-amber-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-amber-300">Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-amber-950/20 to-black text-amber-50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

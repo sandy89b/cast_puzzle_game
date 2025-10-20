@@ -1,13 +1,40 @@
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+'use client'
+
+import { useState, useEffect } from 'react'
+import { createClient } from '@/lib/supabase/client'
 import SessionTable from '@/components/admin/SessionTable'
 
-export default async function AdminSessionsPage() {
-  const supabase = await createServerSupabaseClient()
+export default function AdminSessionsPage() {
+  const [loading, setLoading] = useState(true)
+  const [sessions, setSessions] = useState<any[]>([])
+  const [error, setError] = useState<any>(null)
+  const supabase = createClient()
 
-  const { data: sessions, error } = await supabase
-    .from('game_sessions')
-    .select('*, puzzles(title, solution)')
-    .order('created_at', { ascending: false })
+  useEffect(() => {
+    const fetchSessions = async () => {
+      const { data, error: fetchError } = await supabase
+        .from('game_sessions')
+        .select('*, puzzles(title, solution)')
+        .order('created_at', { ascending: false })
+
+      setSessions(data || [])
+      setError(fetchError)
+      setLoading(false)
+    }
+
+    fetchSessions()
+  }, [supabase])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen text-amber-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-amber-300">Loading...</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-6">

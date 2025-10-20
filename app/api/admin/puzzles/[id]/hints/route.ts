@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createServiceRoleClient } from '@/lib/supabase/server'
 import { isAdmin } from '@/lib/utils/admin'
 
 export async function PUT(
@@ -13,7 +13,8 @@ export async function PUT(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const supabase = await createServerSupabaseClient()
+    // Use service role client to bypass RLS policies for admin operations
+    const supabase = createServiceRoleClient()
     const { id } = await params
     const puzzleId = parseInt(id)
     const body = await request.json()

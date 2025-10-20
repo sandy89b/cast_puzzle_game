@@ -1,20 +1,53 @@
-import { createServerSupabaseClient } from '@/lib/supabase/server'
-import { redirect } from 'next/navigation'
+'use client'
+
+import { useState, useEffect } from 'react'
+import { createClient } from '@/lib/supabase/client'
+import { useRouter, useParams } from 'next/navigation'
 import PuzzleEditForm from '@/components/admin/PuzzleEditForm'
 
-export default async function EditPuzzlePage({ params }: { params: Promise<{ id: string }> }) {
-  const supabase = await createServerSupabaseClient()
-  const { id } = await params
-  const puzzleId = parseInt(id)
+export default function EditPuzzlePage() {
+  const [loading, setLoading] = useState(true)
+  const [puzzle, setPuzzle] = useState<any>(null)
+  const router = useRouter()
+  const params = useParams()
+  const supabase = createClient()
 
-  const { data: puzzle, error } = await supabase
-    .from('puzzles')
-    .select('*, puzzle_hints(*)')
-    .eq('id', puzzleId)
-    .single()
+  useEffect(() => {
+    const fetchPuzzle = async () => {
+      const id = params.id as string
+      const puzzleId = parseInt(id)
 
-  if (error || !puzzle) {
-    redirect('/admin/puzzles')
+      const { data, error } = await supabase
+        .from('puzzles')
+        .select('*, puzzle_hints(*)')
+        .eq('id', puzzleId)
+        .single()
+
+      if (error || !data) {
+        router.push('/admin/puzzles')
+        return
+      }
+
+      setPuzzle(data)
+      setLoading(false)
+    }
+
+    fetchPuzzle()
+  }, [params.id, router, supabase])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen text-amber-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-amber-300">Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (!puzzle) {
+    return null
   }
 
   return (

@@ -197,7 +197,7 @@ export default function UserTable({ users }: { users: User[] }) {
                     <td className="px-6 py-4 whitespace-nowrap text-sm relative">
                       <button
                         onClick={() => setOpenMenuId(openMenuId === user.id ? null : user.id)}
-                        className="text-amber-200 hover:text-amber-100 p-2 rounded-lg hover:bg-amber-900/30 transition-colors"
+                        className="text-amber-200 hover:text-amber-100 p-2 rounded-lg hover:bg-amber-900/30 transition-colors cursor-pointer"
                       >
                         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                           <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
@@ -214,7 +214,7 @@ export default function UserTable({ users }: { users: User[] }) {
                           <div className="absolute right-0 mt-2 w-48 bg-gradient-to-br from-amber-950/95 to-amber-900/95 backdrop-blur-sm rounded-xl shadow-lg border-2 border-amber-900/40 z-20">
                             <button
                               onClick={() => handleEdit(user)}
-                              className="w-full text-left px-4 py-3 text-sm text-amber-200 hover:bg-amber-900/40 transition-colors flex items-center gap-3 rounded-t-xl"
+                              className="w-full text-left px-4 py-3 text-sm text-amber-200 hover:bg-amber-900/40 transition-colors flex items-center gap-3 rounded-t-xl cursor-pointer"
                             >
                               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -223,7 +223,7 @@ export default function UserTable({ users }: { users: User[] }) {
                             </button>
                             <button
                               onClick={() => handleDelete(user.id)}
-                              className="w-full text-left px-4 py-3 text-sm text-red-300 hover:bg-red-900/40 transition-colors flex items-center gap-3 rounded-b-xl"
+                              className="w-full text-left px-4 py-3 text-sm text-red-300 hover:bg-red-900/40 transition-colors flex items-center gap-3 rounded-b-xl cursor-pointer"
                             >
                               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -370,13 +370,13 @@ export default function UserTable({ users }: { users: User[] }) {
                     setShowEditModal(false)
                     setEditingUser(null)
                   }}
-                  className="px-6 py-3 border border-amber-900/40 text-amber-200 rounded-xl hover:bg-amber-900/20 transition-all duration-300"
+                  className="px-6 py-3 border border-amber-900/40 text-amber-200 rounded-xl hover:bg-amber-900/20 transition-all duration-300 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-8 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-amber-500/30"
+                  className="px-8 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-amber-500/30 cursor-pointer"
                 >
                   Save Changes
                 </button>

@@ -108,7 +108,7 @@ export default function Pagination({
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="p-2 rounded-lg bg-amber-900/30 text-amber-200 hover:bg-amber-900/50 border border-amber-800/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                className=" cursor-pointer p-2 rounded-lg bg-amber-900/30 text-amber-200 hover:bg-amber-900/50 border border-amber-800/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
                 title="Previous page"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -123,7 +123,7 @@ export default function Pagination({
                     key={index}
                     onClick={() => typeof page === 'number' && handlePageChange(page)}
                     disabled={page === '...'}
-                    className={`min-w-[40px] px-3 py-2 text-sm rounded-lg transition-all duration-300 ${
+                    className={`min-w-[40px] px-3 py-2 text-sm rounded-lg transition-all duration-300 cursor-pointer ${
                       page === currentPage
                         ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black font-semibold shadow-lg shadow-amber-500/30'
                         : page === '...'
@@ -140,7 +140,7 @@ export default function Pagination({
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="p-2 rounded-lg bg-amber-900/30 text-amber-200 hover:bg-amber-900/50 border border-amber-800/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                className="p-2 rounded-lg bg-amber-900/30 text-amber-200 hover:bg-amber-900/50 border border-amber-800/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 cursor-pointer"
                 title="Next page"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

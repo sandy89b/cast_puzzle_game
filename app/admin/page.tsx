@@ -1,39 +1,68 @@
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+'use client'
 
-export default async function AdminDashboard() {
-  const supabase = await createServerSupabaseClient()
+import { useState, useEffect } from 'react'
+import { createClient } from '@/lib/supabase/client'
 
-  // Fetch analytics data
-  const [
-    { count: totalPuzzles },
-    { count: totalUsers },
-    { count: totalSessions },
-    { count: activeSessions },
-    { data: recentSessions },
-    { data: topPlayers }
-  ] = await Promise.all([
-    supabase.from('puzzles').select('*', { count: 'exact', head: true }),
-    supabase.from('player_profiles').select('*', { count: 'exact', head: true }),
-    supabase.from('game_sessions').select('*', { count: 'exact', head: true }),
-    supabase.from('game_sessions').select('*', { count: 'exact', head: true }).eq('status', 'active'),
-    supabase
-      .from('game_sessions')
-      .select('*, puzzles(title), player_profiles(user_id)')
-      .order('created_at', { ascending: false })
-      .limit(5),
-    supabase
-      .from('player_profiles')
-      .select('user_id, monthly_score, current_streak, subscription_tier')
-      .order('monthly_score', { ascending: false })
-      .limit(5)
-  ])
+export default function AdminDashboard() {
+  const [loading, setLoading] = useState(true)
+  const [stats, setStats] = useState<any[]>([])
+  const [recentSessions, setRecentSessions] = useState<any[]>([])
+  const [topPlayers, setTopPlayers] = useState<any[]>([])
+  const supabase = createClient()
 
-  const stats = [
-    { label: 'Total Puzzles', value: totalPuzzles || 0, icon: '🎬', color: 'from-blue-500 to-blue-600' },
-    { label: 'Total Users', value: totalUsers || 0, icon: '👥', color: 'from-green-500 to-green-600' },
-    { label: 'Game Sessions', value: totalSessions || 0, icon: '🎮', color: 'from-purple-500 to-purple-600' },
-    { label: 'Active Now', value: activeSessions || 0, icon: '⚡', color: 'from-amber-500 to-amber-600' },
-  ]
+  useEffect(() => {
+    const fetchData = async () => {
+      // Fetch analytics data
+      const [
+        { count: totalPuzzles },
+        { count: totalUsers },
+        { count: totalSessions },
+        { count: activeSessions },
+        { data: recentSessionsData },
+        { data: topPlayersData }
+      ] = await Promise.all([
+        supabase.from('puzzles').select('*', { count: 'exact', head: true }),
+        supabase.from('player_profiles').select('*', { count: 'exact', head: true }),
+        supabase.from('game_sessions').select('*', { count: 'exact', head: true }),
+        supabase.from('game_sessions').select('*', { count: 'exact', head: true }).eq('status', 'active'),
+        supabase
+          .from('game_sessions')
+          .select('*, puzzles(title), player_profiles(user_id)')
+          .order('created_at', { ascending: false })
+          .limit(5),
+        supabase
+          .from('player_profiles')
+          .select('user_id, monthly_score, current_streak, subscription_tier')
+          .order('monthly_score', { ascending: false })
+          .limit(5)
+      ])
+
+      const statsData = [
+        { label: 'Total Puzzles', value: totalPuzzles || 0, icon: '🎬', color: 'from-blue-500 to-blue-600' },
+        { label: 'Total Users', value: totalUsers || 0, icon: '👥', color: 'from-green-500 to-green-600' },
+        { label: 'Game Sessions', value: totalSessions || 0, icon: '🎮', color: 'from-purple-500 to-purple-600' },
+        { label: 'Active Now', value: activeSessions || 0, icon: '⚡', color: 'from-amber-500 to-amber-600' },
+      ]
+
+      setStats(statsData)
+      setRecentSessions(recentSessionsData || [])
+      setTopPlayers(topPlayersData || [])
+      setLoading(false)
+    }
+
+    fetchData()
+  }, [supabase])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen text-amber-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-amber-300">Loading...</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-8">
