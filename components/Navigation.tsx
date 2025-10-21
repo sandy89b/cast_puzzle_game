@@ -58,16 +58,17 @@ export default function Navigation() {
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <Link
-              href="/how-to-play"
-              className="inline-flex items-center px-4 py-2 text-sm font-medium text-[#083c09]/70 hover:text-[#083c09] transition-colors rounded-lg hover:bg-[#57bc45]/10"
-            >
-              How to Play
-            </Link>
+
             {loading ? (
               <div className="w-24 h-9 bg-[#57bc45]/10 animate-pulse rounded-xl" />
             ) : user ? (
               <>
+                <Link
+                  href="/how-to-play"
+                   className="hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium text-[#083c09]/70 hover:text-[#083c09] transition-colors rounded-lg hover:bg-[#57bc45]/10"
+                >
+              How to Play
+                </Link>
                 <Link
                   href="/dashboard"
                   className="hidden sm:inline-flex items-center px-4 py-2 text-sm font-medium text-[#083c09]/70 hover:text-[#083c09] transition-colors rounded-lg hover:bg-[#57bc45]/10"
@@ -102,7 +103,7 @@ export default function Navigation() {
                 )}
                 <button
                   onClick={handleLogout}
-                  className="inline-flex iems-center px-4 py-2 text-sm font-medium text-[#083c09]/50 hover:text-[#083c09] transition-colors cursor-pointer"
+                  className="inline-flex items-center px-4 py-2 text-sm font-medium text-[#083c09]/50 hover:text-[#083c09] transition-colors cursor-pointer"
                 >
                   Logout
                 </button>
