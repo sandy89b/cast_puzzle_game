@@ -37,10 +37,10 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen text-amber-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-amber-300">Loading...</p>
+          <div className="w-16 h-16 border-4 border-[#57bc45]/30 border-t-[#57bc45] rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-[#083c09]">Loading...</p>
         </div>
       </div>
     )

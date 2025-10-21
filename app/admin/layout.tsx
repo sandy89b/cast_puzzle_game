@@ -14,7 +14,7 @@ export default async function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-amber-950/20 to-black">
+    <div className="min-h-screen bg-gradient-to-br from-[#f5f3f0] via-[#fefefe] to-[#f9f7f4]">
       <div className="flex">
         <AdminSidebar />
         <main className="flex-1 p-8">

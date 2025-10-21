@@ -29,38 +29,38 @@ export default function SessionTable({ sessions }: { sessions: Session[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 overflow-hidden">
+      <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 overflow-hidden shadow-lg">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-amber-900/30 border-b border-amber-900/40">
+            <thead className="bg-[#57bc45]/20 border-b-2 border-[#57bc45]">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Session ID
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Puzzle
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Score
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Time
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Guesses
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Started At
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-amber-900/30">
+            <tbody className="divide-y divide-[#57bc45]/20">
               {paginatedSessions.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-12 text-center text-amber-300/60">
+                  <td colSpan={7} className="px-6 py-12 text-center text-[#083c09]/60">
                     <div className="flex flex-col items-center gap-3">
                       <span className="text-4xl">🎮</span>
                       <p>No game sessions found</p>
@@ -73,35 +73,35 @@ export default function SessionTable({ sessions }: { sessions: Session[] }) {
                   const guessCount = Array.isArray(guesses) ? guesses.length : 0
                   
                   return (
-                    <tr key={session.id} className="hover:bg-amber-900/20 transition-colors">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-300 font-mono">
+                    <tr key={session.id} className="hover:bg-[#57bc45]/10 transition-colors">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09] font-mono">
                         {session.ulid.slice(0, 12)}...
                       </td>
-                      <td className="px-6 py-4 text-sm text-amber-200">
+                      <td className="px-6 py-4 text-sm text-[#083c09]">
                         <div className="font-medium">{session.puzzles?.title || 'Unknown'}</div>
-                        <div className="text-xs text-amber-300/60">{session.puzzles?.solution}</div>
+                        <div className="text-xs text-[#083c09]/60">{session.puzzles?.solution}</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`px-3 py-1 text-xs rounded-full ${
+                        <span className={`px-3 py-1 text-xs rounded-full font-medium border ${
                           session.status === 'completed'
-                            ? 'bg-green-600/20 text-green-300'
+                            ? 'bg-green-100 text-green-700 border-green-300'
                             : session.status === 'active'
-                            ? 'bg-blue-600/20 text-blue-300'
-                            : 'bg-gray-600/20 text-gray-300'
+                            ? 'bg-blue-100 text-blue-700 border-blue-300'
+                            : 'bg-gray-100 text-gray-700 border-gray-300'
                         }`}>
                           {session.status}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
                         <span className="font-bold">{session.final_score || 'N/A'}</span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
                         {session.elapsed_seconds ? `${session.elapsed_seconds}s` : 'N/A'}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
                         {guessCount} guess{guessCount !== 1 ? 'es' : ''}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-300/60">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]/60">
                         {new Date(session.started_at).toLocaleString()}
                       </td>
                     </tr>

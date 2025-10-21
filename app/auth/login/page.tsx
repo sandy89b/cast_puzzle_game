@@ -41,33 +41,33 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 py-12">
+    <div className="min-h-screen bg-gradient-to-br from-[#f5f3f0] via-[#fefefe] to-[#f9f7f4] flex items-center justify-center px-6 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-3 mb-4">
-            {/* <div className="w-12 h-12 rounded-lg overflow-hidden shadow-lg shadow-amber-500/30 ring-2 ring-amber-500/40">
+            {/* <div className="w-12 h-12 rounded-lg overflow-hidden shadow-lg shadow-[#57bc45]/30 ring-2 ring-[#57bc45]/40">
               <img src="/logo.png" alt="Cast Party" className="w-full h-full object-cover" />
             </div> */}
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent">
+            <h1 className="text-5xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent">
               Cast Party
             </h1>
           </div>
-          <p className="text-amber-300/70">Sign in to your account</p>
+          <p className="text-[#083c09]/70">Sign in to your account</p>
         </div>
 
-        <div className="relative overflow-hidden bg-gradient-to-br from-amber-950/30 via-amber-950/10 to-transparent border-2 border-amber-900/40 rounded-3xl p-8 backdrop-blur-sm shadow-lg shadow-amber-950/20">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-amber-600/10 rounded-full blur-3xl" />
+        <div className="relative overflow-hidden bg-white border-2 border-[#57bc45]/30 rounded-3xl p-8 backdrop-blur-sm shadow-lg shadow-gray-200/40">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[#57bc45]/10 rounded-full blur-3xl" />
           
           <div className="relative">
             <form onSubmit={handleLogin} className="space-y-6">
               {error && (
-                <div className="bg-rose-500/10 border-2 border-rose-500/40 text-rose-200 px-4 py-3 rounded-xl text-sm font-medium">
+                <div className="bg-rose-50 border-2 border-rose-300 text-rose-700 px-4 py-3 rounded-xl text-sm font-medium">
                   {error}
                 </div>
               )}
 
               <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-amber-200 mb-2">
+                <label htmlFor="email" className="block text-sm font-semibold text-[#083c09] mb-2">
                   Email Address
                 </label>
                 <input
@@ -76,13 +76,13 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full px-4 py-3.5 bg-black/40 border-2 border-amber-900/40 rounded-xl text-amber-100 placeholder-amber-700/50 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-amber-600/50 focus:ring-amber-700/20"
+                  className="w-full px-4 py-3.5 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] placeholder-gray-400 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-[#57bc45] focus:ring-[#57bc45]/20"
                   placeholder="you@example.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="password" className="block text-sm font-semibold text-amber-200 mb-2">
+                <label htmlFor="password" className="block text-sm font-semibold text-[#083c09] mb-2">
                   Password
                 </label>
                 <input
@@ -91,7 +91,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full px-4 py-3.5 bg-black/40 border-2 border-amber-900/40 rounded-xl text-amber-100 placeholder-amber-700/50 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-amber-600/50 focus:ring-amber-700/20"
+                  className="w-full px-4 py-3.5 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] placeholder-gray-400 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-[#57bc45] focus:ring-[#57bc45]/20"
                   placeholder="••••••••"
                 />
               </div>
@@ -99,21 +99,21 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 text-black font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:from-stone-700 disabled:to-stone-800 ring-1 ring-amber-400/50"
+                className="w-full bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-[#57bc45]/30 hover:shadow-[#57bc45]/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-500 ring-1 ring-[#57bc45]/50"
               >
                 {loading ? 'Signing in...' : 'Sign in'}
               </button>
             </form>
 
-            <div className="mt-6 text-center text-sm text-amber-300/70">
+            <div className="mt-6 text-center text-sm text-[#083c09]/70">
               Don't have an account?{' '}
-              <Link href="/auth/register" className="text-amber-300 hover:text-amber-200 font-semibold transition-colors">
+              <Link href="/auth/register" className="text-[#57bc45] hover:text-[#083c09] font-semibold transition-colors">
                 Sign up
               </Link>
             </div>
 
             <div className="mt-4 text-center">
-              <Link href="/" className="text-sm text-amber-400/50 hover:text-amber-400/70 transition-colors">
+              <Link href="/" className="text-sm text-[#083c09]/50 hover:text-[#57bc45] transition-colors">
                 Continue as guest
               </Link>
             </div>

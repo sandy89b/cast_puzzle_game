@@ -73,10 +73,10 @@ export default function RankingPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen text-amber-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-amber-300">Loading leaderboard...</p>
+          <div className="w-16 h-16 border-4 border-[#57bc45]/30 border-t-[#57bc45] rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-[#083c09]">Loading leaderboard...</p>
         </div>
       </div>
     )
@@ -85,28 +85,28 @@ export default function RankingPage() {
   const shouldShowAds = userTier === 'free'
 
   return (
-    <div className="min-h-screen text-amber-50">
+    <div className="min-h-screen bg-gradient-to-br from-[#f5f3f0] via-[#fefefe] to-[#f9f7f4] text-[#083c09]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-12">
-          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent mb-4">
             🏆 Top Players
           </h1>
-          <p className="text-amber-200/70 text-lg">
+          <p className="text-[#083c09]/70 text-lg">
             Monthly leaderboard - compete with the best puzzle solvers
           </p>
         </div>
 
-        <div className="relative overflow-hidden bg-gradient-to-br from-amber-900/30 via-amber-950/20 to-black/40 border-2 border-amber-700/40 rounded-3xl p-8 sm:p-10 backdrop-blur-sm shadow-2xl shadow-amber-900/20">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-amber-600/15 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-40 h-40 bg-amber-700/10 rounded-full blur-3xl" />
+        <div className="relative overflow-hidden bg-white border-2 border-[#57bc45]/30 rounded-3xl p-8 sm:p-10 backdrop-blur-sm shadow-2xl shadow-[#57bc45]/10">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-[#57bc45]/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-40 h-40 bg-yellow-100/50 rounded-full blur-3xl" />
           
           <div className="relative">
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent">
+              <h2 className="text-2xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent">
                 Monthly Rankings
               </h2>
-              <div className="text-sm text-amber-300/70">
+              <div className="text-sm text-[#083c09]/70">
                 Top {leaderboard.length} players
               </div>
             </div>
@@ -118,8 +118,8 @@ export default function RankingPage() {
                   key={player.id}
                   className={`relative overflow-hidden rounded-2xl p-6 transition-all duration-300 ${
                     player.isCurrentUser
-                      ? 'bg-gradient-to-r from-amber-600/30 via-amber-700/20 to-amber-800/10 border-2 border-amber-500/50 shadow-lg shadow-amber-600/20'
-                      : 'bg-amber-950/20 border-2 border-amber-900/30 hover:border-amber-800/50 hover:bg-amber-950/30'
+                      ? 'bg-gradient-to-r from-[#57bc45]/10 to-[#57bc45]/20 border-2 border-[#57bc45] shadow-lg shadow-[#57bc45]/20'
+                      : 'bg-white border-2 border-[#57bc45]/30 hover:border-[#57bc45]/50 hover:bg-[#57bc45]/5'
                   }`}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -127,7 +127,7 @@ export default function RankingPage() {
                   whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
                 >
                   {player.isCurrentUser && (
-                    <div className="absolute top-0 right-0 w-20 h-20 bg-amber-500/15 rounded-full blur-2xl" />
+                    <div className="absolute top-0 right-0 w-20 h-20 bg-[#57bc45]/15 rounded-full blur-2xl" />
                   )}
                   
                   <div className="relative flex items-center justify-between">
@@ -135,12 +135,12 @@ export default function RankingPage() {
                       {/* Position */}
                       <div className={`flex items-center justify-center w-12 h-12 rounded-xl font-bold text-lg ${
                         index === 0
-                          ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-black shadow-lg shadow-yellow-500/30'
+                          ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-[#083c09] shadow-lg shadow-yellow-500/30'
                           : index === 1
-                          ? 'bg-gradient-to-r from-gray-300 to-gray-400 text-black shadow-lg shadow-gray-400/30'
+                          ? 'bg-gradient-to-r from-gray-300 to-gray-400 text-[#083c09] shadow-lg shadow-gray-400/30'
                           : index === 2
-                          ? 'bg-gradient-to-r from-amber-600 to-amber-700 text-amber-100 shadow-lg shadow-amber-600/30'
-                          : 'bg-amber-800/40 text-amber-300 border-2 border-amber-700/40'
+                          ? 'bg-gradient-to-r from-[#57bc45] to-[#4a9c37] text-white shadow-lg shadow-[#57bc45]/30'
+                          : 'bg-[#57bc45]/20 text-[#083c09] border-2 border-[#57bc45]/40'
                       }`}>
                         {index < 3 ? (
                           <span className="text-2xl">
@@ -155,22 +155,22 @@ export default function RankingPage() {
                       <div>
                         <div className="flex items-center gap-2">
                           <h3 className={`text-lg font-bold ${
-                            player.isCurrentUser ? 'text-amber-200' : 'text-amber-100'
+                            player.isCurrentUser ? 'text-[#083c09]' : 'text-[#083c09]'
                           }`}>
                             {player.name}
                           </h3>
                           {player.subscriptionTier === 'plus' && (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-gradient-to-r from-amber-400 to-amber-500 text-black rounded-full shadow-lg">
+                            <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-yellow-400 text-[#083c09] rounded-full shadow-lg">
                               ⭐ Plus
                             </span>
                           )}
                           {player.isCurrentUser && (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-gradient-to-r from-amber-500 to-amber-600 text-amber-100 rounded-full shadow-lg">
+                            <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-gradient-to-r from-[#57bc45] to-[#6fd854] text-white rounded-full shadow-lg">
                               You
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center gap-4 text-sm text-amber-300/70">
+                        <div className="flex items-center gap-4 text-sm text-[#083c09]/70">
                           <span>🔥 {player.streak} day streak</span>
                           <span>🏆 Best: {player.longestStreak} days</span>
                         </div>
@@ -180,11 +180,11 @@ export default function RankingPage() {
                     {/* Score */}
                     <div className="text-right">
                       <div className={`text-2xl font-bold ${
-                        player.isCurrentUser ? 'text-amber-300' : 'text-amber-200'
+                        player.isCurrentUser ? 'text-[#57bc45]' : 'text-[#57bc45]'
                       }`}>
                         {player.score.toLocaleString()}
                       </div>
-                      <div className="text-xs text-amber-400 uppercase tracking-wider">
+                      <div className="text-xs text-[#083c09]/60 uppercase tracking-wider">
                         Monthly Score
                       </div>
                     </div>
@@ -194,9 +194,9 @@ export default function RankingPage() {
             </div>
 
             {/* Footer */}
-            <div className="mt-8 pt-6 border-t-2 border-amber-800/40">
-              <div className="text-center text-sm text-amber-300/70">
-                <p className="mb-2">💡 <strong>Tip:</strong> Play daily puzzles to climb the leaderboard!</p>
+            <div className="mt-8 pt-6 border-t-2 border-[#57bc45]/30">
+              <div className="text-center text-sm text-[#083c09]/70">
+                <p className="mb-2">💡 <strong className="text-[#083c09]">Tip:</strong> Play daily puzzles to climb the leaderboard!</p>
                 <p>Monthly scores reset at the beginning of each month.</p>
               </div>
             </div>
@@ -205,7 +205,7 @@ export default function RankingPage() {
 
         {/* Footer ad placement */}
         {shouldShowAds && (
-          <div className="mt-8 pt-8 border-t border-amber-800/30">
+          <div className="mt-8 pt-8 border-t border-[#57bc45]/30">
             <AdBanner position="bottom" className="mb-4" />
           </div>
         )}
@@ -213,7 +213,7 @@ export default function RankingPage() {
         <div className="mt-8 text-center">
           <Link 
             href="/" 
-            className="inline-flex items-center gap-2 text-sm text-amber-400/60 hover:text-amber-300 transition-colors duration-300"
+            className="inline-flex items-center gap-2 text-sm text-[#083c09]/60 hover:text-[#57bc45] transition-colors duration-300"
           >
             <span>←</span> Back to game
           </Link>

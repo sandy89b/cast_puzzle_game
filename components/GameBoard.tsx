@@ -8,12 +8,12 @@ interface GameBoardProps {
 }
 
 const tileClasses = {
-  empty: 'border-2 border-amber-900/30 bg-gradient-to-br from-amber-950/20 to-black/40 text-amber-800/40',
-  correct: 'border-2 border-amber-400/60 bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 text-black shadow-lg shadow-amber-500/40 font-black',
-  present: 'border-2 border-amber-500/50 bg-gradient-to-br from-amber-600 via-amber-700 to-amber-800 text-amber-100 shadow-lg shadow-amber-600/30 font-bold',
-  absent: 'border-2 border-amber-950/50 bg-gradient-to-br from-stone-800 to-stone-900 text-stone-500',
+  empty: 'border-2 border-[#57bc45]/20 bg-white text-gray-300',
+  correct: 'border-2 border-[#57bc45] bg-gradient-to-br from-[#57bc45] via-[#6fd854] to-[#57bc45] text-white shadow-lg shadow-[#57bc45]/40 font-black',
+  present: 'border-2 border-yellow-500 bg-gradient-to-br from-yellow-400 via-yellow-500 to-yellow-600 text-[#083c09] shadow-lg shadow-yellow-500/40 font-bold',
+  absent: 'border-2 border-gray-300 bg-gradient-to-br from-gray-400 to-gray-500 text-white',
   space: '',
-  visible: 'border-2 border-amber-500/40 bg-gradient-to-br from-amber-900/30 to-amber-950/30 text-amber-200 shadow-md shadow-amber-600/20',
+  visible: 'border-2 border-[#57bc45]/30 bg-gradient-to-br from-[#57bc45]/10 to-[#57bc45]/20 text-[#083c09] shadow-md shadow-[#57bc45]/10',
 }
 
 export default function GameBoard({ rows }: GameBoardProps) {

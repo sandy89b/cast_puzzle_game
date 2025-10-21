@@ -74,18 +74,18 @@ export default function GameWithAds({ puzzle, profile, leaderboard, isAuthentica
           />
           
           {/* Subscription CTA after ad */}
-          <div className="text-center p-6 bg-gradient-to-r from-amber-900/20 to-amber-950/20 border-2 border-amber-700/30 rounded-2xl mx-4">
-            <h3 className="text-amber-200 font-bold text-lg mb-2">
+          <div className="text-center p-6 bg-white border-2 border-[#57bc45]/30 rounded-2xl mx-4 shadow-lg">
+            <h3 className="text-[#083c09] font-bold text-lg mb-2">
               🎉 Great job! Ready for more?
             </h3>
-            <p className="text-amber-300/80 text-sm mb-4">
+            <p className="text-[#083c09]/70 text-sm mb-4">
               Go ad-free and unlock the full archive with Cast Party Plus!
             </p>
             <button
               onClick={() => window.location.href = '/subscription'}
-              className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold px-6 py-2 rounded-xl transition-all duration-300"
+              className="bg-gradient-to-r from-[#57bc45] to-[#6fd854] hover:from-[#6fd854] hover:to-[#57bc45] text-white font-bold px-6 py-2 rounded-xl transition-all duration-300 shadow-lg shadow-[#57bc45]/30"
             >
-              Upgrade to Plus
+              ✨ Upgrade to Plus
             </button>
           </div>
         </div>

@@ -59,60 +59,60 @@ export default function PuzzleTable({ puzzles }: { puzzles: Puzzle[] }) {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'draft':
-        return 'bg-gray-600/20 text-gray-300'
+        return 'bg-gray-100 text-gray-700 border border-gray-300'
       case 'scheduled':
-        return 'bg-blue-600/20 text-blue-300'
+        return 'bg-blue-100 text-blue-700 border border-blue-300'
       case 'published':
-        return 'bg-green-600/20 text-green-300'
+        return 'bg-green-100 text-green-700 border border-green-300'
       case 'archived':
-        return 'bg-amber-600/20 text-amber-300'
+        return 'bg-yellow-100 text-yellow-700 border border-yellow-300'
       default:
-        return 'bg-gray-600/20 text-gray-300'
+        return 'bg-gray-100 text-gray-700 border border-gray-300'
     }
   }
 
   return (
-    <div className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 overflow-hidden">
+    <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 overflow-hidden shadow-lg">
       <div className="overflow-x-auto">
         <table className="w-full">
-          <thead className="bg-amber-900/30 border-b border-amber-900/40">
+          <thead className="bg-[#57bc45]/20 border-b-2 border-[#57bc45]">
             <tr>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                 ID
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                 Title
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                 Type
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                 Difficulty
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                 Status
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                 Hints
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                 Points
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                 Actions
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-amber-900/30">
+          <tbody className="divide-y divide-[#57bc45]/20">
             {puzzles.length === 0 ? (
               <tr>
-                <td colSpan={8} className="px-6 py-12 text-center text-amber-300/60">
+                <td colSpan={8} className="px-6 py-12 text-center text-[#083c09]/60">
                   <div className="flex flex-col items-center gap-3">
                     <span className="text-4xl">🎬</span>
                     <p>No puzzles found</p>
                     <Link
                       href="/admin/puzzles/new"
-                      className="text-amber-400 hover:text-amber-300 underline"
+                      className="text-[#57bc45] hover:text-[#083c09] underline"
                     >
                       Create your first puzzle
                     </Link>
@@ -121,18 +121,18 @@ export default function PuzzleTable({ puzzles }: { puzzles: Puzzle[] }) {
               </tr>
             ) : (
               paginatedPuzzles.map((puzzle) => (
-                <tr key={puzzle.id} className="hover:bg-amber-900/20 transition-colors">
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-300">
+                <tr key={puzzle.id} className="hover:bg-[#57bc45]/10 transition-colors">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09] font-medium">
                     #{puzzle.id}
                   </td>
-                  <td className="px-6 py-4 text-sm text-amber-200">
+                  <td className="px-6 py-4 text-sm text-[#083c09]">
                     <div className="font-medium max-w-xs truncate">{puzzle.title}</div>
-                    <div className="text-xs text-amber-300/60 mt-1">{puzzle.solution}</div>
+                    <div className="text-xs text-[#083c09]/60 mt-1">{puzzle.solution}</div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
                     {puzzle.puzzle_type}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
                     {puzzle.difficulty || 'Standard'}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
@@ -140,24 +140,24 @@ export default function PuzzleTable({ puzzles }: { puzzles: Puzzle[] }) {
                       {puzzle.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
                     {puzzle.puzzle_hints?.length || 0} / {puzzle.hint_allowance}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
                     {puzzle.starting_points}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm">
                     <div className="flex items-center gap-2">
                       <Link
                         href={`/admin/puzzles/${puzzle.id}/edit`}
-                        className="px-3 py-1.5 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 rounded-lg transition-colors"
+                        className="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 text-blue-900 border border-blue-300 rounded-lg transition-colors font-medium"
                       >
                         Edit
                       </Link>
                       <button
                         onClick={() => handleDelete(puzzle.id)}
                         disabled={deleting === puzzle.id}
-                        className="px-3 py-1.5 bg-red-600/20 hover:bg-red-600/30 text-red-300 rounded-lg transition-colors disabled:opacity-50"
+                        className="px-3 py-1.5 bg-red-100 hover:bg-red-200 text-red-700 border border-red-300 rounded-lg transition-colors disabled:opacity-50 font-medium"
                       >
                         {deleting === puzzle.id ? 'Deleting...' : 'Delete'}
                       </button>

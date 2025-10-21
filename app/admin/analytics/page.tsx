@@ -82,10 +82,10 @@ export default function AdminAnalyticsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen text-amber-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-amber-300">Loading...</p>
+          <div className="w-16 h-16 border-4 border-[#57bc45]/30 border-t-[#57bc45] rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-[#083c09]">Loading...</p>
         </div>
       </div>
     )
@@ -96,117 +96,117 @@ export default function AdminAnalyticsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-amber-100 mb-2">Analytics Dashboard</h1>
-        <p className="text-amber-300/70">Detailed statistics and insights</p>
+        <h1 className="text-3xl font-bold text-[#083c09] mb-2">Analytics Dashboard</h1>
+        <p className="text-[#083c09]/70">Detailed statistics and insights</p>
       </div>
 
       {/* Puzzle Stats */}
       <div>
-        <h2 className="text-xl font-bold text-amber-200 mb-4">Puzzle Statistics</h2>
+        <h2 className="text-xl font-bold text-[#083c09] mb-4">Puzzle Statistics</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-gradient-to-br from-blue-950/30 to-blue-950/10 rounded-2xl border-2 border-blue-900/40 p-6">
+          <div className="bg-white rounded-2xl border-2 border-blue-300 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">🎬</div>
-            <div className="text-3xl font-bold text-blue-300">{totalPuzzles || 0}</div>
-            <div className="text-sm text-blue-200/70">Total Puzzles</div>
+            <div className="text-3xl font-bold text-blue-600">{totalPuzzles || 0}</div>
+            <div className="text-sm text-blue-700/70 font-medium">Total Puzzles</div>
           </div>
-          <div className="bg-gradient-to-br from-green-950/30 to-green-950/10 rounded-2xl border-2 border-green-900/40 p-6">
+          <div className="bg-white rounded-2xl border-2 border-green-300 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">✅</div>
-            <div className="text-3xl font-bold text-green-300">{publishedPuzzles || 0}</div>
-            <div className="text-sm text-green-200/70">Published</div>
+            <div className="text-3xl font-bold text-green-600">{publishedPuzzles || 0}</div>
+            <div className="text-sm text-green-700/70 font-medium">Published</div>
           </div>
-          <div className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 p-6">
+          <div className="bg-white rounded-2xl border-2 border-[#57bc45]/40 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">📝</div>
-            <div className="text-3xl font-bold text-amber-300">{draftPuzzles || 0}</div>
-            <div className="text-sm text-amber-200/70">Drafts</div>
+            <div className="text-3xl font-bold text-[#57bc45]">{draftPuzzles || 0}</div>
+            <div className="text-sm text-[#083c09]/70 font-medium">Drafts</div>
           </div>
         </div>
       </div>
 
       {/* User Stats */}
       <div>
-        <h2 className="text-xl font-bold text-amber-200 mb-4">User Statistics</h2>
+        <h2 className="text-xl font-bold text-[#083c09] mb-4">User Statistics</h2>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <div className="bg-gradient-to-br from-purple-950/30 to-purple-950/10 rounded-2xl border-2 border-purple-900/40 p-6">
+          <div className="bg-white rounded-2xl border-2 border-purple-300 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">👥</div>
-            <div className="text-3xl font-bold text-purple-300">{totalUsers || 0}</div>
-            <div className="text-sm text-purple-200/70">Total Users</div>
+            <div className="text-3xl font-bold text-purple-600">{totalUsers || 0}</div>
+            <div className="text-sm text-purple-700/70 font-medium">Total Users</div>
           </div>
-          <div className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 p-6">
+          <div className="bg-white rounded-2xl border-2 border-[#57bc45]/40 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">⭐</div>
-            <div className="text-3xl font-bold text-amber-300">{plusUsers || 0}</div>
-            <div className="text-sm text-amber-200/70">Plus Subscribers</div>
+            <div className="text-3xl font-bold text-[#57bc45]">{plusUsers || 0}</div>
+            <div className="text-sm text-[#083c09]/70 font-medium">Plus Subscribers</div>
           </div>
-          <div className="bg-gradient-to-br from-green-950/30 to-green-950/10 rounded-2xl border-2 border-green-900/40 p-6">
+          <div className="bg-white rounded-2xl border-2 border-green-300 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">📊</div>
-            <div className="text-3xl font-bold text-green-300">{subscriptionRate}%</div>
-            <div className="text-sm text-green-200/70">Subscription Rate</div>
+            <div className="text-3xl font-bold text-green-600">{subscriptionRate}%</div>
+            <div className="text-sm text-green-700/70 font-medium">Subscription Rate</div>
           </div>
-          <div className="bg-gradient-to-br from-blue-950/30 to-blue-950/10 rounded-2xl border-2 border-blue-900/40 p-6">
+          <div className="bg-white rounded-2xl border-2 border-blue-300 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">💰</div>
-            <div className="text-3xl font-bold text-blue-300">${((plusUsers || 0) * 1.99).toFixed(2)}</div>
-            <div className="text-sm text-blue-200/70">Est. MRR</div>
+            <div className="text-3xl font-bold text-blue-600">${((plusUsers || 0) * 1.99).toFixed(2)}</div>
+            <div className="text-sm text-blue-700/70 font-medium">Est. MRR</div>
           </div>
         </div>
       </div>
 
       {/* Game Stats */}
       <div>
-        <h2 className="text-xl font-bold text-amber-200 mb-4">Game Performance</h2>
+        <h2 className="text-xl font-bold text-[#083c09] mb-4">Game Performance</h2>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <div className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 p-6">
+          <div className="bg-white rounded-2xl border-2 border-[#57bc45]/40 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">🎮</div>
-            <div className="text-3xl font-bold text-amber-300">{totalSessions || 0}</div>
-            <div className="text-sm text-amber-200/70">Total Sessions</div>
+            <div className="text-3xl font-bold text-[#57bc45]">{totalSessions || 0}</div>
+            <div className="text-sm text-[#083c09]/70 font-medium">Total Sessions</div>
           </div>
-          <div className="bg-gradient-to-br from-green-950/30 to-green-950/10 rounded-2xl border-2 border-green-900/40 p-6">
+          <div className="bg-white rounded-2xl border-2 border-green-300 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">✓</div>
-            <div className="text-3xl font-bold text-green-300">{completedSessions || 0}</div>
-            <div className="text-sm text-green-200/70">Completed</div>
+            <div className="text-3xl font-bold text-green-600">{completedSessions || 0}</div>
+            <div className="text-sm text-green-700/70 font-medium">Completed</div>
           </div>
-          <div className="bg-gradient-to-br from-blue-950/30 to-blue-950/10 rounded-2xl border-2 border-blue-900/40 p-6">
+          <div className="bg-white rounded-2xl border-2 border-blue-300 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">📈</div>
-            <div className="text-3xl font-bold text-blue-300">{completionRate}%</div>
-            <div className="text-sm text-blue-200/70">Completion Rate</div>
+            <div className="text-3xl font-bold text-blue-600">{completionRate}%</div>
+            <div className="text-sm text-blue-700/70 font-medium">Completion Rate</div>
           </div>
-          <div className="bg-gradient-to-br from-purple-950/30 to-purple-950/10 rounded-2xl border-2 border-purple-900/40 p-6">
+          <div className="bg-white rounded-2xl border-2 border-purple-300 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">⏱️</div>
-            <div className="text-3xl font-bold text-purple-300">{avgTime}s</div>
-            <div className="text-sm text-purple-200/70">Avg. Time</div>
+            <div className="text-3xl font-bold text-purple-600">{avgTime}s</div>
+            <div className="text-sm text-purple-700/70 font-medium">Avg. Time</div>
           </div>
         </div>
       </div>
 
       {/* Score Distribution */}
-      <div className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 p-6">
-        <h2 className="text-xl font-bold text-amber-200 mb-6">Score Distribution</h2>
+      <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-lg">
+        <h2 className="text-xl font-bold text-[#083c09] mb-6">Score Distribution</h2>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          <div className="text-center p-4 bg-black/20 rounded-lg border border-amber-900/30">
-            <div className="text-2xl font-bold text-amber-300">{avgScore}</div>
-            <div className="text-xs text-amber-200/70 mt-1">Average Score</div>
+          <div className="text-center p-4 bg-[#57bc45]/10 rounded-lg border-2 border-[#57bc45]/30">
+            <div className="text-2xl font-bold text-[#57bc45]">{avgScore}</div>
+            <div className="text-xs text-[#083c09]/70 mt-1 font-medium">Average Score</div>
           </div>
-          <div className="text-center p-4 bg-black/20 rounded-lg border border-amber-900/30">
-            <div className="text-2xl font-bold text-green-300">
+          <div className="text-center p-4 bg-green-50 rounded-lg border-2 border-green-300">
+            <div className="text-2xl font-bold text-green-600">
               {completedSessionsData.filter((s: any) => s.final_score >= 100).length}
             </div>
-            <div className="text-xs text-amber-200/70 mt-1">100+ Points</div>
+            <div className="text-xs text-green-700/70 mt-1 font-medium">100+ Points</div>
           </div>
-          <div className="text-center p-4 bg-black/20 rounded-lg border border-amber-900/30">
-            <div className="text-2xl font-bold text-blue-300">
+          <div className="text-center p-4 bg-blue-50 rounded-lg border-2 border-blue-300">
+            <div className="text-2xl font-bold text-blue-600">
               {completedSessionsData.filter((s: any) => s.final_score >= 90 && s.final_score < 100).length}
             </div>
-            <div className="text-xs text-amber-200/70 mt-1">90-99 Points</div>
+            <div className="text-xs text-blue-700/70 mt-1 font-medium">90-99 Points</div>
           </div>
-          <div className="text-center p-4 bg-black/20 rounded-lg border border-amber-900/30">
-            <div className="text-2xl font-bold text-amber-300">
+          <div className="text-center p-4 bg-yellow-50 rounded-lg border-2 border-yellow-300">
+            <div className="text-2xl font-bold text-yellow-600">
               {completedSessionsData.filter((s: any) => s.final_score >= 80 && s.final_score < 90).length}
             </div>
-            <div className="text-xs text-amber-200/70 mt-1">80-89 Points</div>
+            <div className="text-xs text-yellow-700/70 mt-1 font-medium">80-89 Points</div>
           </div>
-          <div className="text-center p-4 bg-black/20 rounded-lg border border-amber-900/30">
-            <div className="text-2xl font-bold text-red-300">
+          <div className="text-center p-4 bg-red-50 rounded-lg border-2 border-red-300">
+            <div className="text-2xl font-bold text-red-600">
               {completedSessionsData.filter((s: any) => s.final_score < 80).length}
             </div>
-            <div className="text-xs text-amber-200/70 mt-1">Below 80</div>
+            <div className="text-xs text-red-700/70 mt-1 font-medium">Below 80</div>
           </div>
         </div>
       </div>

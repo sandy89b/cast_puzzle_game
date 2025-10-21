@@ -38,10 +38,56 @@ export default function AdminDashboard() {
       ])
 
       const statsData = [
-        { label: 'Total Puzzles', value: totalPuzzles || 0, icon: '🎬', color: 'from-blue-500 to-blue-600' },
-        { label: 'Total Users', value: totalUsers || 0, icon: '👥', color: 'from-green-500 to-green-600' },
-        { label: 'Game Sessions', value: totalSessions || 0, icon: '🎮', color: 'from-purple-500 to-purple-600' },
-        { label: 'Active Now', value: activeSessions || 0, icon: '⚡', color: 'from-amber-500 to-amber-600' },
+        { 
+          label: 'Total Puzzles', 
+          value: totalPuzzles || 0, 
+          icon: (
+            <svg className="w-10 h-10 text-blue-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="2" />
+              <path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5" />
+            </svg>
+          ), 
+          color: 'from-blue-500 to-blue-600',
+          iconColor: 'text-blue-500'
+        },
+        { 
+          label: 'Total Users', 
+          value: totalUsers || 0, 
+          icon: (
+            <svg className="w-10 h-10 text-green-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          ), 
+          color: 'from-green-500 to-green-600',
+          iconColor: 'text-green-500'
+        },
+        { 
+          label: 'Game Sessions', 
+          value: totalSessions || 0, 
+          icon: (
+            <svg className="w-10 h-10 text-purple-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <rect x="6" y="4" width="12" height="13" rx="2" />
+              <path d="M9 17v4M15 17v4M7 21h10M12 4v3" />
+              <circle cx="9" cy="10" r="1" fill="currentColor" />
+              <circle cx="15" cy="10" r="1" fill="currentColor" />
+            </svg>
+          ), 
+          color: 'from-purple-500 to-purple-600',
+          iconColor: 'text-purple-500'
+        },
+        { 
+          label: 'Active Now', 
+          value: activeSessions || 0, 
+          icon: (
+            <svg className="w-10 h-10 text-amber-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+          ), 
+          color: 'from-amber-500 to-amber-600',
+          iconColor: 'text-amber-500'
+        },
       ]
 
       setStats(statsData)
@@ -55,10 +101,10 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen text-amber-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-amber-300">Loading...</p>
+          <div className="w-16 h-16 border-4 border-[#57bc45]/30 border-t-[#57bc45] rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-[#083c09]">Loading...</p>
         </div>
       </div>
     )
@@ -67,8 +113,8 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-amber-100 mb-2">Dashboard</h1>
-        <p className="text-amber-300/70">Welcome to Cast Party Admin Panel</p>
+        <h1 className="text-3xl font-bold text-[#083c09] mb-2">Dashboard</h1>
+        <p className="text-[#083c09]/70">Welcome to Cast Party Admin Panel</p>
       </div>
 
       {/* Stats Grid */}
@@ -76,15 +122,17 @@ export default function AdminDashboard() {
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 p-6 backdrop-blur-sm"
+            className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <div className="flex items-center justify-between mb-4">
-              <span className="text-3xl">{stat.icon}</span>
+              <div>
+                {stat.icon}
+              </div>
               <div className={`text-3xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}>
                 {stat.value}
               </div>
             </div>
-            <div className="text-amber-200/70 text-sm font-medium">{stat.label}</div>
+            <div className="text-[#083c09]/70 text-sm font-medium">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -92,9 +140,12 @@ export default function AdminDashboard() {
       {/* Recent Activity Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Sessions */}
-        <div className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 p-6">
-          <h2 className="text-xl font-bold text-amber-200 mb-4 flex items-center gap-2">
-            <span>🕐</span>
+        <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-lg">
+          <h2 className="text-xl font-bold text-[#083c09] mb-4 flex items-center gap-2">
+            <svg className="w-6 h-6 text-[#57bc45]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
             Recent Game Sessions
           </h2>
           <div className="space-y-3">
@@ -102,21 +153,21 @@ export default function AdminDashboard() {
               recentSessions.map((session: any) => (
                 <div
                   key={session.id}
-                  className="bg-black/20 rounded-lg p-4 border border-amber-900/30"
+                  className="bg-[#57bc45]/10 rounded-lg p-4 border-2 border-[#57bc45]/30 hover:border-[#57bc45]/50 transition-all duration-300"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-amber-200 font-medium">
+                    <span className="text-[#083c09] font-medium">
                       {session.puzzles?.title || 'Unknown Puzzle'}
                     </span>
-                    <span className={`text-xs px-2 py-1 rounded-full ${
+                    <span className={`text-xs px-2 py-1 rounded-full font-medium ${
                       session.status === 'completed' 
-                        ? 'bg-green-600/20 text-green-300' 
-                        : 'bg-amber-600/20 text-amber-300'
+                        ? 'bg-green-100 text-green-700 border border-green-300' 
+                        : 'bg-yellow-100 text-yellow-700 border border-yellow-300'
                     }`}>
                       {session.status}
                     </span>
                   </div>
-                  <div className="flex items-center gap-4 text-sm text-amber-300/60">
+                  <div className="flex items-center gap-4 text-sm text-[#083c09]/60">
                     <span>Score: {session.final_score || 'N/A'}</span>
                     <span>•</span>
                     <span>Time: {session.elapsed_seconds ? `${session.elapsed_seconds}s` : 'N/A'}</span>
@@ -124,15 +175,18 @@ export default function AdminDashboard() {
                 </div>
               ))
             ) : (
-              <p className="text-amber-300/60 text-center py-4">No recent sessions</p>
+              <p className="text-[#083c09]/60 text-center py-4">No recent sessions</p>
             )}
           </div>
         </div>
 
         {/* Top Players */}
-        <div className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 p-6">
-          <h2 className="text-xl font-bold text-amber-200 mb-4 flex items-center gap-2">
-            <span>🏆</span>
+        <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-lg">
+          <h2 className="text-xl font-bold text-[#083c09] mb-4 flex items-center gap-2">
+            <svg className="w-6 h-6 text-[#57bc45]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+            </svg>
             Top Players This Month
           </h2>
           <div className="space-y-3">
@@ -140,7 +194,7 @@ export default function AdminDashboard() {
               topPlayers.map((player: any, index: number) => (
                 <div
                   key={player.user_id}
-                  className="bg-black/20 rounded-lg p-4 border border-amber-900/30"
+                  className="bg-[#57bc45]/10 rounded-lg p-4 border-2 border-[#57bc45]/30 hover:border-[#57bc45]/50 transition-all duration-300"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
@@ -148,20 +202,20 @@ export default function AdminDashboard() {
                         {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '🏅'}
                       </span>
                       <div>
-                        <div className="text-amber-200 font-medium">
+                        <div className="text-[#083c09] font-medium">
                           Player {player.user_id.slice(0, 8)}
                         </div>
-                        <div className="text-xs text-amber-300/60">
+                        <div className="text-xs text-[#083c09]/60">
                           Streak: {player.current_streak} days
                         </div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-lg font-bold text-amber-300">
+                      <div className="text-lg font-bold text-[#57bc45]">
                         {player.monthly_score}
                       </div>
                       {player.subscription_tier === 'plus' && (
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-amber-600/20 text-amber-300">
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700 border border-yellow-300 font-medium">
                           Plus
                         </span>
                       )}
@@ -170,44 +224,54 @@ export default function AdminDashboard() {
                 </div>
               ))
             ) : (
-              <p className="text-amber-300/60 text-center py-4">No players yet</p>
+              <p className="text-[#083c09]/60 text-center py-4">No players yet</p>
             )}
           </div>
         </div>
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 p-6">
-        <h2 className="text-xl font-bold text-amber-200 mb-4">Quick Actions</h2>
+      <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-lg">
+        <h2 className="text-xl font-bold text-[#083c09] mb-4">Quick Actions</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <a
             href="/admin/puzzles/new"
-            className="flex items-center gap-3 p-4 rounded-xl bg-gradient-to-r from-amber-600/20 to-amber-700/10 border border-amber-500/40 hover:border-amber-400/50 transition-all duration-300"
+            className="flex items-center gap-3 p-4 rounded-xl bg-gradient-to-r from-[#57bc45]/10 to-[#57bc45]/20 border-2 border-[#57bc45]/40 hover:border-[#57bc45] hover:shadow-lg hover:shadow-[#57bc45]/20 transition-all duration-300"
           >
-            <span className="text-2xl">➕</span>
+            <svg className="w-7 h-7 text-[#57bc45]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="16" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+            </svg>
             <div>
-              <div className="font-semibold text-amber-200">Add New Puzzle</div>
-              <div className="text-xs text-amber-300/60">Create a new movie puzzle</div>
+              <div className="font-semibold text-[#083c09]">Add New Puzzle</div>
+              <div className="text-xs text-[#083c09]/60">Create a new movie puzzle</div>
             </div>
           </a>
           <a
             href="/admin/users"
-            className="flex items-center gap-3 p-4 rounded-xl bg-gradient-to-r from-blue-600/20 to-blue-700/10 border border-blue-500/40 hover:border-blue-400/50 transition-all duration-300"
+            className="flex items-center gap-3 p-4 rounded-xl bg-gradient-to-r from-blue-50 to-blue-100 border-2 border-blue-300 hover:border-blue-400 hover:shadow-lg hover:shadow-blue-200/40 transition-all duration-300"
           >
-            <span className="text-2xl">👥</span>
+            <svg className="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
             <div>
-              <div className="font-semibold text-amber-200">Manage Users</div>
-              <div className="text-xs text-amber-300/60">View and edit user profiles</div>
+              <div className="font-semibold text-blue-900">Manage Users</div>
+              <div className="text-xs text-blue-700/60">View and edit user profiles</div>
             </div>
           </a>
           <a
             href="/admin/analytics"
-            className="flex items-center gap-3 p-4 rounded-xl bg-gradient-to-r from-purple-600/20 to-purple-700/10 border border-purple-500/40 hover:border-purple-400/50 transition-all duration-300"
+            className="flex items-center gap-3 p-4 rounded-xl bg-gradient-to-r from-purple-50 to-purple-100 border-2 border-purple-300 hover:border-purple-400 hover:shadow-lg hover:shadow-purple-200/40 transition-all duration-300"
           >
-            <span className="text-2xl">📊</span>
+            <svg className="w-7 h-7 text-purple-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
             <div>
-              <div className="font-semibold text-amber-200">View Analytics</div>
-              <div className="text-xs text-amber-300/60">Detailed game statistics</div>
+              <div className="font-semibold text-purple-900">View Analytics</div>
+              <div className="text-xs text-purple-700/60">Detailed game statistics</div>
             </div>
           </a>
         </div>

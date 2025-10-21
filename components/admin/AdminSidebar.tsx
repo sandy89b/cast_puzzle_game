@@ -59,12 +59,12 @@ export default function AdminSidebar() {
   ]
 
   return (
-    <aside className="w-64 min-h-screen bg-gradient-to-b from-amber-950/40 to-amber-950/20 border-r border-amber-900/40">
+    <aside className="w-64 min-h-screen bg-white border-r-2 border-[#57bc45]/30 shadow-lg">
       <div className="p-6">
-        <h1 className="text-2xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent mb-2">
+        <h1 className="text-2xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent mb-2">
           Admin Panel
         </h1>
-        <p className="text-amber-400 text-sm">Cast Party Game</p>
+        <p className="text-[#57bc45] text-sm font-medium">Cast Party Game</p>
       </div>
 
       <nav className="px-3 space-y-1">
@@ -77,11 +77,11 @@ export default function AdminSidebar() {
               href={item.href}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
                 isActive
-                  ? 'bg-gradient-to-r from-amber-600/30 to-amber-700/20 text-amber-100 border border-amber-500/40'
-                  : 'text-amber-200/70 hover:bg-amber-900/30 hover:text-amber-100'
+                  ? 'bg-gradient-to-r from-[#57bc45]/20 to-[#57bc45]/10 text-[#083c09] border-2 border-[#57bc45] shadow-md shadow-[#57bc45]/20'
+                  : 'text-[#083c09]/70 hover:bg-[#57bc45]/10 hover:text-[#083c09]'
               }`}
             >
-              <span className="text-amber-400">{item.icon}</span>
+              <span className={isActive ? 'text-[#57bc45]' : 'text-[#083c09]/60'}>{item.icon}</span>
               <span className="font-medium">{item.label}</span>
             </Link>
           )

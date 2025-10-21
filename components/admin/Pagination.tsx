@@ -65,14 +65,14 @@ export default function Pagination({
   }
 
   return (
-    <div className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 p-6">
+    <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-lg">
       <div className="flex items-center justify-between gap-4">
         {/* Left spacer for layout balance */}
         <div className="flex-1"></div>
 
         {/* Items per page dropdown - centered */}
         <div className="flex items-center gap-3 flex-shrink-0">
-          <span className="text-sm text-amber-200/70">Show:</span>
+          <span className="text-sm text-[#083c09]/70 font-medium">Show:</span>
           <select
             value={itemsPerPage === totalItems ? 'all' : itemsPerPage}
             onChange={(e) => {
@@ -80,23 +80,23 @@ export default function Pagination({
               onItemsPerPageChange(value)
               onPageChange(1) // Reset to first page when changing items per page
             }}
-            className="px-4 py-2 text-sm rounded-lg bg-amber-900/30 text-amber-200 border-2 border-amber-800/40 hover:bg-amber-900/50 focus:outline-none focus:border-amber-600 transition-all duration-300 cursor-pointer"
+            className="px-4 py-2 text-sm rounded-lg bg-white text-[#083c09] border-2 border-[#57bc45]/40 hover:border-[#57bc45] focus:outline-none focus:border-[#57bc45] transition-all duration-300 cursor-pointer"
           >
             {itemsPerPageOptions.map((option) => (
-              <option key={option} value={option} className="bg-amber-950 text-amber-200">
+              <option key={option} value={option} className="bg-white text-[#083c09]">
                 {option}
               </option>
             ))}
-            <option value="all" className="bg-amber-950 text-amber-200">
+            <option value="all" className="bg-white text-[#083c09]">
               All
             </option>
           </select>
           
           {/* Page info */}
-          <div className="text-sm text-amber-200/70">
-            Showing <span className="text-amber-300 font-semibold">{startItem}</span> to{' '}
-            <span className="text-amber-300 font-semibold">{endItem}</span> of{' '}
-            <span className="text-amber-300 font-semibold">{totalItems}</span> items
+          <div className="text-sm text-[#083c09]/70">
+            Showing <span className="text-[#57bc45] font-semibold">{startItem}</span> to{' '}
+            <span className="text-[#57bc45] font-semibold">{endItem}</span> of{' '}
+            <span className="text-[#57bc45] font-semibold">{totalItems}</span> items
           </div>
         </div>
 
@@ -108,7 +108,7 @@ export default function Pagination({
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className=" cursor-pointer p-2 rounded-lg bg-amber-900/30 text-amber-200 hover:bg-amber-900/50 border border-amber-800/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                className=" cursor-pointer p-2 rounded-lg bg-white text-[#083c09] hover:bg-[#57bc45]/10 border-2 border-[#57bc45]/40 hover:border-[#57bc45] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
                 title="Previous page"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -125,10 +125,10 @@ export default function Pagination({
                     disabled={page === '...'}
                     className={`min-w-[40px] px-3 py-2 text-sm rounded-lg transition-all duration-300 cursor-pointer ${
                       page === currentPage
-                        ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-black font-semibold shadow-lg shadow-amber-500/30'
+                        ? 'bg-gradient-to-r from-[#57bc45] to-[#6fd854] text-white font-semibold shadow-lg shadow-[#57bc45]/30'
                         : page === '...'
-                        ? 'text-amber-300/50 cursor-default'
-                        : 'bg-amber-900/30 text-amber-200 hover:bg-amber-900/50 border border-amber-800/40'
+                        ? 'text-[#083c09]/50 cursor-default'
+                        : 'bg-white text-[#083c09] hover:bg-[#57bc45]/10 border-2 border-[#57bc45]/40 hover:border-[#57bc45]'
                     }`}
                   >
                     {page}
@@ -140,7 +140,7 @@ export default function Pagination({
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="p-2 rounded-lg bg-amber-900/30 text-amber-200 hover:bg-amber-900/50 border border-amber-800/40 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 cursor-pointer"
+                className="p-2 rounded-lg bg-white text-[#083c09] hover:bg-[#57bc45]/10 border-2 border-[#57bc45]/40 hover:border-[#57bc45] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 cursor-pointer"
                 title="Next page"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

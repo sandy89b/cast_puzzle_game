@@ -100,23 +100,23 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen text-amber-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-amber-300">Loading...</p>
+          <div className="w-16 h-16 border-4 border-[#57bc45]/30 border-t-[#57bc45] rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-[#083c09]">Loading...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen text-amber-50">
+    <div className="min-h-screen bg-gradient-to-br from-[#f5f3f0] via-[#fefefe] to-[#f9f7f4] text-[#083c09]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-12">
-          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent mb-4">
             Dashboard
           </h1>
-          <p className="text-amber-200/70 text-lg">
+          <p className="text-[#083c09]/70 text-lg">
             Manage your account and subscription
           </p>
         </div>
@@ -124,59 +124,59 @@ export default function DashboardPage() {
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Stats Section */}
           <div className="space-y-6">
-            <div className="relative overflow-hidden bg-gradient-to-br from-amber-900/30 via-amber-950/20 to-black/40 border-2 border-amber-700/40 rounded-3xl p-8 backdrop-blur-sm shadow-2xl shadow-amber-900/20">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-amber-600/10 rounded-full blur-3xl" />
+            <div className="relative overflow-hidden bg-white border-2 border-[#57bc45]/30 rounded-3xl p-8 backdrop-blur-sm shadow-lg shadow-[#57bc45]/10">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#57bc45]/10 rounded-full blur-3xl" />
               
               <div className="relative">
-                <h2 className="text-2xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent mb-6">
+                <h2 className="text-2xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent mb-6">
                   📊 Your Stats
                 </h2>
                 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="text-center p-4 rounded-xl bg-amber-950/20 border-2 border-amber-900/30">
-                    <div className="text-2xl font-bold text-amber-300 mb-1">{profile?.points_balance || 0}</div>
-                    <div className="text-xs text-amber-400 uppercase tracking-wider">Points</div>
+                  <div className="text-center p-4 rounded-xl bg-gradient-to-br from-[#57bc45]/10 to-[#57bc45]/20 border-2 border-[#57bc45]">
+                    <div className="text-2xl font-bold text-[#57bc45] mb-1">{profile?.points_balance || 0}</div>
+                    <div className="text-xs text-[#083c09] uppercase tracking-wider font-semibold">Points</div>
                   </div>
-                  <div className="text-center p-4 rounded-xl bg-amber-950/20 border-2 border-amber-900/30">
-                    <div className="text-2xl font-bold text-amber-300 mb-1">{profile?.current_streak || 0}</div>
-                    <div className="text-xs text-amber-400 uppercase tracking-wider">Streak</div>
+                  <div className="text-center p-4 rounded-xl bg-gradient-to-br from-orange-50 to-orange-100 border-2 border-orange-400">
+                    <div className="text-2xl font-bold text-orange-600 mb-1">{profile?.current_streak || 0}</div>
+                    <div className="text-xs text-orange-700 uppercase tracking-wider font-semibold">Streak</div>
                   </div>
-                  <div className="text-center p-4 rounded-xl bg-amber-950/20 border-2 border-amber-900/30">
-                    <div className="text-2xl font-bold text-amber-300 mb-1">{profile?.monthly_score || 0}</div>
-                    <div className="text-xs text-amber-400 uppercase tracking-wider">Monthly</div>
+                  <div className="text-center p-4 rounded-xl bg-[#57bc45]/10 border-2 border-[#57bc45]/30">
+                    <div className="text-2xl font-bold text-[#57bc45] mb-1">{profile?.monthly_score || 0}</div>
+                    <div className="text-xs text-[#083c09] uppercase tracking-wider font-semibold">Monthly</div>
                   </div>
-                  <div className="text-center p-4 rounded-xl bg-amber-950/20 border-2 border-amber-900/30">
-                    <div className="text-2xl font-bold text-amber-300 mb-1">{profile?.longest_streak || 0}</div>
-                    <div className="text-xs text-amber-400 uppercase tracking-wider">Best Streak</div>
+                  <div className="text-center p-4 rounded-xl bg-[#57bc45]/10 border-2 border-[#57bc45]/30">
+                    <div className="text-2xl font-bold text-[#57bc45] mb-1">{profile?.longest_streak || 0}</div>
+                    <div className="text-xs text-[#083c09] uppercase tracking-wider font-semibold">Best Streak</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="relative overflow-hidden bg-gradient-to-br from-amber-900/30 via-amber-950/20 to-black/40 border-2 border-amber-700/40 rounded-3xl p-8 backdrop-blur-sm shadow-2xl shadow-amber-900/20">
-              <div className="absolute top-0 left-0 w-32 h-32 bg-amber-600/10 rounded-full blur-3xl" />
+            <div className="relative overflow-hidden bg-white border-2 border-[#57bc45]/30 rounded-3xl p-8 backdrop-blur-sm shadow-lg shadow-[#57bc45]/10">
+              <div className="absolute top-0 left-0 w-32 h-32 bg-[#57bc45]/10 rounded-full blur-3xl" />
               
               <div className="relative">
-                <h2 className="text-2xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent mb-6">
+                <h2 className="text-2xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent mb-6">
                   🎮 Quick Actions
                 </h2>
                 
                 <div className="space-y-4">
                   <Link
                     href="/"
-                    className="block w-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 text-black font-bold py-3 px-6 rounded-xl shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-300 ring-1 ring-amber-400/50 text-center"
+                    className="block w-full bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-[#57bc45]/30 hover:shadow-[#57bc45]/50 transition-all duration-300 ring-1 ring-[#57bc45]/50 text-center"
                   >
                     🎬 Play Daily Puzzle
                   </Link>
                   <Link
                     href="/ranking"
-                    className="block w-full bg-amber-950/30 border-2 border-amber-800/40 hover:border-amber-700/50 text-amber-200 font-semibold py-3 px-6 rounded-xl transition-all duration-300 text-center"
+                    className="block w-full bg-white border-2 border-[#57bc45]/40 hover:border-[#57bc45] text-[#083c09] font-semibold py-3 px-6 rounded-xl transition-all duration-300 text-center hover:bg-[#57bc45]/10"
                   >
                     🏆 View Rankings
                   </Link>
                   <Link
                     href="/profile"
-                    className="block w-full bg-amber-950/30 border-2 border-amber-800/40 hover:border-amber-700/50 text-amber-200 font-semibold py-3 px-6 rounded-xl transition-all duration-300 text-center"
+                    className="block w-full bg-white border-2 border-[#57bc45]/40 hover:border-[#57bc45] text-[#083c09] font-semibold py-3 px-6 rounded-xl transition-all duration-300 text-center hover:bg-[#57bc45]/10"
                   >
                     👤 View Profile
                   </Link>
@@ -186,17 +186,17 @@ export default function DashboardPage() {
           </div>
 
           {/* Subscription Section */}
-          <div className="relative overflow-hidden bg-gradient-to-br from-amber-900/30 via-amber-950/20 to-black/40 border-2 border-amber-700/40 rounded-3xl p-8 backdrop-blur-sm shadow-2xl shadow-amber-900/20">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-amber-600/10 rounded-full blur-3xl" />
+          <div className="relative overflow-hidden bg-white border-2 border-[#57bc45]/30 rounded-3xl p-8 backdrop-blur-sm shadow-lg shadow-[#57bc45]/10">
+            <div className="absolute top-0 right-0 w-40 h-40 bg-[#57bc45]/10 rounded-full blur-3xl" />
             
             <div className="relative">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-2xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent">
+                <h2 className="text-2xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent">
                   ⭐ Subscription
                 </h2>
                 <Link
                   href="/subscription"
-                  className="text-sm text-amber-400/60 hover:text-amber-300 transition-colors"
+                  className="text-sm text-[#57bc45] hover:text-[#6fd854] transition-colors"
                 >
                   View Full Page →
                 </Link>
@@ -204,16 +204,16 @@ export default function DashboardPage() {
 
               {profile?.subscription_tier === 'plus' ? (
                 <div className="space-y-4">
-                  <div className="bg-gradient-to-r from-amber-600/20 to-amber-700/10 border-2 border-amber-500/40 rounded-2xl p-6 text-center shadow-lg shadow-amber-600/20">
-                    <p className="text-amber-100 font-semibold mb-2">✓ Plus Subscriber</p>
-                    <p className="text-sm text-amber-200/80">
+                  <div className="bg-gradient-to-r from-[#57bc45]/10 to-[#57bc45]/20 border-2 border-[#57bc45] rounded-2xl p-6 text-center shadow-lg shadow-[#57bc45]/20">
+                    <p className="text-[#083c09] font-semibold mb-2">✓ Plus Subscriber</p>
+                    <p className="text-sm text-[#083c09]/80">
                       Enjoy all premium features!
                     </p>
                   </div>
                   <button
                     onClick={handleManageSubscription}
                     disabled={processingPortal}
-                    className="w-full bg-amber-950/30 border-2 border-amber-800/40 hover:border-amber-700/50 text-amber-200 font-semibold py-2 px-4 rounded-lg transition-all duration-300 text-sm disabled:opacity-50"
+                    className="w-full bg-white border-2 border-[#57bc45]/40 hover:border-[#57bc45] hover:bg-[#57bc45]/10 text-[#083c09] font-semibold py-2 px-4 rounded-lg transition-all duration-300 text-sm disabled:opacity-50"
                   >
                     {processingPortal ? 'Loading...' : '⚙️ Manage Subscription'}
                   </button>
@@ -222,13 +222,13 @@ export default function DashboardPage() {
                 <div className="space-y-6">
                   {/* Tab Navigation */}
                   <div className="flex justify-center">
-                    <div className="inline-flex rounded-xl bg-amber-950/30 border-2 border-amber-800/40 p-1">
+                    <div className="inline-flex rounded-xl bg-[#57bc45]/10 border-2 border-[#57bc45]/30 p-1">
                       <button
                         onClick={() => setActiveTab('monthly')}
                         className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
                           activeTab === 'monthly'
-                            ? 'bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 text-black shadow-lg shadow-amber-500/30'
-                            : 'text-amber-300 hover:text-amber-200'
+                            ? 'bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] text-white shadow-lg shadow-[#57bc45]/30'
+                            : 'text-[#083c09] hover:text-[#57bc45]'
                         }`}
                       >
                         Monthly
@@ -237,8 +237,8 @@ export default function DashboardPage() {
                         onClick={() => setActiveTab('annual')}
                         className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ${
                           activeTab === 'annual'
-                            ? 'bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 text-black shadow-lg shadow-amber-500/30'
-                            : 'text-amber-300 hover:text-amber-200'
+                            ? 'bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] text-white shadow-lg shadow-[#57bc45]/30'
+                            : 'text-[#083c09] hover:text-[#57bc45]'
                         }`}
                       >
                         Annual
@@ -248,40 +248,40 @@ export default function DashboardPage() {
 
                   {/* Tab Content */}
                   {activeTab === 'monthly' ? (
-                    <div className="text-center p-6 rounded-xl bg-amber-950/20 border-2 border-amber-900/30">
-                      <h3 className="text-xl font-bold text-amber-100 mb-2">Monthly Plan</h3>
+                    <div className="text-center p-6 rounded-xl bg-[#57bc45]/10 border-2 border-[#57bc45]/30">
+                      <h3 className="text-xl font-bold text-[#083c09] mb-2">Monthly Plan</h3>
                       <div className="flex items-center justify-center gap-2 mb-4">
-                        <span className="text-3xl font-bold bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent">
+                        <span className="text-3xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent">
                           $1.99
                         </span>
-                        <span className="text-amber-300/60">/month</span>
+                        <span className="text-[#083c09]/60">/month</span>
                       </div>
                       <button
                         onClick={() => handleCheckout('monthly')}
                         disabled={processingCheckout}
-                        className="w-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 text-black font-bold py-2 px-4 rounded-lg shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-300 ring-1 ring-amber-400/50 text-sm disabled:opacity-50"
+                        className="w-full bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] text-white font-bold py-2 px-4 rounded-lg shadow-lg shadow-[#57bc45]/30 hover:shadow-[#57bc45]/50 transition-all duration-300 ring-1 ring-[#57bc45]/50 text-sm disabled:opacity-50"
                       >
                         {processingCheckout ? 'Processing...' : 'Subscribe Monthly'}
                       </button>
                     </div>
                   ) : (
-                    <div className="text-center p-6 rounded-xl bg-amber-950/20 border-2 border-amber-900/30">
+                    <div className="text-center p-6 rounded-xl bg-[#57bc45]/10 border-2 border-[#57bc45]/30">
                       <div className="flex items-center justify-center gap-2 mb-2">
-                        <h3 className="text-xl font-bold text-amber-100">Annual Plan</h3>
-                        <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-gradient-to-r from-amber-400 to-amber-500 text-black rounded-full">
+                        <h3 className="text-xl font-bold text-[#083c09]">Annual Plan</h3>
+                        <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-gradient-to-r from-yellow-400 to-yellow-500 text-[#083c09] rounded-full">
                           Save 16%
                         </span>
                       </div>
                       <div className="flex items-center justify-center gap-2 mb-4">
-                        <span className="text-3xl font-bold bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent">
+                        <span className="text-3xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent">
                           $20.00
                         </span>
-                        <span className="text-amber-300/60">/year</span>
+                        <span className="text-[#083c09]/60">/year</span>
                       </div>
                       <button
                         onClick={() => handleCheckout('annual')}
                         disabled={processingCheckout}
-                        className="w-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-400 hover:via-amber-500 hover:to-amber-400 text-black font-bold py-2 px-4 rounded-lg shadow-lg shadow-amber-500/30 hover:shadow-amber-500/50 transition-all duration-300 ring-1 ring-amber-400/50 text-sm disabled:opacity-50"
+                        className="w-full bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] text-white font-bold py-2 px-4 rounded-lg shadow-lg shadow-[#57bc45]/30 hover:shadow-[#57bc45]/50 transition-all duration-300 ring-1 ring-[#57bc45]/50 text-sm disabled:opacity-50"
                       >
                         {processingCheckout ? 'Processing...' : 'Subscribe Annual'}
                       </button>
@@ -291,7 +291,7 @@ export default function DashboardPage() {
                   <div className="text-center">
                     <Link
                       href="/subscription"
-                      className="text-sm text-amber-400/60 hover:text-amber-300 transition-colors"
+                      className="text-sm text-[#57bc45] hover:text-[#6fd854] transition-colors"
                     >
                       View all features →
                     </Link>

@@ -42,8 +42,8 @@ export default function UserTable({ users }: { users: User[] }) {
 
   const getTierBadge = (tier: string) => {
     return tier === 'plus'
-      ? 'bg-amber-600/20 text-amber-300 border border-amber-500/40'
-      : 'bg-gray-600/20 text-gray-300 border border-gray-500/40'
+      ? 'bg-yellow-100 text-yellow-700 border border-yellow-300 font-medium'
+      : 'bg-gray-100 text-gray-700 border border-gray-300 font-medium'
   }
 
   const handleEdit = (user: User) => {
@@ -107,55 +107,55 @@ export default function UserTable({ users }: { users: User[] }) {
   return (
     <div className="space-y-4">
       {/* Search Bar */}
-      <div className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 p-4">
+      <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-4 shadow-lg">
         <input
           type="text"
           placeholder="Search by name, email, or subscription tier..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full px-4 py-3 bg-black/30 border border-amber-900/40 rounded-xl text-amber-100 placeholder-amber-500/50 focus:outline-none focus:border-amber-600/50"
+          className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] placeholder-gray-400 focus:outline-none focus:border-[#57bc45]"
         />
       </div>
 
       {/* User Table */}
-      <div className="bg-gradient-to-br from-amber-950/30 to-amber-950/10 rounded-2xl border-2 border-amber-900/40 overflow-hidden">
+      <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 overflow-hidden shadow-lg">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-amber-900/30 border-b border-amber-900/40">
+            <thead className="bg-[#57bc45]/20 border-b-2 border-[#57bc45]">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Display Name
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Email Address
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Subscription
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Points
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Streak
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Monthly Score
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Lifetime Score
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Joined
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-amber-300 uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-amber-900/30">
+            <tbody className="divide-y divide-[#57bc45]/20">
               {filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="px-6 py-12 text-center text-amber-300/60">
+                  <td colSpan={9} className="px-6 py-12 text-center text-[#083c09]/60">
                     <div className="flex flex-col items-center gap-3">
                       <span className="text-4xl">👥</span>
                       <p>No users found</p>
@@ -164,11 +164,11 @@ export default function UserTable({ users }: { users: User[] }) {
                 </tr>
               ) : (
                 paginatedUsers.map((user) => (
-                  <tr key={user.id} className="hover:bg-amber-900/20 transition-colors">
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200 font-medium">
+                  <tr key={user.id} className="hover:bg-[#57bc45]/10 transition-colors">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09] font-medium">
                       {user.display_name}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
                       {user.email}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -176,28 +176,28 @@ export default function UserTable({ users }: { users: User[] }) {
                         {user.subscription_tier}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
                       {user.points_balance}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
                       <div>
                         <div className="font-medium">{user.current_streak} days</div>
-                        <div className="text-xs text-amber-300/60">Best: {user.longest_streak}</div>
+                        <div className="text-xs text-[#083c09]/60">Best: {user.longest_streak}</div>
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
                       {user.monthly_score}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-200">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
                       {user.lifetime_score}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-amber-300/60">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]/60">
                       {new Date(user.created_at).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm relative">
                       <button
                         onClick={() => setOpenMenuId(openMenuId === user.id ? null : user.id)}
-                        className="text-amber-200 hover:text-amber-100 p-2 rounded-lg hover:bg-amber-900/30 transition-colors cursor-pointer"
+                        className="text-[#083c09] hover:text-[#57bc45] p-2 rounded-lg hover:bg-[#57bc45]/10 transition-colors cursor-pointer"
                       >
                         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                           <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
@@ -211,10 +211,10 @@ export default function UserTable({ users }: { users: User[] }) {
                             className="fixed inset-0 z-10"
                             onClick={() => setOpenMenuId(null)}
                           />
-                          <div className="absolute right-0 mt-2 w-48 bg-gradient-to-br from-amber-950/95 to-amber-900/95 backdrop-blur-sm rounded-xl shadow-lg border-2 border-amber-900/40 z-20">
+                          <div className="absolute right-0 mt-2 w-48 bg-white backdrop-blur-sm rounded-xl shadow-lg border-2 border-[#57bc45]/30 z-20">
                             <button
                               onClick={() => handleEdit(user)}
-                              className="w-full text-left px-4 py-3 text-sm text-amber-200 hover:bg-amber-900/40 transition-colors flex items-center gap-3 rounded-t-xl cursor-pointer"
+                              className="w-full text-left px-4 py-3 text-sm text-[#083c09] hover:bg-[#57bc45]/10 transition-colors flex items-center gap-3 rounded-t-xl cursor-pointer"
                             >
                               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -223,7 +223,7 @@ export default function UserTable({ users }: { users: User[] }) {
                             </button>
                             <button
                               onClick={() => handleDelete(user.id)}
-                              className="w-full text-left px-4 py-3 text-sm text-red-300 hover:bg-red-900/40 transition-colors flex items-center gap-3 rounded-b-xl cursor-pointer"
+                              className="w-full text-left px-4 py-3 text-sm text-red-700 hover:bg-red-50 transition-colors flex items-center gap-3 rounded-b-xl cursor-pointer"
                             >
                               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -256,16 +256,16 @@ export default function UserTable({ users }: { users: User[] }) {
 
       {/* Edit User Modal */}
       {showEditModal && editingUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80">
-          <div className="bg-gradient-to-br from-amber-950/95 to-amber-900/95 backdrop-blur-sm rounded-2xl border-2 border-amber-900/40 p-8 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm">
+          <div className="bg-white backdrop-blur-sm rounded-2xl border-2 border-[#57bc45]/30 p-8 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-amber-200">Edit User</h2>
+              <h2 className="text-2xl font-bold text-[#083c09]">Edit User</h2>
               <button
                 onClick={() => {
                   setShowEditModal(false)
                   setEditingUser(null)
                 }}
-                className="text-amber-300 hover:text-amber-100 p-2"
+                className="text-[#083c09]/70 hover:text-[#083c09] p-2"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -276,87 +276,87 @@ export default function UserTable({ users }: { users: User[] }) {
             <form onSubmit={handleUpdateUser} className="space-y-6">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-amber-200 mb-2">
+                  <label className="block text-sm font-medium text-[#083c09] mb-2">
                     Display Name
                   </label>
                   <input
                     type="text"
                     value={editingUser.display_name}
                     disabled
-                    className="w-full px-4 py-3 bg-black/30 border border-amber-900/40 rounded-xl text-amber-100 opacity-50 cursor-not-allowed"
+                    className="w-full px-4 py-3 bg-gray-100 border-2 border-gray-300 rounded-xl text-gray-500 opacity-50 cursor-not-allowed"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-amber-200 mb-2">
+                  <label className="block text-sm font-medium text-[#083c09] mb-2">
                     Email Address
                   </label>
                   <input
                     type="email"
                     value={editingUser.email}
                     disabled
-                    className="w-full px-4 py-3 bg-black/30 border border-amber-900/40 rounded-xl text-amber-100 opacity-50 cursor-not-allowed"
+                    className="w-full px-4 py-3 bg-gray-100 border-2 border-gray-300 rounded-xl text-gray-500 opacity-50 cursor-not-allowed"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-amber-200 mb-2">
+                  <label className="block text-sm font-medium text-[#083c09] mb-2">
                     Points Balance
                   </label>
                   <input
                     type="number"
                     value={editingUser.points_balance}
                     onChange={(e) => setEditingUser({ ...editingUser, points_balance: parseInt(e.target.value) })}
-                    className="w-full px-4 py-3 bg-black/30 border border-amber-900/40 rounded-xl text-amber-100 focus:outline-none focus:border-amber-600/50"
+                    className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-amber-200 mb-2">
+                  <label className="block text-sm font-medium text-[#083c09] mb-2">
                     Current Streak
                   </label>
                   <input
                     type="number"
                     value={editingUser.current_streak}
                     onChange={(e) => setEditingUser({ ...editingUser, current_streak: parseInt(e.target.value) })}
-                    className="w-full px-4 py-3 bg-black/30 border border-amber-900/40 rounded-xl text-amber-100 focus:outline-none focus:border-amber-600/50"
+                    className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-amber-200 mb-2">
+                  <label className="block text-sm font-medium text-[#083c09] mb-2">
                     Monthly Score
                   </label>
                   <input
                     type="number"
                     value={editingUser.monthly_score}
                     onChange={(e) => setEditingUser({ ...editingUser, monthly_score: parseInt(e.target.value) })}
-                    className="w-full px-4 py-3 bg-black/30 border border-amber-900/40 rounded-xl text-amber-100 focus:outline-none focus:border-amber-600/50"
+                    className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-amber-200 mb-2">
+                  <label className="block text-sm font-medium text-[#083c09] mb-2">
                     Lifetime Score
                   </label>
                   <input
                     type="number"
                     value={editingUser.lifetime_score}
                     onChange={(e) => setEditingUser({ ...editingUser, lifetime_score: parseInt(e.target.value) })}
-                    className="w-full px-4 py-3 bg-black/30 border border-amber-900/40 rounded-xl text-amber-100 focus:outline-none focus:border-amber-600/50"
+                    className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-amber-200 mb-2">
+                <label className="block text-sm font-medium text-[#083c09] mb-2">
                   Subscription Tier
                 </label>
                 <select
                   value={editingUser.subscription_tier}
                   onChange={(e) => setEditingUser({ ...editingUser, subscription_tier: e.target.value })}
-                  className="w-full px-4 py-3 bg-black/30 border border-amber-900/40 rounded-xl text-amber-100 focus:outline-none focus:border-amber-600/50"
+                  className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
                 >
                   <option value="free">Free</option>
                   <option value="plus">Plus</option>
@@ -370,13 +370,13 @@ export default function UserTable({ users }: { users: User[] }) {
                     setShowEditModal(false)
                     setEditingUser(null)
                   }}
-                  className="px-6 py-3 border border-amber-900/40 text-amber-200 rounded-xl hover:bg-amber-900/20 transition-all duration-300 cursor-pointer"
+                  className="px-6 py-3 border-2 border-[#57bc45]/40 text-[#083c09] rounded-xl hover:bg-[#57bc45]/10 transition-all duration-300 cursor-pointer font-medium"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-8 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-amber-500/30 cursor-pointer"
+                  className="px-8 py-3 bg-gradient-to-r from-[#57bc45] to-[#6fd854] hover:from-[#6fd854] hover:to-[#57bc45] text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-[#57bc45]/30 cursor-pointer"
                 >
                   Save Changes
                 </button>

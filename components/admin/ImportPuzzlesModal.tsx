@@ -288,15 +288,15 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-amber-950/90 via-amber-900/80 to-black/90 border-2 border-amber-700/40 rounded-3xl shadow-2xl shadow-amber-900/20">
-        <div className="sticky top-0 z-10 bg-gradient-to-b from-amber-900/95 to-amber-900/80 backdrop-blur-sm border-b-2 border-amber-700/40 p-6">
+      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white border-2 border-[#57bc45]/30 rounded-3xl shadow-2xl">
+        <div className="sticky top-0 z-10 bg-white backdrop-blur-sm border-b-2 border-[#57bc45]/30 p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold bg-gradient-to-r from-amber-200 via-amber-300 to-amber-400 bg-clip-text text-transparent">
+            <h2 className="text-2xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent">
               Import Puzzles from CSV/Excel
             </h2>
             <button
               onClick={handleClose}
-              className="text-amber-300 hover:text-amber-100 transition-colors cursor-pointer"
+              className="text-[#083c09]/70 hover:text-[#083c09] transition-colors cursor-pointer"
               disabled={importing}
             >
               <span className="text-2xl">✕</span>
@@ -306,12 +306,12 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
 
         <div className="p-6 space-y-6">
           {/* Instructions */}
-          <div className="bg-blue-950/30 border border-blue-900/40 rounded-xl p-4">
-            <h3 className="text-lg font-semibold text-blue-200 mb-2">📋 File Format Instructions</h3>
-            <p className="text-blue-200/80 text-sm mb-3">
+          <div className="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
+            <h3 className="text-lg font-semibold text-blue-900 mb-2">📋 File Format Instructions</h3>
+            <p className="text-blue-800 text-sm mb-3">
               Your CSV or Excel file should include the following columns:
             </p>
-            <ul className="text-blue-200/70 text-sm space-y-1 list-disc list-inside">
+            <ul className="text-blue-700 text-sm space-y-1 list-disc list-inside">
               <li><strong>title</strong> (required): The display title of the puzzle</li>
               <li><strong>solution</strong> (required): The actual answer</li>
               <li><strong>puzzle_type</strong> (optional): movie or tv_show (default: movie)</li>
@@ -325,14 +325,14 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
             <div className="mt-4 flex items-center gap-3">
               <button
                 onClick={() => downloadTemplate('csv')}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 rounded-lg text-blue-200 font-medium transition-all duration-300 text-sm"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 hover:bg-blue-200 border-2 border-blue-300 rounded-lg text-blue-900 font-medium transition-all duration-300 text-sm"
               >
                 <span>📥</span>
                 Download CSV Template
               </button>
               <button
                 onClick={() => downloadTemplate('xlsx')}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-green-600/20 hover:bg-green-600/30 border border-green-500/40 rounded-lg text-green-200 font-medium transition-all duration-300 text-sm"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 hover:bg-green-200 border-2 border-green-300 rounded-lg text-green-900 font-medium transition-all duration-300 text-sm"
               >
                 <span>📥</span>
                 Download Excel Template
@@ -342,27 +342,27 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
 
           {/* File Upload */}
           <div className="space-y-3">
-            <label className="block text-amber-200 font-semibold">Upload CSV or Excel File</label>
+            <label className="block text-[#083c09] font-semibold">Upload CSV or Excel File</label>
             <input
               type="file"
               accept=".csv,.xlsx,.xls"
               onChange={handleFileChange}
               disabled={importing}
-              className="w-full px-4 py-3 bg-black/40 border-2 border-amber-900/40 rounded-xl text-amber-100 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-amber-600/20 file:text-amber-200 file:font-semibold hover:file:bg-amber-600/30 transition-all duration-300"
+              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-[#57bc45]/20 file:text-[#083c09] file:font-semibold hover:file:bg-[#57bc45]/30 transition-all duration-300"
             />
-            <p className="text-amber-300/60 text-xs">Supported formats: CSV (.csv), Excel (.xlsx, .xls)</p>
+            <p className="text-[#083c09]/60 text-xs">Supported formats: CSV (.csv), Excel (.xlsx, .xls)</p>
           </div>
 
           {/* Error Message */}
           {error && (
-            <div className="bg-red-950/30 border border-red-900/40 rounded-xl p-4 text-red-200">
+            <div className="bg-rose-50 border-2 border-rose-300 rounded-xl p-4 text-rose-700">
               {error}
             </div>
           )}
 
           {/* Success Message */}
           {success && (
-            <div className="bg-green-950/30 border border-green-900/40 rounded-xl p-4 text-green-200">
+            <div className="bg-green-50 border-2 border-green-300 rounded-xl p-4 text-green-700">
               {success}
             </div>
           )}
@@ -370,28 +370,28 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
           {/* Preview */}
           {previewData && previewData.length > 0 && (
             <div className="space-y-3">
-              <h3 className="text-lg font-semibold text-amber-200">
+              <h3 className="text-lg font-semibold text-[#083c09]">
                 Preview ({previewData.length} puzzle{previewData.length !== 1 ? 's' : ''})
               </h3>
-              <div className="max-h-96 overflow-auto bg-black/40 border border-amber-900/40 rounded-xl">
+              <div className="max-h-96 overflow-auto bg-[#57bc45]/10 border-2 border-[#57bc45]/30 rounded-xl">
                 <table className="w-full text-sm">
-                  <thead className="sticky top-0 bg-amber-900/60 border-b border-amber-700/40">
+                  <thead className="sticky top-0 bg-[#57bc45]/20 border-b-2 border-[#57bc45]">
                     <tr>
-                      <th className="px-3 py-2 text-left text-amber-200">#</th>
-                      <th className="px-3 py-2 text-left text-amber-200">Title</th>
-                      <th className="px-3 py-2 text-left text-amber-200">Solution</th>
-                      <th className="px-3 py-2 text-left text-amber-200">Type</th>
-                      <th className="px-3 py-2 text-left text-amber-200">Hints</th>
+                      <th className="px-3 py-2 text-left text-[#083c09] font-semibold">#</th>
+                      <th className="px-3 py-2 text-left text-[#083c09] font-semibold">Title</th>
+                      <th className="px-3 py-2 text-left text-[#083c09] font-semibold">Solution</th>
+                      <th className="px-3 py-2 text-left text-[#083c09] font-semibold">Type</th>
+                      <th className="px-3 py-2 text-left text-[#083c09] font-semibold">Hints</th>
                     </tr>
                   </thead>
                   <tbody>
                     {previewData.map((puzzle, index) => (
-                      <tr key={index} className="border-b border-amber-900/20 hover:bg-amber-900/10">
-                        <td className="px-3 py-2 text-amber-300">{index + 1}</td>
-                        <td className="px-3 py-2 text-amber-100">{puzzle.title || <span className="text-red-400">Missing</span>}</td>
-                        <td className="px-3 py-2 text-amber-100">{puzzle.solution || <span className="text-red-400">Missing</span>}</td>
-                        <td className="px-3 py-2 text-amber-200">{puzzle.puzzle_type}</td>
-                        <td className="px-3 py-2 text-amber-200">
+                      <tr key={index} className="border-b border-[#57bc45]/20 hover:bg-[#57bc45]/20">
+                        <td className="px-3 py-2 text-[#083c09]">{index + 1}</td>
+                        <td className="px-3 py-2 text-[#083c09]">{puzzle.title || <span className="text-red-600">Missing</span>}</td>
+                        <td className="px-3 py-2 text-[#083c09]">{puzzle.solution || <span className="text-red-600">Missing</span>}</td>
+                        <td className="px-3 py-2 text-[#083c09]">{puzzle.puzzle_type}</td>
+                        <td className="px-3 py-2 text-[#083c09]">
                           {[puzzle.hint1, puzzle.hint2, puzzle.hint3].filter(Boolean).length}
                         </td>
                       </tr>
@@ -403,22 +403,22 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
           )}
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-amber-800/40">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t-2 border-[#57bc45]/30">
             <button
               onClick={handleClose}
               disabled={importing}
-              className="px-6 py-3 bg-amber-950/30 border-2 border-amber-800/40 hover:border-amber-700/50 text-amber-200 font-semibold rounded-xl transition-all duration-300 disabled:opacity-50 cursor-pointer"
+              className="px-6 py-3 bg-white border-2 border-[#57bc45]/40 hover:border-[#57bc45] text-[#083c09] font-semibold rounded-xl transition-all duration-300 disabled:opacity-50 cursor-pointer"
             >
               Cancel
             </button>
             <button
               onClick={handleImport}
               disabled={!previewData || previewData.length === 0 || importing}
-              className="px-6 py-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-bold rounded-xl transition-all duration-300 shadow-lg shadow-amber-500/30 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-6 py-3 bg-gradient-to-r from-[#57bc45] to-[#6fd854] hover:from-[#6fd854] hover:to-[#57bc45] text-white font-bold rounded-xl transition-all duration-300 shadow-lg shadow-[#57bc45]/30 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {importing ? (
                 <span className="flex items-center gap-2">
-                  <div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin"></div>
+                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                   Importing...
                 </span>
               ) : (

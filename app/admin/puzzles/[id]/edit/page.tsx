@@ -37,10 +37,10 @@ export default function EditPuzzlePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen text-amber-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-amber-500/30 border-t-amber-500 rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-amber-300">Loading...</p>
+          <div className="w-16 h-16 border-4 border-[#57bc45]/30 border-t-[#57bc45] rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-[#083c09]">Loading...</p>
         </div>
       </div>
     )
@@ -53,8 +53,8 @@ export default function EditPuzzlePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-amber-100 mb-2">Edit Puzzle</h1>
-        <p className="text-amber-300/70">Update puzzle details and hints</p>
+        <h1 className="text-3xl font-bold text-[#083c09] mb-2">Edit Puzzle</h1>
+        <p className="text-[#083c09]/70">Update puzzle details and hints</p>
       </div>
 
       <PuzzleEditForm puzzle={puzzle} />

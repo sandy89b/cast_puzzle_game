@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0806;
-  --foreground: #f4e4c1;
-  --accent-primary: #d4a574;
-  --accent-secondary: #b8860b;
-  --card-bg: rgba(26, 20, 16, 0.6);
-  --border-color: rgba(212, 165, 116, 0.15);
+  --background: #ffffff;
+  --foreground: #083c09;
+  --accent-primary: #57bc45;
+  --accent-secondary: #ffd54f;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --border-color: rgba(87, 188, 69, 0.2);
 }
 
 @theme inline {
@@ -17,7 +17,7 @@
 }
 
 body {
-  background: linear-gradient(135deg, #0a0806 0%, #1a1410 30%, #2a1f18 70%, #1a1410 100%);
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 30%, #f5f7f8 70%, #ffffff 100%);
   background-attachment: fixed;
   color: var(--foreground);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
@@ -33,29 +33,29 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(10, 8, 6, 0.5);
+  background: rgba(245, 247, 248, 0.5);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(212, 165, 116, 0.3);
+  background: rgba(87, 188, 69, 0.4);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(212, 165, 116, 0.5);
+  background: rgba(87, 188, 69, 0.6);
 }
 
 /* Glass morphism utility */
 .glass-card {
-  background: rgba(26, 20, 16, 0.6);
+  background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(212, 165, 116, 0.15);
+  border: 1px solid rgba(87, 188, 69, 0.2);
 }
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #d4a574 0%, #f4e4c1 50%, #d4a574 100%);
+  background: linear-gradient(135deg, #57bc45 0%, #6fd854 50%, #57bc45 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -93,6 +93,6 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(244, 228, 193, 0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(87, 188, 69, 0.15), transparent);
   animation: shine 3s infinite;
 }
