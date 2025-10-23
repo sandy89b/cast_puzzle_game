@@ -59,12 +59,12 @@ export default function AdminSidebar() {
   ]
 
   return (
-    <aside className="w-64 min-h-screen bg-white border-r-2 border-[#57bc45]/30 shadow-lg">
+    <aside className="w-64 min-h-screen bg-white border-r-2 border-green-700 shadow-lg">
       <div className="p-6">
-        <h1 className="text-2xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent mb-2">
+        <h1 className="text-2xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-2">
           Admin Panel
         </h1>
-        <p className="text-[#57bc45] text-sm font-medium">Cast Party Game</p>
+        <p className="text-green-800 text-sm font-medium">Cast Party Game</p>
       </div>
 
       <nav className="px-3 space-y-1">
@@ -77,11 +77,11 @@ export default function AdminSidebar() {
               href={item.href}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
                 isActive
-                  ? 'bg-gradient-to-r from-[#57bc45]/20 to-[#57bc45]/10 text-[#083c09] border-2 border-[#57bc45] shadow-md shadow-[#57bc45]/20'
-                  : 'text-[#083c09]/70 hover:bg-[#57bc45]/10 hover:text-[#083c09]'
+                  ? 'bg-gradient-to-r from-green-50 to-green-100 text-gray-800 border-2 border-green-700 shadow-md shadow-green-800/20'
+                  : 'text-gray-600 hover:bg-green-50 hover:text-gray-800'
               }`}
             >
-              <span className={isActive ? 'text-[#57bc45]' : 'text-[#083c09]/60'}>{item.icon}</span>
+              <span className={isActive ? 'text-green-800' : 'text-gray-500'}>{item.icon}</span>
               <span className="font-medium">{item.label}</span>
             </Link>
           )

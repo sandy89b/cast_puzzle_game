@@ -229,7 +229,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
       <div className="min-h-screen flex items-center justify-center px-6">
         <div className="text-center max-w-md">
           <div className="text-7xl mb-6 animate-bounce">🎬</div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-green-600 via-green-500 to-green-600 bg-clip-text text-transparent mb-4">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
             No Puzzle Available
           </h1>
           <p className="text-gray-500">Check back later for the daily puzzle!</p>
@@ -272,27 +272,33 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
 
 
   return (
-    <div className="min-h-screen text-gray-800 relative overflow-hidden bg-gradient-to-br from-[#f5f3f0] via-[#fefefe] to-[#f9f7f4]">
-      {/* Decorative Stars Background */}
+    <div className="min-h-screen text-gray-800 relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-100">
+      {/* Hollywood Spotlights Background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Large star top left */}
-        <div className="absolute top-20 left-32 text-yellow-300/40">
-          <svg width="60" height="60" viewBox="0 0 60 60" fill="currentColor">
-            <path d="M30 0 L32 28 L60 30 L32 32 L30 60 L28 32 L0 30 L28 28 Z" />
+        {/* Left spotlight */}
+        <div className="absolute top-0 left-0 w-96 h-96 opacity-20">
+          <div className="absolute inset-0 bg-gradient-radial from-yellow-400/30 via-yellow-300/20 to-transparent rounded-full blur-3xl"></div>
+          <div className="absolute top-8 left-8 w-2 h-32 bg-gradient-to-b from-yellow-400 to-transparent rounded-full blur-sm"></div>
+        </div>
+        {/* Right spotlight */}
+        <div className="absolute top-0 right-0 w-96 h-96 opacity-20">
+          <div className="absolute inset-0 bg-gradient-radial from-yellow-400/30 via-yellow-300/20 to-transparent rounded-full blur-3xl"></div>
+          <div className="absolute top-8 right-8 w-2 h-32 bg-gradient-to-b from-yellow-400 to-transparent rounded-full blur-sm"></div>
+        </div>
+        {/* Subtle stars scattered */}
+        <div className="absolute top-20 left-1/4 text-yellow-300/20">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10 0 L11 9 L20 10 L11 11 L10 20 L9 11 L0 10 L9 9 Z" />
           </svg>
         </div>
-        
-        {/* Small star top right */}
-        <div className="absolute top-32 right-48 text-yellow-300/30">
-          <svg width="30" height="30" viewBox="0 0 30 30" fill="currentColor">
-            <path d="M15 0 L16 14 L30 15 L16 16 L15 30 L14 16 L0 15 L14 14 Z" />
+        <div className="absolute top-40 right-1/3 text-yellow-300/15">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="currentColor">
+            <path d="M7.5 0 L8 7 L15 7.5 L8 8 L7.5 15 L7 8 L0 7.5 L7 7 Z" />
           </svg>
         </div>
-        
-        {/* Medium star left center */}
-        <div className="absolute top-1/3 left-20 text-yellow-300/35">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="currentColor">
-            <path d="M20 0 L21 19 L40 20 L21 21 L20 40 L19 21 L0 20 L19 19 Z" />
+        <div className="absolute bottom-1/3 left-1/3 text-yellow-300/10">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+            <path d="M6 0 L6.5 6 L12 6 L6.5 6 L6 12 L5.5 6 L0 6 L5.5 6 Z" />
           </svg>
         </div>
         
@@ -327,7 +333,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
         >
           <div className="flex flex-col items-center gap-4 lg:flex-row lg:justify-between">
             <div className="flex items-center gap-6">
-              <div className="w-28 h-28 rounded-xl overflow-hidden shadow-lg shadow-green-300/30 ring-2 ring-green-300/40">
+              <div className="w-28 h-28 rounded-xl overflow-hidden shadow-lg shadow-green-800/30 ring-2 ring-green-700/40">
                 <img 
                   src="/logo.png" 
                   alt="Cast Party" 
@@ -335,7 +341,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                 />
               </div>
               <div>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#57bc45] leading-tight whitespace-nowrap drop-shadow-sm">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent leading-tight whitespace-nowrap">
                   Your Daily Movie & TV Word Game
                 </h1>
               </div>
@@ -345,7 +351,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                 href="https://instagram.com/castpartygame"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-green-300 bg-green-50 px-4 py-2.5 text-sm font-medium text-green-700 hover:text-green-800 transition-all duration-300 hover:border-green-400 hover:bg-green-100 whitespace-nowrap"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-green-700 bg-green-50 px-4 py-2.5 text-sm font-medium text-green-800 hover:text-green-900 transition-all duration-300 hover:border-green-800 hover:bg-green-100 whitespace-nowrap"
               >
                Follow us on IG for<br /> a free daily hint!
               </a>
@@ -356,13 +362,13 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
             <div className="flex flex-wrap justify-center gap-3 text-sm lg:justify-start">
               <Link
                 href="/auth/login"
-                className="inline-flex items-center rounded-xl border-2 border-green-300 bg-white px-5 py-2.5 font-medium text-gray-700 transition-all duration-300 hover:border-green-400 hover:bg-green-50 hover:text-green-800"
+                className="inline-flex items-center rounded-xl border-2 border-green-700 bg-white px-5 py-2.5 font-medium text-gray-700 transition-all duration-300 hover:border-green-800 hover:bg-green-50 hover:text-green-800"
               >
                 Log in to track your streak
               </Link>
               <Link
                 href="/auth/register"
-                className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-green-500 via-green-600 to-green-500 px-5 py-2.5 font-bold text-white shadow-lg shadow-green-500/30 transition-all duration-300 hover:from-green-400 hover:via-green-500 hover:to-green-400 hover:shadow-green-500/50 ring-1 ring-green-400/50"
+                className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-5 py-2.5 font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 ring-1 ring-green-700/50"
               >
                 <span>✨</span> Create free account
               </Link>
@@ -393,7 +399,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
           transition={{ duration: 0.45, delay: 0.1, ease: 'easeOut' }}
         >
           <section className="space-y-6">
-            <div className="relative overflow-hidden rounded-3xl border-2 border-green-200 bg-white p-6 sm:p-8 backdrop-blur-sm shadow-lg shadow-gray-200/40">
+            <div className="relative overflow-hidden rounded-3xl border-2 border-green-700 bg-white p-6 sm:p-8 backdrop-blur-sm shadow-lg shadow-green-800/20">
               <div className="absolute top-0 right-0 w-40 h-40 bg-green-100/30 rounded-full blur-3xl" />
               
               <div className="relative flex flex-col gap-6">
@@ -401,15 +407,15 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                   // Start Game Section
                   <div className="text-center py-12">
                     <div className="mb-8">
-                      <div className="w-24 h-24 mx-auto mb-6 rounded-2xl overflow-hidden shadow-lg shadow-green-300/30 ring-2 ring-green-300/40">
+                      <div className="w-24 h-24 mx-auto mb-6 rounded-2xl overflow-hidden shadow-lg shadow-green-800/30 ring-2 ring-green-700/40">
                         <img 
                           src="/logo.png" 
                           alt="Cast Party" 
                           className="w-full h-full object-cover"
                         />
                       </div>
-                      <h2 className="text-3xl font-bold bg-gradient-to-r from-green-600  to-green-600 bg-clip-text text-transparent mb-4">
-                         Ready to Play? 
+                      <h2 className="text-3xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
+                         Ready to Play?
                       </h2>
                       <p className="text-gray-600 mb-8 max-w-md mx-auto">
                         You have {maxAttempts} attempts to guess the movie title. Use hints wisely to maximize your score! Check out our subscriber bonuses!
@@ -418,35 +424,35 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                     
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-green-600 mb-1">{points}</div>
-                        <div className="text-xs text-green-700 uppercase tracking-wider">Starting Points</div>
+                        <div className="text-2xl font-bold text-green-800 mb-1">{points}</div>
+                        <div className="text-xs text-green-800 uppercase tracking-wider">Starting Points</div>
                       </div>
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-green-600 mb-1">{maxAttempts}</div>
-                        <div className="text-xs text-green-700 uppercase tracking-wider">Attempts</div>
+                        <div className="text-2xl font-bold text-green-800 mb-1">{maxAttempts}</div>
+                        <div className="text-xs text-green-800 uppercase tracking-wider">Attempts</div>
                       </div>
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-green-600 mb-1">{puzzle.hint_allowance}</div>
-                        <div className="text-xs text-green-700 uppercase tracking-wider">Hints Available</div>
+                        <div className="text-2xl font-bold text-green-800 mb-1">{puzzle.hint_allowance}</div>
+                        <div className="text-xs text-green-800 uppercase tracking-wider">Hints Available</div>
                       </div>
                     </div>
 
                     <button
                       onClick={startGame}
-                      className="inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-green-500 via-green-600 to-green-500 px-12 py-4 text-lg font-bold text-white shadow-lg shadow-green-500/30 transition-all duration-300 hover:from-green-400 hover:via-green-500 hover:to-green-400 hover:shadow-green-500/50 hover:scale-105 ring-1 ring-green-400/50 cursor-pointer"
+                      className="inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-12 py-4 text-lg font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 hover:scale-105 ring-1 ring-green-700/50 cursor-pointer"
                     >
                       <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        {/* Clapperboard base */}
-                        <rect x="2" y="8" width="20" height="13" rx="2" fill="white" stroke="white" strokeWidth="0.5"/>
-                        {/* Clapperboard top stripes */}
-                        <path d="M2 8 L8 4 L14 4 L8 8 Z" fill="#4ade80" stroke="#22c55e" strokeWidth="0.5"/>
-                        <path d="M8 8 L14 4 L20 4 L14 8 Z" fill="white" stroke="#e5e7eb" strokeWidth="0.5"/>
-                        <path d="M14 8 L20 4 L22 6 L16 10 Z" fill="#4ade80" stroke="#22c55e" strokeWidth="0.5"/>
-                        {/* Clapperboard hinge circles */}
-                        <circle cx="8" cy="6" r="1" fill="#fbbf24"/>
-                        <circle cx="14" cy="6" r="1" fill="#fbbf24"/>
-                        {/* Play triangle */}
-                        <path d="M10 12.5 L15 15.5 L10 18.5 V12.5 Z" fill="#22c55e"/>
+                        {/* Clapperboard base - black and white */}
+                        <rect x="2" y="8" width="20" height="13" rx="2" fill="white" stroke="black" strokeWidth="1"/>
+                        {/* Clapperboard top stripes - black and white */}
+                        <path d="M2 8 L8 4 L14 4 L8 8 Z" fill="black" stroke="black" strokeWidth="0.5"/>
+                        <path d="M8 8 L14 4 L20 4 L14 8 Z" fill="white" stroke="black" strokeWidth="0.5"/>
+                        <path d="M14 8 L20 4 L22 6 L16 10 Z" fill="black" stroke="black" strokeWidth="0.5"/>
+                        {/* Clapperboard hinge circles - black */}
+                        <circle cx="8" cy="6" r="1" fill="black"/>
+                        <circle cx="14" cy="6" r="1" fill="black"/>
+                        {/* Play triangle - black */}
+                        <path d="M10 12.5 L15 15.5 L10 18.5 V12.5 Z" fill="black"/>
                       </svg>
                       Start Game
                     </button>
@@ -455,11 +461,11 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                   // Game Board Section
                   <>
                     <div className="flex items-center justify-between text-xs uppercase tracking-widest font-semibold">
-                      <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-300 text-green-700">
-                        <span className="text-green-600">📝</span> Attempt {attemptIndex + 1} / {maxAttempts}
+                      <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-700 text-green-800">
+                        <span className="text-green-700">📝</span> Attempt {attemptIndex + 1} / {maxAttempts}
                       </span>
                       {solved && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-100 border-2 border-green-400 text-green-700">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-100 border-2 border-green-700 text-green-800">
                           <span>✓</span> Solved
                         </span>
                       )}
@@ -478,12 +484,12 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                         onChange={(e) => setGuess(e.target.value)}
                         type="text"
                         placeholder="Enter your best guess..."
-                        className="w-full rounded-xl border-2 border-green-300 bg-white px-5 py-3.5 text-base text-gray-800 placeholder-gray-400 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-green-500 focus:ring-green-200/50 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full rounded-xl border-2 border-green-700 bg-white px-5 py-3.5 text-base text-gray-800 placeholder-gray-400 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-green-800 focus:ring-green-200/50 disabled:opacity-50 disabled:cursor-not-allowed"
                         disabled={solved || attemptIndex >= maxAttempts}
                       />
                       <button
                         type="submit"
-                        className="shrink-0 rounded-xl bg-gradient-to-r from-green-500 via-green-600 to-green-500 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-500/30 transition-all duration-300 hover:from-green-400 hover:via-green-500 hover:to-green-400 hover:shadow-green-500/50 disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none disabled:cursor-not-allowed disabled:opacity-50 ring-1 ring-green-400/50"
+                        className="shrink-0 rounded-xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none disabled:cursor-not-allowed disabled:opacity-50 ring-1 ring-green-700/50"
                         disabled={solved || attemptIndex >= maxAttempts}
                       >
                         Submit Guess
@@ -491,11 +497,11 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                     </form>
                     
                     <div className="flex flex-wrap items-center gap-3 text-xs">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-300 text-green-700">
-                        <span className="text-green-600">📏</span> {solutionLetters.length} letters
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-700 text-green-800">
+                        <span className="text-green-700">📏</span> {solutionLetters.length} letters
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-300 text-green-700">
-                        <span className="text-green-600">💡</span> {hintsUnlocked.length}/{puzzle.hint_allowance} hints unlocked
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-700 text-green-800">
+                        <span className="text-green-700">💡</span> {hintsUnlocked.length}/{puzzle.hint_allowance} hints unlocked
                       </span>
                     </div>
                   </>
@@ -504,15 +510,15 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
             </div>
 
             {gameStarted && (
-              <div className="relative overflow-hidden rounded-3xl border-2 border-green-200 bg-white p-6 sm:p-8 backdrop-blur-sm shadow-lg shadow-gray-200/40">
+              <div className="relative overflow-hidden rounded-3xl border-2 border-green-700 bg-white p-6 sm:p-8 backdrop-blur-sm shadow-lg shadow-green-800/20">
                 <div className="absolute top-0 left-0 w-32 h-32 bg-green-100/30 rounded-full blur-3xl" />
                 
                 <div className="relative">
                   <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-lg font-bold bg-gradient-to-r from-green-600 via-green-500 to-green-600 bg-clip-text text-transparent">
+                    <h2 className="text-lg font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
                       💡 Available Hints
                     </h2>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-100 border-2 border-green-400 text-xs font-semibold text-yellow-700">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-100 border-2 border-green-700 text-xs font-semibold text-green-800">
                       <span>💰</span> {points} pts
                     </span>
                   </div>

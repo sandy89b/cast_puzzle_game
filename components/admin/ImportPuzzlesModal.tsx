@@ -31,6 +31,12 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
   const [previewData, setPreviewData] = useState<ParsedPuzzle[] | null>(null)
+  const [progress, setProgress] = useState({
+    current: 0,
+    total: 0,
+    percentage: 0,
+    status: ''
+  })
 
   const normalizeColumnName = (name: string): string => {
     // Normalize column names to handle various formats
@@ -212,10 +218,16 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
     setImporting(true)
     setError(null)
     setSuccess(null)
+    setProgress({
+      current: 0,
+      total: previewData.length,
+      percentage: 0,
+      status: 'Starting import...'
+    })
 
     try {
-      // Call the API endpoint instead of direct database access
-      const response = await fetch('/api/admin/puzzles/import', {
+      // Use the streaming API endpoint
+      const response = await fetch('/api/admin/puzzles/import-stream', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -223,20 +235,53 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
         body: JSON.stringify({ puzzles: previewData }),
       })
 
-      const data = await response.json()
-
       if (!response.ok) {
-        throw new Error(data.error || 'Failed to import puzzles')
+        throw new Error('Failed to start import')
       }
 
-      if (data.success) {
-        setSuccess(data.message)
-        setTimeout(() => {
-          onSuccess()
-          handleClose()
-        }, 2000)
-      } else {
-        setError(`Failed to import puzzles. ${data.errors?.slice(0, 3).join('; ')}`)
+      const reader = response.body?.getReader()
+      const decoder = new TextDecoder()
+
+      if (!reader) {
+        throw new Error('No response body')
+      }
+
+      while (true) {
+        const { done, value } = await reader.read()
+        
+        if (done) break
+
+        const chunk = decoder.decode(value)
+        const lines = chunk.split('\n')
+
+        for (const line of lines) {
+          if (line.startsWith('data: ')) {
+            try {
+              const data = JSON.parse(line.slice(6))
+              
+              if (data.type === 'progress') {
+                setProgress({
+                  current: data.current,
+                  total: data.total,
+                  percentage: data.percentage,
+                  status: data.status
+                })
+              } else if (data.type === 'complete') {
+                if (data.success) {
+                  setSuccess(data.message)
+                  setTimeout(() => {
+                    onSuccess()
+                    handleClose()
+                  }, 2000)
+                } else {
+                  setError(`Import failed: ${data.message}`)
+                }
+              }
+            } catch (parseError) {
+              console.error('Error parsing SSE data:', parseError)
+            }
+          }
+        }
       }
     } catch (err: any) {
       setError(`Import failed: ${err.message}`)
@@ -250,6 +295,12 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
     setError(null)
     setSuccess(null)
     setPreviewData(null)
+    setProgress({
+      current: 0,
+      total: 0,
+      percentage: 0,
+      status: ''
+    })
     onClose()
   }
 
@@ -367,6 +418,49 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
             </div>
           )}
 
+          {/* Progress Bar */}
+          {importing && progress.total > 0 && (
+            <div className="space-y-4">
+              <div className="bg-gradient-to-r from-[#57bc45]/10 to-[#6fd854]/10 border-2 border-[#57bc45]/30 rounded-xl p-6">
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="text-lg font-semibold text-[#083c09] flex items-center gap-2">
+                    <span className="text-[#57bc45]">📊</span>
+                    Import Progress
+                  </h3>
+                  <span className="text-sm font-bold text-[#57bc45] bg-white px-3 py-1 rounded-full border border-[#57bc45]/30">
+                    {progress.percentage}%
+                  </span>
+                </div>
+                
+                {/* Progress Bar */}
+                <div className="relative w-full h-6 bg-white rounded-full border-2 border-[#57bc45]/30 overflow-hidden shadow-inner">
+                  <div 
+                    className="absolute top-0 left-0 h-full bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] rounded-full transition-all duration-300 ease-out shadow-lg"
+                    style={{ width: `${progress.percentage}%` }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse"></div>
+                  </div>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-xs font-bold text-[#083c09] drop-shadow-sm">
+                      {progress.current} / {progress.total}
+                    </span>
+                  </div>
+                </div>
+                
+                {/* Status Text */}
+                <div className="mt-3 text-sm text-[#083c09]/80 font-medium">
+                  {progress.status}
+                </div>
+                
+                {/* Additional Progress Info */}
+                <div className="mt-2 flex items-center justify-between text-xs text-[#083c09]/60">
+                  <span>Puzzles processed</span>
+                  <span>{progress.current} of {progress.total}</span>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Preview */}
           {previewData && previewData.length > 0 && (
             <div className="space-y-3">
@@ -419,7 +513,7 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
               {importing ? (
                 <span className="flex items-center gap-2">
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                  Importing...
+                  Importing {progress.current}/{progress.total}...
                 </span>
               ) : (
                 `Import ${previewData?.length || 0} Puzzle${previewData?.length !== 1 ? 's' : ''}`

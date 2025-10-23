@@ -154,6 +154,10 @@ export interface Database {
           publish_at: string | null
           released_at: string | null
           archive_available_at: string | null
+          archive_type: string
+          puzzle_number: number | null
+          is_scored: boolean
+          archive_access_tier: string
           scoring_profile_id: number | null
           created_at: string
           updated_at: string
@@ -173,6 +177,10 @@ export interface Database {
           publish_at?: string | null
           released_at?: string | null
           archive_available_at?: string | null
+          archive_type?: string
+          puzzle_number?: number | null
+          is_scored?: boolean
+          archive_access_tier?: string
           scoring_profile_id?: number | null
           created_at?: string
           updated_at?: string
@@ -192,6 +200,10 @@ export interface Database {
           publish_at?: string | null
           released_at?: string | null
           archive_available_at?: string | null
+          archive_type?: string
+          puzzle_number?: number | null
+          is_scored?: boolean
+          archive_access_tier?: string
           scoring_profile_id?: number | null
           created_at?: string
           updated_at?: string

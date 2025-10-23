@@ -103,8 +103,8 @@ export default function AdminDashboard() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-[#57bc45]/30 border-t-[#57bc45] rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-[#083c09]">Loading...</p>
+          <div className="w-16 h-16 border-4 border-green-700/30 border-t-green-800 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-800">Loading...</p>
         </div>
       </div>
     )
@@ -113,8 +113,8 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-[#083c09] mb-2">Dashboard</h1>
-        <p className="text-[#083c09]/70">Welcome to Cast Party Admin Panel</p>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">Dashboard</h1>
+        <p className="text-gray-600">Welcome to Cast Party Admin Panel</p>
       </div>
 
       {/* Stats Grid */}
@@ -122,7 +122,7 @@ export default function AdminDashboard() {
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300"
+            className="bg-white rounded-2xl border-2 border-green-700 p-6 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all duration-300"
           >
             <div className="flex items-center justify-between mb-4">
               <div>
@@ -132,7 +132,7 @@ export default function AdminDashboard() {
                 {stat.value}
               </div>
             </div>
-            <div className="text-[#083c09]/70 text-sm font-medium">{stat.label}</div>
+            <div className="text-gray-800/70 text-sm font-medium">{stat.label}</div>
           </div>
         ))}
       </div>
@@ -140,9 +140,9 @@ export default function AdminDashboard() {
       {/* Recent Activity Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Recent Sessions */}
-        <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-lg">
-          <h2 className="text-xl font-bold text-[#083c09] mb-4 flex items-center gap-2">
-            <svg className="w-6 h-6 text-[#57bc45]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-lg">
+          <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <svg className="w-6 h-6 text-green-800" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" />
               <polyline points="12 6 12 12 16 14" />
             </svg>
@@ -153,10 +153,10 @@ export default function AdminDashboard() {
               recentSessions.map((session: any) => (
                 <div
                   key={session.id}
-                  className="bg-[#57bc45]/10 rounded-lg p-4 border-2 border-[#57bc45]/30 hover:border-[#57bc45]/50 transition-all duration-300"
+                  className="bg-green-50 rounded-lg p-4 border-2 border-green-700 hover:border-green-800 transition-all duration-300"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[#083c09] font-medium">
+                    <span className="text-gray-800 font-medium">
                       {session.puzzles?.title || 'Unknown Puzzle'}
                     </span>
                     <span className={`text-xs px-2 py-1 rounded-full font-medium ${
@@ -167,7 +167,7 @@ export default function AdminDashboard() {
                       {session.status}
                     </span>
                   </div>
-                  <div className="flex items-center gap-4 text-sm text-[#083c09]/60">
+                  <div className="flex items-center gap-4 text-sm text-gray-800/60">
                     <span>Score: {session.final_score || 'N/A'}</span>
                     <span>•</span>
                     <span>Time: {session.elapsed_seconds ? `${session.elapsed_seconds}s` : 'N/A'}</span>
@@ -175,15 +175,15 @@ export default function AdminDashboard() {
                 </div>
               ))
             ) : (
-              <p className="text-[#083c09]/60 text-center py-4">No recent sessions</p>
+              <p className="text-gray-800/60 text-center py-4">No recent sessions</p>
             )}
           </div>
         </div>
 
         {/* Top Players */}
-        <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-lg">
-          <h2 className="text-xl font-bold text-[#083c09] mb-4 flex items-center gap-2">
-            <svg className="w-6 h-6 text-[#57bc45]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-lg">
+          <h2 className="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+            <svg className="w-6 h-6 text-green-800" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
               <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
             </svg>
@@ -194,7 +194,7 @@ export default function AdminDashboard() {
               topPlayers.map((player: any, index: number) => (
                 <div
                   key={player.user_id}
-                  className="bg-[#57bc45]/10 rounded-lg p-4 border-2 border-[#57bc45]/30 hover:border-[#57bc45]/50 transition-all duration-300"
+                  className="bg-green-50 rounded-lg p-4 border-2 border-green-700 hover:border-green-800 transition-all duration-300"
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
@@ -202,16 +202,16 @@ export default function AdminDashboard() {
                         {index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '🏅'}
                       </span>
                       <div>
-                        <div className="text-[#083c09] font-medium">
+                        <div className="text-gray-800 font-medium">
                           Player {player.user_id.slice(0, 8)}
                         </div>
-                        <div className="text-xs text-[#083c09]/60">
+                        <div className="text-xs text-gray-800/60">
                           Streak: {player.current_streak} days
                         </div>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-lg font-bold text-[#57bc45]">
+                      <div className="text-lg font-bold text-green-800">
                         {player.monthly_score}
                       </div>
                       {player.subscription_tier === 'plus' && (
@@ -224,28 +224,29 @@ export default function AdminDashboard() {
                 </div>
               ))
             ) : (
-              <p className="text-[#083c09]/60 text-center py-4">No players yet</p>
+              <p className="text-gray-800/60 text-center py-4">No players yet</p>
             )}
           </div>
         </div>
       </div>
 
+
       {/* Quick Actions */}
-      <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-lg">
-        <h2 className="text-xl font-bold text-[#083c09] mb-4">Quick Actions</h2>
+      <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-lg">
+        <h2 className="text-xl font-bold text-gray-800 mb-4">Quick Actions</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <a
             href="/admin/puzzles/new"
-            className="flex items-center gap-3 p-4 rounded-xl bg-gradient-to-r from-[#57bc45]/10 to-[#57bc45]/20 border-2 border-[#57bc45]/40 hover:border-[#57bc45] hover:shadow-lg hover:shadow-[#57bc45]/20 transition-all duration-300"
+            className="flex items-center gap-3 p-4 rounded-xl bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-700 hover:border-[#57bc45] hover:shadow-lg hover:shadow-[#57bc45]/20 transition-all duration-300"
           >
-            <svg className="w-7 h-7 text-[#57bc45]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <svg className="w-7 h-7 text-green-800" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="10" />
               <line x1="12" y1="8" x2="12" y2="16" />
               <line x1="8" y1="12" x2="16" y2="12" />
             </svg>
             <div>
-              <div className="font-semibold text-[#083c09]">Add New Puzzle</div>
-              <div className="text-xs text-[#083c09]/60">Create a new movie puzzle</div>
+              <div className="font-semibold text-gray-800">Add New Puzzle</div>
+              <div className="text-xs text-gray-800/60">Create a new movie puzzle</div>
             </div>
           </a>
           <a
@@ -272,6 +273,19 @@ export default function AdminDashboard() {
             <div>
               <div className="font-semibold text-purple-900">View Analytics</div>
               <div className="text-xs text-purple-700/60">Detailed game statistics</div>
+            </div>
+          </a>
+          <a
+            href="/admin/archive"
+            className="flex items-center gap-3 p-4 rounded-xl bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-300 hover:border-green-400 hover:shadow-lg hover:shadow-green-200/40 transition-all duration-300"
+          >
+            <svg className="w-7 h-7 text-green-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z" />
+              <path d="M8 5a2 2 0 012-2h4a2 2 0 012 2v2H8V5z" />
+            </svg>
+            <div>
+              <div className="font-semibold text-green-900">Archive Manager</div>
+              <div className="text-xs text-green-700/60">Manage puzzle archives</div>
             </div>
           </a>
         </div>

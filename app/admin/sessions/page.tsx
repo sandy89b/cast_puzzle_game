@@ -29,8 +29,8 @@ export default function AdminSessionsPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-[#57bc45]/30 border-t-[#57bc45] rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-[#083c09]">Loading...</p>
+          <div className="w-16 h-16 border-4 border-green-700/30 border-t-green-800 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-800">Loading...</p>
         </div>
       </div>
     )
@@ -39,8 +39,8 @@ export default function AdminSessionsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-[#083c09] mb-2">Game Sessions</h1>
-        <p className="text-[#083c09]/70">Recent gameplay sessions and activity</p>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">Game Sessions</h1>
+        <p className="text-gray-600">Recent gameplay sessions and activity</p>
       </div>
 
       {error ? (

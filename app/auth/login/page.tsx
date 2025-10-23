@@ -41,22 +41,22 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f5f3f0] via-[#fefefe] to-[#f9f7f4] flex items-center justify-center px-6 py-12">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 flex items-center justify-center px-6 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-3 mb-4">
-            {/* <div className="w-12 h-12 rounded-lg overflow-hidden shadow-lg shadow-[#57bc45]/30 ring-2 ring-[#57bc45]/40">
+            {/* <div className="w-12 h-12 rounded-lg overflow-hidden shadow-lg shadow-green-800/30 ring-2 ring-green-700/40">
               <img src="/logo.png" alt="Cast Party" className="w-full h-full object-cover" />
             </div> */}
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent">
+            <h1 className="text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
               Cast Party
             </h1>
           </div>
-          <p className="text-[#083c09]/70">Sign in to your account</p>
+          <p className="text-gray-600">Sign in to your account</p>
         </div>
 
-        <div className="relative overflow-hidden bg-white border-2 border-[#57bc45]/30 rounded-3xl p-8 backdrop-blur-sm shadow-lg shadow-gray-200/40">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-[#57bc45]/10 rounded-full blur-3xl" />
+        <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-3xl p-8 backdrop-blur-sm shadow-lg shadow-green-800/20">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-green-100/30 rounded-full blur-3xl" />
           
           <div className="relative">
             <form onSubmit={handleLogin} className="space-y-6">
@@ -67,7 +67,7 @@ export default function LoginPage() {
               )}
 
               <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-[#083c09] mb-2">
+                <label htmlFor="email" className="block text-sm font-semibold text-gray-800 mb-2">
                   Email Address
                 </label>
                 <input
@@ -76,13 +76,13 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full px-4 py-3.5 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] placeholder-gray-400 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-[#57bc45] focus:ring-[#57bc45]/20"
+                  className="w-full px-4 py-3.5 bg-white border-2 border-green-700 rounded-xl text-gray-800 placeholder-gray-400 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-green-800 focus:ring-green-200/50"
                   placeholder="you@example.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="password" className="block text-sm font-semibold text-[#083c09] mb-2">
+                <label htmlFor="password" className="block text-sm font-semibold text-gray-800 mb-2">
                   Password
                 </label>
                 <input
@@ -91,7 +91,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full px-4 py-3.5 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] placeholder-gray-400 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-[#57bc45] focus:ring-[#57bc45]/20"
+                  className="w-full px-4 py-3.5 bg-white border-2 border-green-700 rounded-xl text-gray-800 placeholder-gray-400 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-green-800 focus:ring-green-200/50"
                   placeholder="••••••••"
                 />
               </div>
@@ -99,21 +99,21 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-[#57bc45]/30 hover:shadow-[#57bc45]/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-500 ring-1 ring-[#57bc45]/50"
+                className="w-full bg-gradient-to-r from-green-700 via-green-800 to-green-700 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-green-800/30 hover:shadow-green-800/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-500 ring-1 ring-green-700/50"
               >
                 {loading ? 'Signing in...' : 'Sign in'}
               </button>
             </form>
 
-            <div className="mt-6 text-center text-sm text-[#083c09]/70">
+            <div className="mt-6 text-center text-sm text-gray-600">
               Don't have an account?{' '}
-              <Link href="/auth/register" className="text-[#57bc45] hover:text-[#083c09] font-semibold transition-colors">
+              <Link href="/auth/register" className="text-green-800 hover:text-green-900 font-semibold transition-colors">
                 Sign up
               </Link>
             </div>
 
             <div className="mt-4 text-center">
-              <Link href="/" className="text-sm text-[#083c09]/50 hover:text-[#57bc45] transition-colors">
+              <Link href="/" className="text-sm text-gray-500 hover:text-green-800 transition-colors">
                 Continue as guest
               </Link>
             </div>

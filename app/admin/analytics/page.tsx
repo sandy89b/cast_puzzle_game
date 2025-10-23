@@ -85,7 +85,7 @@ export default function AdminAnalyticsPage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-[#57bc45]/30 border-t-[#57bc45] rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-[#083c09]">Loading...</p>
+          <p className="text-gray-800">Loading...</p>
         </div>
       </div>
     )
@@ -96,13 +96,13 @@ export default function AdminAnalyticsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-[#083c09] mb-2">Analytics Dashboard</h1>
-        <p className="text-[#083c09]/70">Detailed statistics and insights</p>
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">Analytics Dashboard</h1>
+        <p className="text-gray-800/70">Detailed statistics and insights</p>
       </div>
 
       {/* Puzzle Stats */}
       <div>
-        <h2 className="text-xl font-bold text-[#083c09] mb-4">Puzzle Statistics</h2>
+        <h2 className="text-xl font-bold text-gray-800 mb-4">Puzzle Statistics</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-white rounded-2xl border-2 border-blue-300 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">🎬</div>
@@ -114,27 +114,27 @@ export default function AdminAnalyticsPage() {
             <div className="text-3xl font-bold text-green-600">{publishedPuzzles || 0}</div>
             <div className="text-sm text-green-700/70 font-medium">Published</div>
           </div>
-          <div className="bg-white rounded-2xl border-2 border-[#57bc45]/40 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+          <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">📝</div>
-            <div className="text-3xl font-bold text-[#57bc45]">{draftPuzzles || 0}</div>
-            <div className="text-sm text-[#083c09]/70 font-medium">Drafts</div>
+            <div className="text-3xl font-bold text-green-800">{draftPuzzles || 0}</div>
+            <div className="text-sm text-gray-800/70 font-medium">Drafts</div>
           </div>
         </div>
       </div>
 
       {/* User Stats */}
       <div>
-        <h2 className="text-xl font-bold text-[#083c09] mb-4">User Statistics</h2>
+        <h2 className="text-xl font-bold text-gray-800 mb-4">User Statistics</h2>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <div className="bg-white rounded-2xl border-2 border-purple-300 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">👥</div>
             <div className="text-3xl font-bold text-purple-600">{totalUsers || 0}</div>
             <div className="text-sm text-purple-700/70 font-medium">Total Users</div>
           </div>
-          <div className="bg-white rounded-2xl border-2 border-[#57bc45]/40 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+          <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">⭐</div>
-            <div className="text-3xl font-bold text-[#57bc45]">{plusUsers || 0}</div>
-            <div className="text-sm text-[#083c09]/70 font-medium">Plus Subscribers</div>
+            <div className="text-3xl font-bold text-green-800">{plusUsers || 0}</div>
+            <div className="text-sm text-gray-800/70 font-medium">Plus Subscribers</div>
           </div>
           <div className="bg-white rounded-2xl border-2 border-green-300 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">📊</div>
@@ -151,12 +151,12 @@ export default function AdminAnalyticsPage() {
 
       {/* Game Stats */}
       <div>
-        <h2 className="text-xl font-bold text-[#083c09] mb-4">Game Performance</h2>
+        <h2 className="text-xl font-bold text-gray-800 mb-4">Game Performance</h2>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <div className="bg-white rounded-2xl border-2 border-[#57bc45]/40 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+          <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">🎮</div>
-            <div className="text-3xl font-bold text-[#57bc45]">{totalSessions || 0}</div>
-            <div className="text-sm text-[#083c09]/70 font-medium">Total Sessions</div>
+            <div className="text-3xl font-bold text-green-800">{totalSessions || 0}</div>
+            <div className="text-sm text-gray-800/70 font-medium">Total Sessions</div>
           </div>
           <div className="bg-white rounded-2xl border-2 border-green-300 p-6 shadow-lg hover:shadow-xl transition-all duration-300">
             <div className="text-3xl mb-2">✓</div>
@@ -178,11 +178,11 @@ export default function AdminAnalyticsPage() {
 
       {/* Score Distribution */}
       <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-lg">
-        <h2 className="text-xl font-bold text-[#083c09] mb-6">Score Distribution</h2>
+        <h2 className="text-xl font-bold text-gray-800 mb-6">Score Distribution</h2>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           <div className="text-center p-4 bg-[#57bc45]/10 rounded-lg border-2 border-[#57bc45]/30">
-            <div className="text-2xl font-bold text-[#57bc45]">{avgScore}</div>
-            <div className="text-xs text-[#083c09]/70 mt-1 font-medium">Average Score</div>
+            <div className="text-2xl font-bold text-green-800">{avgScore}</div>
+            <div className="text-xs text-gray-800/70 mt-1 font-medium">Average Score</div>
           </div>
           <div className="text-center p-4 bg-green-50 rounded-lg border-2 border-green-300">
             <div className="text-2xl font-bold text-green-600">
