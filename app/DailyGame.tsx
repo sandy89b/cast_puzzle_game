@@ -506,6 +506,13 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                       )}
                     </div>
                     
+                    {/* Puzzle Year and Type */}
+                    <div className="text-center">
+                      <h2 className="text-2xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
+                        {puzzle.puzzle_year}s {puzzle.puzzle_type}
+                      </h2>
+                    </div>
+                    
                     <GameBoard rows={rows} />
                     
                     <form className="flex flex-col gap-3 sm:flex-row" onSubmit={(e) => { e.preventDefault(); submitGuess(); }}>

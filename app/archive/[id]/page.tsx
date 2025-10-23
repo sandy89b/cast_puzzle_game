@@ -18,6 +18,7 @@ interface ArchivePuzzle {
   title: string
   solution: string
   puzzle_type: string
+  puzzle_year: number
   difficulty: string
   archive_type: 'daily' | 'subscriber' | 'bonus'
   is_scored: boolean
@@ -243,6 +244,13 @@ export default function ArchivePuzzlePage() {
                       <span>✓</span> Solved
                     </span>
                   )}
+                </div>
+                
+                {/* Puzzle Year and Type */}
+                <div className="text-center -mt-2">
+                  <h2 className="text-2xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
+                    {puzzle.puzzle_year} {puzzle.puzzle_type}
+                  </h2>
                 </div>
                 
                 <GameBoard rows={rows} />

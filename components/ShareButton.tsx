@@ -29,13 +29,13 @@ export default function ShareButton({
 
   const generateShareText = (): string => {
     const attemptText = attempts === 1 ? '1 attempt' : `${attempts} attempts`
-    return `🎬 Cast Party - Daily Puzzle
+    return `🎬 Play Cast Party!
 
-I solved "${puzzleTitle}" in ${attemptText}!
-⏱️ Time: ${formatTime(timeElapsed)}
-🎯 Score: ${score} points
+Test your knowledge of film and TV. Guess the Movie or TV Show title from the cast list!
 
-Can you beat my score? Play at:`
+I just solved today's puzzle in ${attemptText} with ${score} points! Can you beat my score?
+
+Play now at:`
   }
 
   const handleShare = async () => {
@@ -45,7 +45,7 @@ Can you beat my score? Play at:`
     const shareUrl = window.location.origin
 
     const shareData = {
-      title: 'Cast Party - Daily Movie Puzzle',
+      title: '🎬 Play Cast Party - Daily Movie & TV Puzzle',
       text: shareText,
       url: shareUrl
     }
@@ -112,7 +112,7 @@ Can you beat my score? Play at:`
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
           </svg>
-          <span>Share Your Score</span>
+          <span>Invite Friends to Play</span>
         </>
       )}
     </motion.button>
