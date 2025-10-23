@@ -10,6 +10,8 @@ import HintList from '@/components/HintList'
 import { buildBoardTemplate, evaluateGuess } from '@/lib/utils/game'
 import type { BoardSlot } from '@/types/game'
 
+import type { PuzzleHint } from '@/types/game'
+
 interface ArchivePuzzle {
   id: number
   puzzle_number: number
@@ -19,12 +21,7 @@ interface ArchivePuzzle {
   difficulty: string
   archive_type: 'daily' | 'subscriber' | 'bonus'
   is_scored: boolean
-  hints: Array<{
-    id: number
-    sequence: number
-    body: string
-    cost: number
-  }>
+  hints: PuzzleHint[]
 }
 
 export default function ArchivePuzzlePage() {
