@@ -7,6 +7,7 @@ import GameBoard from '@/components/GameBoard'
 import HintList from '@/components/HintList'
 import ScoreSummary from '@/components/ScoreSummary'
 import SubscriptionPrompt from '@/components/SubscriptionPrompt'
+import ShareButton from '@/components/ShareButton'
 import type { Puzzle, PlayerProfile, LeaderboardEntry, BoardSlot } from '@/types/game'
 import { buildBoardTemplate, evaluateGuess, isGuessCorrect } from '@/lib/utils/game'
 
@@ -28,6 +29,11 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
   const [rows, setRows] = useState<BoardSlot[][]>([])
   const [sessionUlid, setSessionUlid] = useState<string | null>(null)
   const [sessionToken, setSessionToken] = useState<string | null>(null)
+  const [completionData, setCompletionData] = useState<{
+    attempts: number
+    timeElapsed: number
+    score: number
+  } | null>(null)
   const [startTime, setStartTime] = useState<Date | null>(null)
   const [gameStarted, setGameStarted] = useState(false)
 
@@ -163,6 +169,14 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
         if (startTime) {
           const elapsed = Math.floor((Date.now() - startTime.getTime()) / 1000)
           const correctOnFirstGuess = attemptIndex === 0
+          
+          // Save completion data for sharing
+          setCompletionData({
+            attempts: attemptIndex + 1,
+            timeElapsed: elapsed,
+            score: points
+          })
+          
           await fetch(`/api/game/${sessionUlid}/complete`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -388,7 +402,23 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
           >
-            {statusMessage.text}
+            <div className="flex flex-col gap-3">
+              <p>{statusMessage.text}</p>
+              
+              {/* Show share button when puzzle is solved */}
+              {solved && completionData && puzzle && (
+                <ShareButton 
+                  attempts={completionData.attempts}
+                  timeElapsed={completionData.timeElapsed}
+                  score={completionData.score}
+                  puzzleTitle={puzzle.title}
+                  onShare={() => {
+                    // Optional: Track share analytics
+                    console.log('Puzzle shared!')
+                  }}
+                />
+              )}
+            </div>
           </motion.div>
         )}
 

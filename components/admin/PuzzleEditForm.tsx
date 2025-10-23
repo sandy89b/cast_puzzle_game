@@ -25,7 +25,14 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
     setLoading(true)
 
     try {
-      // Update puzzle
+      // Prepare hints data
+      const hints = [
+        { sequence: 1, body: formData.hint1, cost: 5 },
+        { sequence: 2, body: formData.hint2, cost: 10 },
+        { sequence: 3, body: formData.hint3, cost: 15 },
+      ].filter(h => h.body)
+
+      // Update puzzle with hints in one request
       const puzzleResponse = await fetch(`/api/admin/puzzles/${puzzle.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
@@ -34,39 +41,25 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
           solution: formData.solution,
           puzzle_type: formData.puzzle_type,
           difficulty: formData.difficulty,
-          starting_points: formData.starting_points,
-          hint_allowance: formData.hint_allowance,
+          starting_points: parseInt(formData.starting_points.toString()),
+          hint_allowance: parseInt(formData.hint_allowance.toString()),
           status: formData.status,
           publish_at: formData.publish_at || null,
+          hints: hints, // Include hints in the same request
         }),
       })
 
       if (!puzzleResponse.ok) {
-        throw new Error('Failed to update puzzle')
+        const errorData = await puzzleResponse.json()
+        throw new Error(errorData.error || 'Failed to update puzzle')
       }
 
-      // Update hints
-      const hintsResponse = await fetch(`/api/admin/puzzles/${puzzle.id}/hints`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          hints: [
-            { sequence: 1, body: formData.hint1, cost: 5 },
-            { sequence: 2, body: formData.hint2, cost: 10 },
-            { sequence: 3, body: formData.hint3, cost: 15 },
-          ].filter(h => h.body),
-        }),
-      })
-
-      if (!hintsResponse.ok) {
-        throw new Error('Failed to update hints')
-      }
-
+      // Success! Navigate back
       router.push('/admin/puzzles')
       router.refresh()
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error updating puzzle:', error)
-      alert('Error updating puzzle')
+      alert(error.message || 'Error updating puzzle. Please try again.')
     } finally {
       setLoading(false)
     }
@@ -187,7 +180,7 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
             >
               <option value="draft">Draft</option>
               <option value="scheduled">Scheduled</option>
-              <option value="published">Published</option>
+              <option value="live">Live</option>
               <option value="archived">Archived</option>
             </select>
           </div>

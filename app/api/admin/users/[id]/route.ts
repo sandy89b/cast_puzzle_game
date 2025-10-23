@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createServerSupabaseClient } from '@/lib/supabase/server'
+import { createServiceRoleClient } from '@/lib/supabase/server'
 import { isAdmin } from '@/lib/utils/admin'
 
 export async function PATCH(
@@ -13,7 +13,7 @@ export async function PATCH(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const supabase = await createServerSupabaseClient()
+    const supabase = createServiceRoleClient()
     const { id } = await params
     const userId = parseInt(id)
     const body = await request.json()
@@ -52,7 +52,7 @@ export async function DELETE(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const supabase = await createServerSupabaseClient()
+    const supabase = createServiceRoleClient()
     const { id } = await params
     const userId = parseInt(id)
 

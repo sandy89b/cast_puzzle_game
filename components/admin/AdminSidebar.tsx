@@ -59,7 +59,7 @@ export default function AdminSidebar() {
   ]
 
   return (
-    <aside className="w-64 min-h-screen bg-white border-r-2 border-green-700 shadow-lg">
+    <aside className="w-64 min-h-screen bg-white border-r-1 border-green-500 shadow-lg">
       <div className="p-6">
         <h1 className="text-2xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-2">
           Admin Panel
@@ -77,7 +77,7 @@ export default function AdminSidebar() {
               href={item.href}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
                 isActive
-                  ? 'bg-gradient-to-r from-green-50 to-green-100 text-gray-800 border-2 border-green-700 shadow-md shadow-green-800/20'
+                  ? 'bg-gradient-to-r from-green-50 to-green-100 text-gray-800 border-l-2 border-green-700 shadow-md shadow-green-800/20'
                   : 'text-gray-600 hover:bg-green-50 hover:text-gray-800'
               }`}
             >

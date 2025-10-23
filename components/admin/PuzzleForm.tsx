@@ -25,10 +25,27 @@ export default function PuzzleForm({ puzzle }: { puzzle?: any }) {
     setLoading(true)
 
     try {
+      // Prepare hints data
+      const hints = [
+        { sequence: 1, body: formData.hint1, cost: 5 },
+        { sequence: 2, body: formData.hint2, cost: 10 },
+        { sequence: 3, body: formData.hint3, cost: 15 },
+      ].filter(h => h.body)
+
       const response = await fetch('/api/admin/puzzles', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          title: formData.title,
+          solution: formData.solution,
+          puzzle_type: formData.puzzle_type,
+          difficulty: formData.difficulty,
+          starting_points: parseInt(formData.starting_points.toString()),
+          hint_allowance: parseInt(formData.hint_allowance.toString()),
+          status: formData.status,
+          publish_at: formData.publish_at || null,
+          hints: hints,
+        }),
       })
 
       if (response.ok) {
@@ -36,11 +53,11 @@ export default function PuzzleForm({ puzzle }: { puzzle?: any }) {
         router.refresh()
       } else {
         const error = await response.json()
-        alert(`Error: ${error.message}`)
+        alert(`Error: ${error.error || error.message || 'Failed to create puzzle'}`)
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error saving puzzle:', error)
-      alert('Error saving puzzle')
+      alert(error.message || 'Error saving puzzle. Please try again.')
     } finally {
       setLoading(false)
     }
@@ -163,7 +180,7 @@ export default function PuzzleForm({ puzzle }: { puzzle?: any }) {
             >
               <option value="draft">Draft</option>
               <option value="scheduled">Scheduled</option>
-              <option value="published">Published</option>
+              <option value="live">Live</option>
               <option value="archived">Archived</option>
             </select>
           </div>

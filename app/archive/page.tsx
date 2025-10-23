@@ -39,7 +39,7 @@ export default function ArchivePage() {
       const { data: { user } } = await supabase.auth.getUser()
       
       if (user) {
-        const { data: profileData } = await supabase
+        const { data: profileData } = await (supabase as any)
           .from('player_profiles')
           .select('subscription_tier')
           .eq('user_id', user.id)
@@ -255,13 +255,13 @@ export default function ArchivePage() {
                   </span>
                 </div>
                 
-                <h3 className="text-lg font-semibold text-[#083c09] mb-2 group-hover:text-[#57bc45] transition-colors">
+                {/* <h3 className="text-lg font-semibold text-[#083c09] mb-2 group-hover:text-[#57bc45] transition-colors">
                   {puzzle.title}
                 </h3>
                 
                 <p className="text-gray-600 text-sm mb-3">
                   {puzzle.solution}
-                </p>
+                </p> */}
                 
                 <div className="flex items-center justify-between text-sm text-gray-500">
                   <span className="capitalize">{puzzle.difficulty}</span>
@@ -276,9 +276,6 @@ export default function ArchivePage() {
               <p className="text-gray-600 text-xl">No puzzles found matching your criteria.</p>
             </div>
           )}
-
-          {/* Ad for free users (if any) */}
-          <AdBanner position="bottom" />
         </div>
       </div>
     </div>

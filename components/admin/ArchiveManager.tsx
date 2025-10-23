@@ -39,7 +39,7 @@ export default function ArchiveManager() {
     setLoading(true)
     
     // Get the highest puzzle number
-    const { data: maxPuzzle } = await supabase
+    const { data: maxPuzzle } = await (supabase as any)
       .from('puzzles')
       .select('puzzle_number')
       .order('puzzle_number', { ascending: false })
@@ -49,7 +49,7 @@ export default function ArchiveManager() {
     
     // Assign numbers to puzzles without numbers
     for (const puzzle of puzzles.filter(p => !p.puzzle_number)) {
-      await supabase
+      await (supabase as any)
         .from('puzzles')
         .update({ puzzle_number: nextNumber })
         .eq('id', puzzle.id)
@@ -71,7 +71,7 @@ export default function ArchiveManager() {
     ]
 
     for (const puzzle of bonusPuzzles) {
-      await supabase
+      await (supabase as any)
         .from('puzzles')
         .insert({
           ...puzzle,
