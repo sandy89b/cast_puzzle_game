@@ -448,7 +448,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                          Ready to Play?
                       </h2>
                       <p className="text-gray-600 mb-8 max-w-md mx-auto">
-                        You have {maxAttempts} attempts to guess the movie title. Use hints wisely to maximize your score! Check out our subscriber bonuses!
+                        You have {maxAttempts} attempts to guess the title of the movie or TV show. Use hints wisely to maximize your score! Don't forget to check out our subscriber bonuses!
                       </p>
                     </div>
                     
