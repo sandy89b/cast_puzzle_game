@@ -22,7 +22,7 @@ export default function ScoreSummary({ points, streak, puzzle, subscriptionTier 
         </h2>
         
         <div className="space-y-3">
-          <div className="group relative overflow-hidden flex items-center justify-between p-4 rounded-2xl bg-gradient-to-br from-green-50 to-green-100 border-2 border-green-700 shadow-lg shadow-green-800/20 hover:shadow-green-800/30 transition-all duration-300">
+          <div className="group relative overflow-hidden flex items-center justify-between p-4 rounded-2xl bg-gradient-to-br from-green-50 to-green-100 border-1 border-green-700 shadow-lg shadow-green-800/20 hover:shadow-green-800/30 transition-all duration-300">
             <div className="absolute top-0 right-0 w-24 h-24 bg-yellow-200/20 rounded-full blur-2xl" />
             <div className="relative z-10">
               <p className="text-xs text-green-800 uppercase tracking-widest mb-1 font-semibold">Points Available</p>
@@ -46,7 +46,7 @@ export default function ScoreSummary({ points, streak, puzzle, subscriptionTier 
             </div>
           )}
 
-          <div className="p-4 rounded-2xl bg-green-50 border-2 border-green-700 hover:border-green-800 transition-all duration-300">
+          <div className="p-4 rounded-2xl bg-green-50 border-1 border-green-700 hover:border-green-800 transition-all duration-300">
             <p className="text-xs text-green-800 uppercase tracking-widest mb-2 font-semibold">Starting Points</p>
             <p className="text-xl font-bold text-green-800">{startingPoints}</p>
           </div>

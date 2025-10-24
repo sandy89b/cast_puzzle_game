@@ -102,6 +102,9 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
         setSessionUlid(data.session.ulid)
         setSessionToken(data.session_token)
 
+        // Check if this is a completed session
+        const isCompleted = data.is_completed || data.session.status === 'completed'
+
         // Restore session state if it exists
         if (data.session.guesses && data.session.guesses.length > 0) {
           // Restore guesses
@@ -117,14 +120,32 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
           })
           setRows(newRows)
           setAttemptIndex(data.session.guesses.length)
+          
+          // If game is over (completed or lost), show solution
+          const hasWon = data.session.guesses.some((g: any) => g.correct)
+          const hasLost = data.session.guesses.length >= maxAttempts && !hasWon
+          
+          if (hasLost) {
+            // Show the solution in the board
+            const solutionRow = evaluateGuess(puzzle.solution, puzzle.solution)
+            setRows([...newRows, solutionRow])
+            setStatusMessage({ type: 'error', text: `Game over! The answer was "${puzzle.solution}".` })
+          } else if (hasWon && isCompleted) {
+            setStatusMessage({ type: 'success', text: 'You solved it! Keep your streak going tomorrow.' })
+          }
         }
 
         if (data.session.hints_unlocked) {
           setHintsUnlocked(data.session.hints_unlocked)
         }
-      } else if (response.status === 422) {
-        setStatusMessage({ type: 'info', text: 'You have already completed this puzzle!' })
-        setSolved(true)
+        
+        // If completed, restore final score
+        if (isCompleted && data.session.final_score !== null && data.session.final_score !== undefined) {
+          setPoints(data.session.final_score)
+          if (!data.session.guesses.some((g: any) => g.correct)) {
+            setSolved(true) // Mark as solved to disable inputs
+          }
+        }
       }
     } catch (error) {
       console.error('Error starting game:', error)
@@ -160,6 +181,12 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
         setSolved(true)
         setStatusMessage({ type: 'success', text: 'You solved it! Keep your streak going tomorrow.' })
         
+        // Reveal all hints when puzzle is solved
+        if (puzzle.hints) {
+          const allHintIds = puzzle.hints.map((h) => h.id)
+          setHintsUnlocked(allHintIds)
+        }
+        
         // Call the game completion callback
         if (onGameComplete) {
           onGameComplete()
@@ -187,8 +214,29 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
           })
         }
       } else if (data.game_over) {
-        setStatusMessage({ type: 'error', text: `Out of guesses. The answer was ${data.solution}.` })
+        setSolved(true)
+        setStatusMessage({ type: 'error', text: `Out of guesses. The answer was "${data.solution}".` })
         setAttemptIndex(maxAttempts)
+        
+        // Reveal all hints when game is lost
+        if (puzzle.hints) {
+          const allHintIds = puzzle.hints.map((h) => h.id)
+          setHintsUnlocked(allHintIds)
+        }
+        
+        // Show the correct solution in an additional row
+        const solutionRow = evaluateGuess(data.solution, puzzle.solution)
+        const updatedRows = [...rows]
+        updatedRows.push(solutionRow)
+        setRows(updatedRows)
+        
+        // Set final score to 0 for lost games
+        setPoints(0)
+        
+        // Call the game completion callback
+        if (onGameComplete) {
+          onGameComplete()
+        }
       } else {
         // Deduct 5 points for wrong guess
         setPoints(points - 5)
@@ -506,10 +554,10 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                       )}
                     </div>
                     
-                    {/* Puzzle Year and Type */}
+                    {/* Puzzle Category */}
                     <div className="text-center">
                       <h2 className="text-2xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
-                        {puzzle.puzzle_year}s {puzzle.puzzle_type}
+                        {puzzle.puzzle_year} {puzzle.puzzle_type}
                       </h2>
                     </div>
                     
@@ -526,7 +574,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                       />
                       <button
                         type="submit"
-                        className="shrink-0 rounded-xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none disabled:cursor-not-allowed disabled:opacity-50 ring-1 ring-green-700/50"
+                        className="shrink-0 rounded-xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none disabled:cursor-not-allowed disabled:opacity-50 ring-1 ring-green-700/50 cursor-pointer"
                         disabled={solved || attemptIndex >= maxAttempts}
                       >
                         Submit Guess

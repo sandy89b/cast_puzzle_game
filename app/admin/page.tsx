@@ -111,7 +111,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen text-gray-800 relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-100">
+    <div className="min-h-screen text-gray-800 relative overflow-hidden from-gray-50 via-white to-gray-100">
       <div className="space-y-6 p-6">
         <div>
           <h1 className="text-3xl font-bold text-gray-800 mb-2">Dashboard</h1>

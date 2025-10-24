@@ -185,54 +185,59 @@ export default function ArchivePage() {
           <h1 className="text-4xl font-bold text-green-800 mb-8">Puzzle Archive</h1>
           
           {/* Search and Filter */}
-          <div className="bg-white rounded-2xl border-2 border-transparent p-6 mb-8 shadow-lg shadow-green-800/20">
+          <div className="rounded-3xl p-4 mb-8">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1">
-                <input
-                  type="text"
-                  placeholder="Search puzzles..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-2 bg-gray-50 text-gray-800 rounded-xl border-2 border-gray-200 focus:border-green-800 focus:outline-none transition-colors"
-                />
+                <div className="relative">
+                  <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  <input
+                    type="text"
+                    placeholder="Search puzzles by title or solution..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="w-full pl-10 pr-4 py-4 bg-gray-50 border border-green-700 rounded-2xl text-gray-800 placeholder-gray-500 focus:outline-none focus:border-green-800 focus:bg-white focus:shadow-lg focus:shadow-green-800/20 transition-all duration-200"
+                  />
+                </div>
               </div>
               <div className="flex gap-2">
                 <button
                   onClick={() => setSelectedType('all')}
-                  className={`px-4 py-2 rounded-xl transition-colors ${
+                  className={`px-4 py-3 rounded-2xl font-medium transition-all duration-200 ${
                     selectedType === 'all' 
-                      ? 'bg-green-800 text-white shadow-lg shadow-green-800/40' 
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-2 border-gray-200'
+                      ? 'bg-gradient-to-r from-green-700 to-green-800 text-white shadow-lg shadow-green-800/30' 
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-400'
                   }`}
                 >
                   All
                 </button>
                 <button
                   onClick={() => setSelectedType('daily')}
-                  className={`px-4 py-2 rounded-xl transition-colors ${
+                  className={`px-4 py-3 rounded-2xl font-medium transition-all duration-200 ${
                     selectedType === 'daily' 
-                      ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/40' 
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-2 border-gray-200'
+                      ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white shadow-lg shadow-blue-700/30' 
+                      : 'bg-blue-100 text-blue-700 hover:bg-blue-200 border border-blue-400'
                   }`}
                 >
                   Daily
                 </button>
                 <button
                   onClick={() => setSelectedType('subscriber')}
-                  className={`px-4 py-2 rounded-xl transition-colors ${
+                  className={`px-4 py-3 rounded-2xl font-medium transition-all duration-200 ${
                     selectedType === 'subscriber' 
-                      ? 'bg-green-800 text-white shadow-lg shadow-green-800/40' 
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-2 border-gray-200'
+                      ? 'bg-gradient-to-r from-green-600 to-green-700 text-white shadow-lg shadow-green-700/30' 
+                      : 'bg-green-100 text-green-700 hover:bg-green-200 border border-green-400'
                   }`}
                 >
                   Archive
                 </button>
                 <button
                   onClick={() => setSelectedType('bonus')}
-                  className={`px-4 py-2 rounded-xl transition-colors ${
+                  className={`px-4 py-3 rounded-2xl font-medium transition-all duration-200 ${
                     selectedType === 'bonus' 
-                      ? 'bg-purple-500 text-white shadow-lg shadow-purple-500/40' 
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-2 border-gray-200'
+                      ? 'bg-gradient-to-r from-purple-600 to-purple-700 text-white shadow-lg shadow-purple-700/30' 
+                      : 'bg-purple-100 text-purple-700 hover:bg-purple-200 border border-purple-400'
                   }`}
                 >
                   Bonus

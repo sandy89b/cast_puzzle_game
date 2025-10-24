@@ -65,13 +65,10 @@ export default function Pagination({
   }
 
   return (
-    <div className=" rounded-3xl  p-6 ">
-      <div className="flex items-center justify-between gap-4">
-        {/* Left spacer for layout balance */}
-        <div className="flex-1"></div>
-
-        {/* Items per page dropdown - centered */}
-        <div className="flex items-center gap-3 flex-shrink-0">
+    <div className="border-t border-green-300 bg-gradient-to-r from-green-50 to-white px-6 py-4">
+      <div className="flex items-center justify-center gap-4">
+        {/* Items per page dropdown - left side */}
+        <div className="flex items-center gap-3 mr-auto">
           <span className="text-sm text-gray-600 font-medium">Show:</span>
           <select
             value={itemsPerPage === totalItems ? 'all' : itemsPerPage}
@@ -80,16 +77,13 @@ export default function Pagination({
               onItemsPerPageChange(value)
               onPageChange(1) // Reset to first page when changing items per page
             }}
-            className="px-4 py-2 text-sm rounded-2xl bg-white text-gray-800 border border-green-700 hover:border-green-800 focus:outline-none focus:border-green-800 transition-all duration-200 cursor-pointer"
+            className="px-3 py-2 text-sm rounded-lg bg-white text-gray-800 border border-green-300 hover:border-green-500 focus:outline-none focus:border-green-700 transition-all duration-200 cursor-pointer"
           >
             {itemsPerPageOptions.map((option) => (
               <option key={option} value={option} className="bg-white text-gray-800">
                 {option}
               </option>
             ))}
-            <option value="all" className="bg-white text-gray-800">
-              All
-            </option>
           </select>
           
           {/* Page info */}
@@ -100,56 +94,50 @@ export default function Pagination({
           </div>
         </div>
 
-        {/* Page navigation - right side */}
-        <div className="flex-1 flex items-center justify-end">
-          {totalPages > 1 && (
-            <div className="flex items-center gap-2">
-              {/* Previous button */}
-              <button
-                onClick={() => handlePageChange(currentPage - 1)}
-                disabled={currentPage === 1}
-                className="cursor-pointer p-2 rounded-2xl bg-white text-gray-800 hover:bg-green-50 border border-green-700 hover:border-green-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
-                title="Previous page"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
+        {/* Page navigation - center */}
+        {totalPages > 1 && (
+          <div className="flex items-center gap-2">
+            {/* Previous button */}
+            <button
+              onClick={() => handlePageChange(currentPage - 1)}
+              disabled={currentPage === 1}
+              className="px-4 py-2 text-sm text-gray-700 hover:text-green-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer font-medium"
+              title="Previous page"
+            >
+              ← Previous
+            </button>
 
-              {/* Page numbers */}
-              <div className="flex items-center gap-1">
-                {getPageNumbers().map((page, index) => (
-                  <button
-                    key={index}
-                    onClick={() => typeof page === 'number' && handlePageChange(page)}
-                    disabled={page === '...'}
-                    className={`min-w-[40px] px-3 py-2 text-sm rounded-2xl transition-all duration-200 cursor-pointer ${
-                      page === currentPage
-                        ? 'bg-gradient-to-r from-green-700 to-green-800 text-white font-semibold shadow-lg shadow-green-800/30'
-                        : page === '...'
-                        ? 'text-gray-500 cursor-default'
-                        : 'bg-white text-gray-800 hover:bg-green-50 border border-green-700 hover:border-green-800'
-                    }`}
-                  >
-                    {page}
-                  </button>
-                ))}
-              </div>
-
-              {/* Next button */}
-              <button
-                onClick={() => handlePageChange(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                className="p-2 rounded-2xl bg-white text-gray-800 hover:bg-green-50 border border-green-700 hover:border-green-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
-                title="Next page"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
+            {/* Page numbers */}
+            <div className="flex items-center gap-1">
+              {getPageNumbers().map((page, index) => (
+                <button
+                  key={index}
+                  onClick={() => typeof page === 'number' && handlePageChange(page)}
+                  disabled={page === '...'}
+                  className={`min-w-[40px] h-10 px-3 text-sm rounded-full transition-all duration-200 font-medium ${
+                    page === currentPage
+                      ? 'bg-green-700 text-white cursor-pointer'
+                      : page === '...'
+                      ? 'text-gray-500 cursor-default'
+                      : 'text-gray-700 hover:bg-green-100 cursor-pointer'
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
             </div>
-          )}
-        </div>
+
+            {/* Next button */}
+            <button
+              onClick={() => handlePageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className="px-4 py-2 text-sm text-gray-700 hover:text-green-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer font-medium"
+              title="Next page"
+            >
+              Next →
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

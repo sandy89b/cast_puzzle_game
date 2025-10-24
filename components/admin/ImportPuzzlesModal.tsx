@@ -13,6 +13,7 @@ interface ParsedPuzzle {
   title: string
   solution: string
   puzzle_type: string
+  puzzle_year?: number
   difficulty: string
   starting_points: number
   hint_allowance: number
@@ -88,13 +89,27 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
       })
 
       // Try multiple column name variations
-      const title = getFieldValue(puzzle, ['title', 'name', 'movie', 'answer', 'solution', 'movie_tv_show'])
-      const solution = getFieldValue(puzzle, ['solution', 'answer', 'title', 'name', 'movie'])
+      // Get the movie/show name from MOVIE/TV_SHOW column - this is BOTH the title and solution
+      const movieShowName = getFieldValue(puzzle, ['movie/tv_show', 'movie_tv_show', 'solution', 'answer', 'name', 'movie'])
+      
+      // Get year/decade value from DECADE/AIRED or YEARS columns (for metadata)
+      const yearValue = getFieldValue(puzzle, ['decade/aired', 'decade_aired', 'years'])
+      
+      // Get the type/category (Movie or TV Show)
+      const puzzleType = getFieldValue(puzzle, ['category', 'puzzle_type', 'type']) || 'Movie'
+      
+      // Get puzzle year as number for database
+      const puzzleYear = parseInt(getFieldValue(puzzle, ['puzzle_year', 'year', 'release_year']) || yearValue?.match(/\d{4}/)?.[0] || new Date().getFullYear().toString())
+      
+      // Title is the movie/show name itself
+      const title = movieShowName
+      const solution = movieShowName
       
       puzzles.push({
         title: title,
-        solution: solution || title, // Use title as solution if solution is missing
-        puzzle_type: getFieldValue(puzzle, ['puzzle_type', 'type', 'movie_tv_show', 'category']) || 'movie',
+        solution: solution,
+        puzzle_type: puzzleType,
+        puzzle_year: puzzleYear,
         difficulty: getFieldValue(puzzle, ['difficulty', 'level']) || 'medium',
         starting_points: parseInt(getFieldValue(puzzle, ['starting_points', 'points', 'start_points']) || '100'),
         hint_allowance: parseInt(getFieldValue(puzzle, ['hint_allowance', 'hints', 'max_hints']) || '3'),
@@ -150,13 +165,27 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
             })
             
             // Try multiple column name variations
-            const title = getFieldValue(puzzle, ['title', 'name', 'movie', 'answer', 'solution', 'movie_tv_show'])
-            const solution = getFieldValue(puzzle, ['solution', 'answer', 'title', 'name', 'movie'])
+            // Get the movie/show name from MOVIE/TV_SHOW column - this is BOTH the title and solution
+            const movieShowName = getFieldValue(puzzle, ['movie/tv_show', 'movie_tv_show', 'solution', 'answer', 'name', 'movie'])
+            
+            // Get year/decade value from DECADE/AIRED or YEARS columns (for metadata)
+            const yearValue = getFieldValue(puzzle, ['decade/aired', 'decade_aired', 'years'])
+            
+            // Get the type/category (Movie or TV Show)
+            const puzzleType = getFieldValue(puzzle, ['category', 'puzzle_type', 'type']) || 'Movie'
+            
+            // Get puzzle year as number for database
+            const puzzleYear = parseInt(getFieldValue(puzzle, ['puzzle_year', 'year', 'release_year']) || yearValue?.match(/\d{4}/)?.[0] || new Date().getFullYear().toString())
+            
+            // Title is the movie/show name itself
+            const title = movieShowName
+            const solution = movieShowName
             
             puzzles.push({
               title: title,
-              solution: solution || title, // Use title as solution if solution is missing
-              puzzle_type: getFieldValue(puzzle, ['puzzle_type', 'type', 'movie_tv_show', 'category']) || 'movie',
+              solution: solution,
+              puzzle_type: puzzleType,
+              puzzle_year: puzzleYear,
               difficulty: getFieldValue(puzzle, ['difficulty', 'level']) || 'medium',
               starting_points: parseInt(getFieldValue(puzzle, ['starting_points', 'points', 'start_points']) || '100'),
               hint_allowance: parseInt(getFieldValue(puzzle, ['hint_allowance', 'hints', 'max_hints']) || '3'),
@@ -306,9 +335,9 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
 
   const downloadTemplate = (format: 'csv' | 'xlsx') => {
     if (format === 'csv') {
-      const template = `title,solution,puzzle_type,difficulty,starting_points,hint_allowance,status,hint1,hint1_cost,hint2,hint2_cost,hint3,hint3_cost
-"The Shawshank Redemption","The Shawshank Redemption",movie,medium,100,3,draft,"Tim Robbins",5,"Morgan Freeman",10,"Directed by Frank Darabont",15
-"Breaking Bad","Breaking Bad",tv_show,hard,125,3,draft,"Bryan Cranston",5,"Aaron Paul",10,"Created by Vince Gilligan",15`
+      const template = `title,solution,puzzle_type,puzzle_year,difficulty,starting_points,hint_allowance,status,hint1,hint1_cost,hint2,hint2_cost,hint3,hint3_cost
+"The Shawshank Redemption","The Shawshank Redemption",movie,1994,medium,100,3,draft,"Tim Robbins",5,"Morgan Freeman",10,"Directed by Frank Darabont",15
+"Breaking Bad","Breaking Bad",tv_show,2008,hard,125,3,draft,"Bryan Cranston",5,"Aaron Paul",10,"Created by Vince Gilligan",15`
 
       const blob = new Blob([template], { type: 'text/csv' })
       const url = window.URL.createObjectURL(blob)
@@ -320,10 +349,10 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
     } else {
       // Create Excel template
       const data = [
-        ['title', 'solution', 'puzzle_type', 'difficulty', 'starting_points', 'hint_allowance', 'status', 'hint1', 'hint1_cost', 'hint2', 'hint2_cost', 'hint3', 'hint3_cost'],
-        ['The Shawshank Redemption', 'The Shawshank Redemption', 'movie', 'medium', 100, 3, 'draft', 'Tim Robbins', 5, 'Morgan Freeman', 10, 'Directed by Frank Darabont', 15],
-        ['Breaking Bad', 'Breaking Bad', 'tv_show', 'hard', 125, 3, 'draft', 'Bryan Cranston', 5, 'Aaron Paul', 10, 'Created by Vince Gilligan', 15],
-        ['Inception', 'Inception', 'movie', 'hard', 120, 3, 'live', 'Leonardo DiCaprio', 5, 'Directed by Christopher Nolan', 10, 'Dream within a dream', 15],
+        ['title', 'solution', 'puzzle_type', 'puzzle_year', 'difficulty', 'starting_points', 'hint_allowance', 'status', 'hint1', 'hint1_cost', 'hint2', 'hint2_cost', 'hint3', 'hint3_cost'],
+        ['The Shawshank Redemption', 'The Shawshank Redemption', 'movie', 1994, 'medium', 100, 3, 'draft', 'Tim Robbins', 5, 'Morgan Freeman', 10, 'Directed by Frank Darabont', 15],
+        ['Breaking Bad', 'Breaking Bad', 'tv_show', 2008, 'hard', 125, 3, 'draft', 'Bryan Cranston', 5, 'Aaron Paul', 10, 'Created by Vince Gilligan', 15],
+        ['Inception', 'Inception', 'movie', 2010, 'hard', 120, 3, 'live', 'Leonardo DiCaprio', 5, 'Directed by Christopher Nolan', 10, 'Dream within a dream', 15],
       ]
       
       const worksheet = XLSX.utils.aoa_to_sheet(data)
@@ -338,54 +367,64 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white border-2 border-[#57bc45]/30 rounded-3xl shadow-2xl">
-        <div className="sticky top-0 z-10 bg-white backdrop-blur-sm border-b-2 border-[#57bc45]/30 p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+      <div className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white border-2 border-gray-200 rounded-3xl shadow-2xl shadow-gray-900/20">
+        <div className="sticky top-0 z-10 bg-white backdrop-blur-sm border-b-2 border-gray-200 p-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent">
-              Import Puzzles from CSV/Excel
+            <h2 className="text-2xl font-bold bg-gradient-to-r from-green-700 via-green-600 to-green-700 bg-clip-text text-transparent">
+              📤 Import Puzzles
             </h2>
             <button
               onClick={handleClose}
-              className="text-[#083c09]/70 hover:text-[#083c09] transition-colors cursor-pointer"
+              className="text-gray-500 hover:text-gray-800 transition-colors cursor-pointer"
               disabled={importing}
             >
-              <span className="text-2xl">✕</span>
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
             </button>
           </div>
         </div>
 
         <div className="p-6 space-y-6">
           {/* Instructions */}
-          <div className="bg-blue-50 border-2 border-blue-300 rounded-xl p-4">
-            <h3 className="text-lg font-semibold text-blue-900 mb-2">📋 File Format Instructions</h3>
-            <p className="text-blue-800 text-sm mb-3">
+          <div className="bg-gradient-to-br from-gray-50 to-white border-2 border-gray-200 rounded-2xl p-5 shadow-sm">
+            <h3 className="text-base font-bold text-gray-800 mb-3 flex items-center gap-2">
+              <span className="text-xl">📋</span>
+              File Format Instructions
+            </h3>
+            <p className="text-gray-600 text-sm mb-3">
               Your CSV or Excel file should include the following columns:
             </p>
-            <ul className="text-blue-700 text-sm space-y-1 list-disc list-inside">
-              <li><strong>title</strong> (required): The display title of the puzzle</li>
-              <li><strong>solution</strong> (required): The actual answer</li>
-              <li><strong>puzzle_type</strong> (optional): movie or tv_show (default: movie)</li>
-              <li><strong>difficulty</strong> (optional): easy, medium, or hard</li>
-              <li><strong>starting_points</strong> (optional): Starting points (default: 100)</li>
-              <li><strong>hint_allowance</strong> (optional): Number of hints (default: 3)</li>
-              <li><strong>status</strong> (optional): draft, scheduled, live, or archived (default: draft)</li>
-              <li><strong>hint1, hint2, hint3</strong> (optional): Hint text</li>
-              <li><strong>hint1_cost, hint2_cost, hint3_cost</strong> (optional): Cost for each hint</li>
+            <ul className="text-gray-700 text-sm space-y-1.5 list-disc list-inside">
+              <li><strong className="text-gray-800">title</strong> (required): The display title of the puzzle</li>
+              <li><strong className="text-gray-800">solution</strong> (required): The actual answer</li>
+              <li><strong className="text-gray-800">puzzle_type</strong> (optional): movie or tv_show (default: movie)</li>
+              <li><strong className="text-gray-800">puzzle_year</strong> (optional): Release year (default: current year)</li>
+              <li><strong className="text-gray-800">difficulty</strong> (optional): easy, medium, or hard</li>
+              <li><strong className="text-gray-800">starting_points</strong> (optional): Starting points (default: 100)</li>
+              <li><strong className="text-gray-800">hint_allowance</strong> (optional): Number of hints (default: 3)</li>
+              <li><strong className="text-gray-800">status</strong> (optional): draft, scheduled, live, or archived (default: draft)</li>
+              <li><strong className="text-gray-800">hint1, hint2, hint3</strong> (optional): Hint text</li>
+              <li><strong className="text-gray-800">hint1_cost, hint2_cost, hint3_cost</strong> (optional): Cost for each hint</li>
             </ul>
-            <div className="mt-4 flex items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
               <button
                 onClick={() => downloadTemplate('csv')}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 hover:bg-blue-200 border-2 border-blue-300 rounded-lg text-blue-900 font-medium transition-all duration-300 text-sm"
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-gray-50 border-2 border-gray-300 hover:border-gray-400 rounded-xl text-gray-800 font-semibold transition-all duration-200 text-sm shadow-sm"
               >
-                <span>📥</span>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+                </svg>
                 Download CSV Template
               </button>
               <button
                 onClick={() => downloadTemplate('xlsx')}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 hover:bg-green-200 border-2 border-green-300 rounded-lg text-green-900 font-medium transition-all duration-300 text-sm"
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 border-2 border-green-700 rounded-xl text-white font-semibold transition-all duration-200 text-sm shadow-lg shadow-green-700/30"
               >
-                <span>📥</span>
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+                </svg>
                 Download Excel Template
               </button>
             </div>
@@ -393,99 +432,66 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
 
           {/* File Upload */}
           <div className="space-y-3">
-            <label className="block text-[#083c09] font-semibold">Upload CSV or Excel File</label>
+            <label className="block text-gray-800 font-semibold text-sm flex items-center gap-2">
+              <span className="text-base">📁</span>
+              Upload CSV or Excel File
+            </label>
             <input
               type="file"
               accept=".csv,.xlsx,.xls"
               onChange={handleFileChange}
               disabled={importing}
-              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-[#57bc45]/20 file:text-[#083c09] file:font-semibold hover:file:bg-[#57bc45]/30 transition-all duration-300"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 rounded-xl text-gray-800 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-gray-100 file:text-gray-800 file:font-semibold hover:file:bg-gray-200 transition-all duration-200"
             />
-            <p className="text-[#083c09]/60 text-xs">Supported formats: CSV (.csv), Excel (.xlsx, .xls)</p>
+            <p className="text-gray-500 text-xs">Supported formats: CSV (.csv), Excel (.xlsx, .xls)</p>
           </div>
 
           {/* Error Message */}
           {error && (
-            <div className="bg-rose-50 border-2 border-rose-300 rounded-xl p-4 text-rose-700">
-              {error}
+            <div className="bg-red-50 border-2 border-red-200 rounded-2xl p-4 flex items-start gap-3">
+              <svg className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+              </svg>
+              <div className="text-red-800 text-sm flex-1">{error}</div>
             </div>
           )}
 
           {/* Success Message */}
           {success && (
-            <div className="bg-green-50 border-2 border-green-300 rounded-xl p-4 text-green-700">
-              {success}
-            </div>
-          )}
-
-          {/* Progress Bar */}
-          {importing && progress.total > 0 && (
-            <div className="space-y-4">
-              <div className="bg-gradient-to-r from-[#57bc45]/10 to-[#6fd854]/10 border-2 border-[#57bc45]/30 rounded-xl p-6">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-lg font-semibold text-[#083c09] flex items-center gap-2">
-                    <span className="text-[#57bc45]">📊</span>
-                    Import Progress
-                  </h3>
-                  <span className="text-sm font-bold text-[#57bc45] bg-white px-3 py-1 rounded-full border border-[#57bc45]/30">
-                    {progress.percentage}%
-                  </span>
-                </div>
-                
-                {/* Progress Bar */}
-                <div className="relative w-full h-6 bg-white rounded-full border-2 border-[#57bc45]/30 overflow-hidden shadow-inner">
-                  <div 
-                    className="absolute top-0 left-0 h-full bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] rounded-full transition-all duration-300 ease-out shadow-lg"
-                    style={{ width: `${progress.percentage}%` }}
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-pulse"></div>
-                  </div>
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-xs font-bold text-[#083c09] drop-shadow-sm">
-                      {progress.current} / {progress.total}
-                    </span>
-                  </div>
-                </div>
-                
-                {/* Status Text */}
-                <div className="mt-3 text-sm text-[#083c09]/80 font-medium">
-                  {progress.status}
-                </div>
-                
-                {/* Additional Progress Info */}
-                <div className="mt-2 flex items-center justify-between text-xs text-[#083c09]/60">
-                  <span>Puzzles processed</span>
-                  <span>{progress.current} of {progress.total}</span>
-                </div>
-              </div>
+            <div className="bg-green-50 border-2 border-green-200 rounded-2xl p-4 flex items-start gap-3">
+              <svg className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              <div className="text-green-800 text-sm flex-1">{success}</div>
             </div>
           )}
 
           {/* Preview */}
           {previewData && previewData.length > 0 && (
             <div className="space-y-3">
-              <h3 className="text-lg font-semibold text-[#083c09]">
+              <h3 className="text-base font-bold text-gray-800 flex items-center gap-2">
+                <span className="text-xl">👁️</span>
                 Preview ({previewData.length} puzzle{previewData.length !== 1 ? 's' : ''})
               </h3>
-              <div className="max-h-96 overflow-auto bg-[#57bc45]/10 border-2 border-[#57bc45]/30 rounded-xl">
+              <div className="max-h-96 overflow-auto bg-gray-50 border-2 border-gray-200 rounded-2xl">
                 <table className="w-full text-sm">
-                  <thead className="sticky top-0 bg-[#57bc45]/20 border-b-2 border-[#57bc45]">
+                  <thead className="sticky top-0 bg-white border-b-2 border-gray-200">
                     <tr>
-                      <th className="px-3 py-2 text-left text-[#083c09] font-semibold">#</th>
-                      <th className="px-3 py-2 text-left text-[#083c09] font-semibold">Title</th>
-                      <th className="px-3 py-2 text-left text-[#083c09] font-semibold">Solution</th>
-                      <th className="px-3 py-2 text-left text-[#083c09] font-semibold">Type</th>
-                      <th className="px-3 py-2 text-left text-[#083c09] font-semibold">Hints</th>
+                      <th className="px-4 py-3 text-left text-gray-700 font-semibold">#</th>
+                      <th className="px-4 py-3 text-left text-gray-700 font-semibold">Title</th>
+                      <th className="px-4 py-3 text-left text-gray-700 font-semibold">Solution</th>
+                      <th className="px-4 py-3 text-left text-gray-700 font-semibold">Type</th>
+                      <th className="px-4 py-3 text-left text-gray-700 font-semibold">Hints</th>
                     </tr>
                   </thead>
                   <tbody>
                     {previewData.map((puzzle, index) => (
-                      <tr key={index} className="border-b border-[#57bc45]/20 hover:bg-[#57bc45]/20">
-                        <td className="px-3 py-2 text-[#083c09]">{index + 1}</td>
-                        <td className="px-3 py-2 text-[#083c09]">{puzzle.title || <span className="text-red-600">Missing</span>}</td>
-                        <td className="px-3 py-2 text-[#083c09]">{puzzle.solution || <span className="text-red-600">Missing</span>}</td>
-                        <td className="px-3 py-2 text-[#083c09]">{puzzle.puzzle_type}</td>
-                        <td className="px-3 py-2 text-[#083c09]">
+                      <tr key={index} className="border-b border-gray-200 hover:bg-white transition-colors">
+                        <td className="px-4 py-3 text-gray-600">{index + 1}</td>
+                        <td className="px-4 py-3 text-gray-800 font-medium">{puzzle.title || <span className="text-red-600 font-semibold">Missing</span>}</td>
+                        <td className="px-4 py-3 text-gray-800">{puzzle.solution || <span className="text-red-600 font-semibold">Missing</span>}</td>
+                        <td className="px-4 py-3 text-gray-600">{puzzle.puzzle_type}</td>
+                        <td className="px-4 py-3 text-gray-600">
                           {[puzzle.hint1, puzzle.hint2, puzzle.hint3].filter(Boolean).length}
                         </td>
                       </tr>
@@ -497,23 +503,23 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
           )}
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t-2 border-[#57bc45]/30">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t-2 border-gray-200">
             <button
               onClick={handleClose}
               disabled={importing}
-              className="px-6 py-3 bg-white border-2 border-[#57bc45]/40 hover:border-[#57bc45] text-[#083c09] font-semibold rounded-xl transition-all duration-300 disabled:opacity-50 cursor-pointer"
+              className="px-6 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 text-gray-700 font-semibold rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Cancel
             </button>
             <button
               onClick={handleImport}
               disabled={!previewData || previewData.length === 0 || importing}
-              className="px-6 py-3 bg-gradient-to-r from-[#57bc45] to-[#6fd854] hover:from-[#6fd854] hover:to-[#57bc45] text-white font-bold rounded-xl transition-all duration-300 shadow-lg shadow-[#57bc45]/30 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-6 py-3 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold rounded-xl transition-all duration-200 shadow-lg shadow-green-700/30 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {importing ? (
                 <span className="flex items-center gap-2">
                   <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                  Importing {progress.current}/{progress.total}...
+                  Importing...
                 </span>
               ) : (
                 `Import ${previewData?.length || 0} Puzzle${previewData?.length !== 1 ? 's' : ''}`

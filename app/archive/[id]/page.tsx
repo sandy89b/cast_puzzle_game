@@ -140,7 +140,10 @@ export default function ArchivePuzzlePage() {
   if (loading) {
     return (
       <div className="min-h-screen text-gray-800 relative overflow-hidden bg-gradient-to-br from-[#f5f3f0] via-[#fefefe] to-[#f9f7f4] flex items-center justify-center">
-        <div className="text-gray-800 text-xl">Loading puzzle...</div>
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-16 h-16 border-4 border-green-700/30 border-t-green-700 rounded-full animate-spin"></div>
+          <div className="text-gray-800 text-xl font-medium">Loading puzzle...</div>
+        </div>
       </div>
     )
   }
@@ -193,8 +196,8 @@ export default function ArchivePuzzlePage() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div>
-                <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent leading-tight">
+              <div className="flex-1 min-w-0">
+                <h1 className="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent leading-tight break-words">
                   Archive #{puzzle.puzzle_number} - {puzzle.title}
                 </h1>
                 <p className="text-green-700 text-sm mt-2">
@@ -246,7 +249,7 @@ export default function ArchivePuzzlePage() {
                   )}
                 </div>
                 
-                {/* Puzzle Year and Type */}
+                {/* Puzzle Category */}
                 <div className="text-center -mt-2">
                   <h2 className="text-2xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
                     {puzzle.puzzle_year} {puzzle.puzzle_type}
@@ -266,7 +269,7 @@ export default function ArchivePuzzlePage() {
                   />
                   <button
                     type="submit"
-                    className="shrink-0 rounded-xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none disabled:cursor-not-allowed disabled:opacity-50 ring-1 ring-green-700/50"
+                    className="shrink-0 rounded-xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none disabled:cursor-not-allowed disabled:opacity-50 ring-1 ring-green-700/50 cursor-pointer "
                     disabled={solved || attemptIndex >= maxAttempts}
                   >
                     Submit Guess
@@ -297,12 +300,20 @@ export default function ArchivePuzzlePage() {
                     Free in practice mode!
                   </span>
                 </div>
-                <HintList
-                  hints={puzzle.hints || []}
-                  unlocked={revealedHints}
-                  remaining={1000}
-                  onUnlock={revealHint}
-                />
+                {puzzle.hints && puzzle.hints.length > 0 ? (
+                  <HintList
+                    hints={puzzle.hints}
+                    unlocked={revealedHints}
+                    remaining={1000}
+                    onUnlock={revealHint}
+                  />
+                ) : (
+                  <div className="text-center py-8">
+                    <div className="text-5xl mb-3">🔍</div>
+                    <p className="text-gray-600 font-medium mb-2">No hints available for this puzzle</p>
+                    <p className="text-gray-500 text-sm">Try solving it without hints to test your skills!</p>
+                  </div>
+                )}
               </div>
             </div>
           </section>

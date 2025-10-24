@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import DeleteConfirmModal from '@/components/admin/DeleteConfirmModal'
+import ImportPuzzlesModal from '@/components/admin/ImportPuzzlesModal'
 
 export default function AdminPuzzlesPage() {
   const [loading, setLoading] = useState(true)
@@ -18,6 +19,9 @@ export default function AdminPuzzlesPage() {
   const [isDeleting, setIsDeleting] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const [filterStatus, setFilterStatus] = useState<string>('all')
+  const [isImportModalOpen, setIsImportModalOpen] = useState(false)
+  const [showDeleteAllModal, setShowDeleteAllModal] = useState(false)
+  const [isDeletingAll, setIsDeletingAll] = useState(false)
   const supabase = createClient()
   const router = useRouter()
 
@@ -77,10 +81,40 @@ export default function AdminPuzzlesPage() {
     }
   }
 
+  const handleDeleteAll = async () => {
+    setIsDeletingAll(true)
+    try {
+      const response = await fetch('/api/admin/puzzles/delete-all', {
+        method: 'DELETE',
+      })
+
+      if (response.ok) {
+        setPuzzles([])
+        setShowDeleteAllModal(false)
+        alert('All puzzles deleted successfully!')
+      } else {
+        const data = await response.json()
+        alert(`Error deleting puzzles: ${data.error || 'Unknown error'}`)
+      }
+    } catch (error) {
+      console.error('Error deleting all puzzles:', error)
+      alert('Error deleting puzzles. Please try again.')
+    } finally {
+      setIsDeletingAll(false)
+    }
+  }
+
   // Filter puzzles
   const filteredPuzzles = puzzles.filter(puzzle => {
-    const matchesSearch = puzzle.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         puzzle.solution.toLowerCase().includes(searchTerm.toLowerCase())
+    const search = searchTerm.toLowerCase()
+    const matchesSearch = 
+      puzzle.title.toLowerCase().includes(search) ||
+      puzzle.solution.toLowerCase().includes(search) ||
+      puzzle.puzzle_year.toString().includes(search) ||
+      puzzle.puzzle_type.toLowerCase().includes(search) ||
+      puzzle.status.toLowerCase().includes(search) ||
+      (puzzle.difficulty && puzzle.difficulty.toLowerCase().includes(search)) ||
+      (puzzle.puzzle_hints && puzzle.puzzle_hints.some((hint: any) => hint.actor_name && hint.actor_name.toLowerCase().includes(search)))
     const matchesStatus = filterStatus === 'all' || puzzle.status === filterStatus
     return matchesSearch && matchesStatus
   })
@@ -115,15 +149,36 @@ export default function AdminPuzzlesPage() {
             <h1 className="text-3xl font-bold text-gray-800 mb-2"> Puzzle Management</h1>
             <p className="text-gray-600">Create, edit, and manage your puzzles</p>
           </div>
-          <Link
-            href="/admin/puzzles/new"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-green-700 via-green-800 to-green-700 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-semibold rounded-2xl transition-all duration-200 shadow-lg shadow-green-800/30 hover:shadow-green-700/40"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-            </svg>
-            Create Puzzle
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <button
+              onClick={() => setShowDeleteAllModal(true)}
+              disabled={puzzles.length === 0}
+              className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-red-600 via-red-700 to-red-600 hover:from-red-500 hover:via-red-600 hover:to-red-500 text-white font-semibold rounded-2xl transition-all duration-200 shadow-lg shadow-red-700/30 hover:shadow-red-600/40 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              Delete All ({puzzles.length})
+            </button>
+            <button
+              onClick={() => setIsImportModalOpen(true)}
+              className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-blue-600 via-blue-700 to-blue-600 hover:from-blue-500 hover:via-blue-600 hover:to-blue-500 text-white font-semibold rounded-2xl transition-all duration-200 shadow-lg shadow-blue-700/30 hover:shadow-blue-600/40 cursor-pointer"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+              Import Puzzles
+            </button>
+            <Link
+              href="/admin/puzzles/new"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-green-700 via-green-800 to-green-700 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-semibold rounded-2xl transition-all duration-200 shadow-lg shadow-green-800/30 hover:shadow-green-700/40"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+              </svg>
+              Create Puzzle
+            </Link>
+          </div>
         </div>
 
         {/* Search and Filter */}
@@ -218,16 +273,23 @@ export default function AdminPuzzlesPage() {
                       {/* Puzzle Info */}
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-3 mb-2">
-                        <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${getStatusBadge(puzzle.status)}`}>
-                            {puzzle.status}
-                          </span>
                           <h3 className="text-lg font-bold text-gray-800 truncate">
                             {puzzle.title}
                           </h3>
+                          <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${getStatusBadge(puzzle.status)}`}>
+                            {puzzle.status}
+                          </span>
+                          
 
                         </div>
                         <div className="flex items-center gap-4 text-xs text-gray-500">
                         <span className="font-medium">Solution:</span> {puzzle.solution}
+                          <span className="flex items-center gap-1">
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            {puzzle.puzzle_year}
+                          </span>
                           <span className="flex items-center gap-1">
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
@@ -277,7 +339,7 @@ export default function AdminPuzzlesPage() {
                         {/* Delete */}
                         <button
                           onClick={() => openDeleteModal(puzzle.id, puzzle.title)}
-                          className="p-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-xl transition-all duration-200 hover:scale-110"
+                          className="p-2 bg-red-100 hover:bg-red-200 text-red-700 rounded-xl transition-all duration-200 hover:scale-110 cursor-pointer"
                           title="Delete Puzzle"
                         >
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -301,6 +363,54 @@ export default function AdminPuzzlesPage() {
           onConfirm={handleDelete}
           onCancel={closeDeleteModal}
           isDeleting={isDeleting}
+        />
+
+        {/* Delete All Confirmation Modal */}
+        {showDeleteAllModal && (
+          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div className="bg-white rounded-3xl border-2 border-red-500 p-8 max-w-md w-full shadow-2xl">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center">
+                  <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                </div>
+                <h2 className="text-2xl font-bold text-red-600">Delete All Puzzles?</h2>
+              </div>
+              <p className="text-gray-700 mb-2">
+                Are you sure you want to delete <strong className="text-red-600">ALL {puzzles.length} puzzles</strong>?
+              </p>
+              <p className="text-gray-600 mb-6 text-sm">
+                This action cannot be undone. All puzzles, hints, and associated data will be permanently removed.
+              </p>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setShowDeleteAllModal(false)}
+                  disabled={isDeletingAll}
+                  className="flex-1 px-4 py-3 border-2 border-gray-300 hover:border-gray-400 text-gray-700 font-semibold rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleDeleteAll}
+                  disabled={isDeletingAll}
+                  className="flex-1 px-4 py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold rounded-xl transition-all duration-200 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isDeletingAll ? 'Deleting...' : 'Delete All'}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Import Puzzles Modal */}
+        <ImportPuzzlesModal
+          isOpen={isImportModalOpen}
+          onClose={() => setIsImportModalOpen(false)}
+          onSuccess={() => {
+            setIsImportModalOpen(false)
+            fetchPuzzles()
+          }}
         />
       </div>
     </div>

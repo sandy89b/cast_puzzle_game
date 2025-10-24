@@ -11,6 +11,7 @@ const tileClasses = {
   empty: 'border-2 border-[#57bc45]/20 bg-white text-gray-300',
   correct: 'border-2 border-[#57bc45] bg-gradient-to-br from-[#57bc45] via-[#6fd854] to-[#57bc45] text-white shadow-lg shadow-[#57bc45]/40 font-black',
   present: 'border-2 border-yellow-500 bg-gradient-to-br from-yellow-400 via-yellow-500 to-yellow-600 text-[#083c09] shadow-lg shadow-yellow-500/40 font-bold',
+  'present-other-word': 'border-2 border-orange-500 bg-gradient-to-br from-orange-400 via-orange-500 to-orange-600 text-white shadow-lg shadow-orange-500/40 font-bold',
   absent: 'border-2 border-gray-300 bg-gradient-to-br from-gray-400 to-gray-500 text-white',
   space: '',
   visible: 'border-2 border-[#57bc45]/30 bg-gradient-to-br from-[#57bc45]/10 to-[#57bc45]/20 text-[#083c09] shadow-md shadow-[#57bc45]/10',
@@ -35,7 +36,7 @@ export default function GameBoard({ rows }: GameBoardProps) {
             return (
               <motion.div
                 key={`tile-${tileIndex}`}
-                className={`grid h-14 w-11 place-items-center rounded-xl text-lg font-bold uppercase tracking-wider ${tileClasses[tile.state]}`}
+                className={`grid h-14 w-11 place-items-center rounded-xl text-lg font-bold uppercase tracking-wider ${tileClasses[tile.state as keyof typeof tileClasses] || tileClasses.empty}`}
                 initial={{ scale: 0.8, opacity: 0, rotateY: -90 }}
                 animate={{
                   scale: 1,

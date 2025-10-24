@@ -29,13 +29,11 @@ export default function ShareButton({
 
   const generateShareText = (): string => {
     const attemptText = attempts === 1 ? '1 attempt' : `${attempts} attempts`
-    return `🎬 Play Cast Party!
-
-Test your knowledge of film and TV. Guess the Movie or TV Show title from the cast list!
+    return `🎬 Test your Movie & TV skill with Cast Party!
 
 I just solved today's puzzle in ${attemptText} with ${score} points! Can you beat my score?
 
-Play now at:`
+Play now:`
   }
 
   const handleShare = async () => {
@@ -44,20 +42,28 @@ Play now at:`
     const shareText = generateShareText()
     const shareUrl = window.location.origin
 
-    const shareData = {
-      title: '🎬 Play Cast Party - Daily Movie & TV Puzzle',
-      text: shareText,
-      url: shareUrl
-    }
+    // Check if we're on mobile
+    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
 
     try {
       if (navigator.share) {
         // Use native share on mobile/supported browsers
+        // This will allow sharing via SMS, WhatsApp, etc. on mobile
+        const shareData = {
+          title: '🎬 Cast Party - Daily Movie & TV Puzzle',
+          text: shareText,
+          url: shareUrl
+        }
         await navigator.share(shareData)
         onShare?.()
+      } else if (isMobile) {
+        // Fallback for mobile without Web Share API: Try SMS
+        const smsText = encodeURIComponent(`${shareText} ${shareUrl}`)
+        window.location.href = `sms:?&body=${smsText}`
+        onShare?.()
       } else {
-        // Fallback: Copy to clipboard
-        const fullText = `${shareText}\n${shareUrl}`
+        // Desktop fallback: Copy to clipboard
+        const fullText = `${shareText} ${shareUrl}`
         await navigator.clipboard.writeText(fullText)
         setCopied(true)
         setTimeout(() => setCopied(false), 3000)
@@ -69,7 +75,7 @@ Play now at:`
         console.error('Share failed:', error)
         // Try clipboard fallback
         try {
-          const fullText = `${shareText}\n${shareUrl}`
+          const fullText = `${shareText} ${shareUrl}`
           await navigator.clipboard.writeText(fullText)
           setCopied(true)
           setTimeout(() => setCopied(false), 3000)

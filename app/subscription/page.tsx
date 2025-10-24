@@ -144,7 +144,7 @@ export default function SubscriptionPage() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-12">
           <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
-            ✨ Cast Party Plus
+             Cast Party Plus
           </h1>
           <p className="text-gray-600 text-lg">
             Unlock premium features and maximize your puzzle-solving experience
@@ -174,7 +174,7 @@ export default function SubscriptionPage() {
             {profile?.subscription_tier === 'plus' ? (
               // Already subscribed
               <div className="space-y-6">
-                <div className="bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-800 rounded-2xl p-8 text-center shadow-lg shadow-green-800/20">
+                <div className="bg-gradient-to-r from-green-50 to-green-100 border-1 border-green-800 rounded-2xl p-8 text-center shadow-lg shadow-green-800/20">
                   <p className="text-gray-800 text-lg font-semibold mb-2">✓ You're subscribed to Cast Party Plus</p>
                   <p className="text-sm text-gray-800/80 leading-relaxed">
                     Enjoy all premium features including streak bonuses, higher starting points, and more!
@@ -185,7 +185,7 @@ export default function SubscriptionPage() {
                   <button
                     onClick={handleManageSubscription}
                     disabled={processingPortal}
-                    className="inline-flex items-center gap-2 bg-white border-2 border-green-700 hover:border-green-800 text-gray-800 font-semibold py-3 px-8 rounded-xl transition-all duration-300 disabled:opacity-50 hover:bg-green-50"
+                    className="inline-flex items-center gap-2 bg-white border-2 border-green-700 hover:border-green-800 text-gray-800 font-semibold py-3 px-8 rounded-xl transition-all duration-300 disabled:opacity-50 hover:bg-green-50 cursor-pointer"
                   >
                     {processingPortal ? (
                       <>

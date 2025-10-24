@@ -99,7 +99,7 @@ export interface ScoreBreakdown {
   total: number
 }
 
-export type TileState = 'empty' | 'correct' | 'present' | 'absent' | 'space' | 'visible'
+export type TileState = 'empty' | 'correct' | 'present' | 'present-other-word' | 'absent' | 'space' | 'visible'
 
 export interface BoardSlot {
   type: 'letter' | 'space' | 'visible'

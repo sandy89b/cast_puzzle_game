@@ -73,7 +73,7 @@ export default function HintList({ hints, unlocked, remaining, onUnlock }: HintL
                 <button
                   onClick={() => onUnlock(hint.id)}
                   disabled={!canAfford}
-                  className="shrink-0 px-4 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] text-white hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] shadow-lg shadow-[#57bc45]/30 hover:shadow-[#57bc45]/50 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none disabled:text-gray-300"
+                  className="shrink-0 px-4 py-2 text-xs font-bold rounded-xl bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] text-white hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] shadow-lg shadow-[#57bc45]/30 hover:shadow-[#57bc45]/50 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none disabled:text-gray-300 cursor-pointer"
                 >
                   Unlock
                 </button>

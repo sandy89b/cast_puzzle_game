@@ -3,14 +3,37 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { createClient } from '@/lib/supabase/client'
 
 export default function HowToPlay() {
   const [loading, setLoading] = useState(true)
+  const [user, setUser] = useState<any>(null)
+  const router = useRouter()
+  const supabase = createClient()
 
   useEffect(() => {
-    // Simulate loading to show spinner during navigation
-    setLoading(false)
-  }, [])
+    // Check auth status
+    const getUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      setUser(user)
+      setLoading(false)
+    }
+
+    getUser()
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null)
+    })
+
+    return () => subscription.unsubscribe()
+  }, [supabase.auth])
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut()
+    router.push('/')
+    router.refresh()
+  }
 
   if (loading) {
     return (
@@ -140,9 +163,13 @@ export default function HowToPlay() {
                 <div className="flex-1">
                   <h3 className="text-xl font-semibold text-gray-800 mb-2">Start Your Game</h3>
                   <p className="text-gray-800/70 mb-4">Each day brings a new puzzle. You'll see the category (like "1990s Movie" or "TV Show") and a masked title with only punctuation visible.</p>
-                  <div className="bg-green-50 rounded-lg p-4 border-2 border-green-700">
+                  <div className="bg-green-50 rounded-lg p-4 border-1 border-green-700">
                     <p className="text-green-800 font-mono text-lg font-bold">_ _ _ _   _ _   _ _ _   _ _ _ _ _ _</p>
                     <p className="text-gray-800 text-sm mt-2">Example: "Back to the Future"</p>
+                  </div>
+                  <div className="mt-4 bg-blue-50 rounded-lg p-4 border-1 border-blue-400">
+                    <p className="text-blue-800 font-semibold mb-2">💡 Multi-Word Puzzle Tip:</p>
+                    <p className="text-gray-800 text-sm">For multi-word titles, the color coding helps you identify which word a letter belongs to!</p>
                   </div>
                 </div>
               </div>
@@ -155,9 +182,27 @@ export default function HowToPlay() {
                   2
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-gray-800 mb-2">Make Your Guess</h3>
-                  <p className="text-gray-800/70 mb-4">You have <strong className="text-green-800">2 attempts</strong> to guess the correct title. Type your answer and submit!</p>
-                  <div className="bg-green-50 rounded-lg p-4 border-2 border-green-700">
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">Make Your Guess & Read the Colors</h3>
+                  <p className="text-gray-800/70 mb-4">You have <strong className="text-green-800">2 attempts</strong> to guess the correct title. After each guess, tile colors give you clues:</p>
+                  <div className="space-y-3 mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#57bc45] via-[#6fd854] to-[#57bc45] border-2 border-[#57bc45] flex items-center justify-center text-white font-bold">A</div>
+                      <p className="text-sm text-gray-800"><strong className="text-green-700">Green:</strong> Correct letter in correct position</p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-400 via-yellow-500 to-yellow-600 border-2 border-yellow-500 flex items-center justify-center text-[#083c09] font-bold">B</div>
+                      <p className="text-sm text-gray-800"><strong className="text-yellow-600">Yellow:</strong> Letter is in the <em>same word</em> but wrong position</p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-orange-400 via-orange-500 to-orange-600 border-2 border-orange-500 flex items-center justify-center text-white font-bold">C</div>
+                      <p className="text-sm text-gray-800"><strong className="text-orange-600">Orange:</strong> Letter exists but in a <em>different word</em></p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-gray-400 to-gray-500 border-2 border-gray-300 flex items-center justify-center text-white font-bold">D</div>
+                      <p className="text-sm text-gray-800"><strong className="text-gray-600">Gray:</strong> Letter not in the answer</p>
+                    </div>
+                  </div>
+                  <div className="bg-green-50 rounded-lg p-4 border-1 border-green-700">
                     <div className="flex gap-2 mb-2">
                       <div className="bg-green-100 border-2 border-green-700 rounded px-3 py-1 text-sm text-gray-800 font-medium">Attempt 1/2</div>
                       <div className="bg-yellow-100 border-2 border-yellow-400 rounded px-3 py-1 text-sm text-yellow-700 font-medium">100 pts</div>
@@ -181,28 +226,28 @@ export default function HowToPlay() {
                 </div>
                 <div className="flex-1">
                   <h3 className="text-xl font-semibold text-gray-800 mb-2">Use Hints Wisely</h3>
-                  <p className="text-gray-800/70 mb-4">Stuck? Buy hints to reveal actor names from the movie/show. Each hint costs points, so use them strategically!</p>
+                  <p className="text-gray-800/70 mb-4">Stuck? Buy hints to reveal actors/actresses from the movie or TV show. The more costly the hint, the more well known the actor/actress!</p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="bg-green-50 rounded-lg p-3 border-2 border-green-700">
+                    <div className="bg-green-50 rounded-lg p-3 border-1 border-green-700">
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-green-800 font-semibold">Hint 1</span>
                         <span className="text-yellow-700 text-sm font-medium">-5 pts</span>
                       </div>
-                      <p className="text-gray-800 text-sm">Michael J. Fox</p>
+                      <p className="text-gray-800 text-sm">Lea Thompson</p>
                     </div>
-                    <div className="bg-green-50 rounded-lg p-3 border-2 border-green-700">
+                    <div className="bg-green-50 rounded-lg p-3 border-1 border-green-700">
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-green-800 font-semibold">Hint 2</span>
                         <span className="text-yellow-700 text-sm font-medium">-10 pts</span>
                       </div>
                       <p className="text-gray-800 text-sm">Christopher Lloyd</p>
                     </div>
-                    <div className="bg-green-50 rounded-lg p-3 border-2 border-green-700">
+                    <div className="bg-green-50 rounded-lg p-3 border-1 border-green-700">
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-green-800 font-semibold">Hint 3</span>
                         <span className="text-yellow-700 text-sm font-medium">-15 pts</span>
                       </div>
-                      <p className="text-gray-800 text-sm">Robert Zemeckis</p>
+                      <p className="text-gray-800 text-sm">Michael J. Fox</p>
                     </div>
                   </div>
                 </div>
@@ -218,7 +263,7 @@ export default function HowToPlay() {
                 <div className="flex-1">
                   <h3 className="text-xl font-semibold text-gray-800 mb-2">Score & Compete</h3>
                   <p className="text-gray-800/70 mb-4">Earn points for correct guesses, speed bonuses, and daily streaks. See how you rank against other players!</p>
-                  <div className="bg-green-50 rounded-lg p-4 border-2 border-green-700">
+                  <div className="bg-green-50 rounded-lg p-4 border-1 border-green-700">
                     <div className="grid grid-cols-2 gap-4 text-center">
                       <div>
                         <div className="text-2xl font-bold text-green-800">95</div>
@@ -465,13 +510,23 @@ export default function HowToPlay() {
                 <span className="text-xl">🎬</span>
                 Play Today's Puzzle
               </Link>
-              <Link
-                href="/auth/register"
-                className="inline-flex items-center gap-2 px-8 py-4 border-2 border-green-700 bg-white hover:bg-green-50 text-gray-800 font-semibold rounded-2xl transition-all duration-300"
-              >
-                <span className="text-xl">👤</span>
-                Create Account
-              </Link>
+              {user ? (
+                <button
+                  onClick={handleLogout}
+                  className="inline-flex items-center gap-2 px-8 py-4 border-2 border-green-700 bg-white hover:bg-green-50 text-gray-800 font-semibold rounded-2xl transition-all duration-300 cursor-pointer"
+                >
+                  <span className="text-xl">👋</span>
+                  Logout
+                </button>
+              ) : (
+                <Link
+                  href="/auth/register"
+                  className="inline-flex items-center gap-2 px-8 py-4 border-2 border-green-700 bg-white hover:bg-green-50 text-gray-800 font-semibold rounded-2xl transition-all duration-300"
+                >
+                  <span className="text-xl">👤</span>
+                  Create Account
+                </Link>
+              )}
             </div>
           </div>
         </motion.div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Pagination from './Pagination'
 
@@ -23,16 +23,32 @@ export default function UserTable({ users }: { users: User[] }) {
   const router = useRouter()
   const [searchTerm, setSearchTerm] = useState('')
   const [openMenuId, setOpenMenuId] = useState<number | null>(null)
+  const [menuPosition, setMenuPosition] = useState<{ top: number; right: number } | null>(null)
   const [editingUser, setEditingUser] = useState<User | null>(null)
   const [showEditModal, setShowEditModal] = useState(false)
   const [currentPage, setCurrentPage] = useState(1)
   const [itemsPerPage, setItemsPerPage] = useState(5)
+  const buttonRefs = useRef<{ [key: number]: HTMLButtonElement | null }>({})
 
-  const filteredUsers = users.filter(user =>
-    user.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    user.display_name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    user.subscription_tier.toLowerCase().includes(searchTerm.toLowerCase())
-  )
+  const filteredUsers = users.filter(user => {
+    const search = searchTerm.toLowerCase()
+    return (
+      user.email.toLowerCase().includes(search) ||
+      user.display_name.toLowerCase().includes(search) ||
+      user.subscription_tier.toLowerCase().includes(search) ||
+      user.points_balance.toString().includes(search) ||
+      user.current_streak.toString().includes(search) ||
+      user.longest_streak.toString().includes(search) ||
+      user.monthly_score.toString().includes(search) ||
+      user.lifetime_score.toString().includes(search) ||
+      new Date(user.created_at).toLocaleDateString().includes(search)
+    )
+  })
+
+  // Reset to page 1 when search term changes
+  useEffect(() => {
+    setCurrentPage(1)
+  }, [searchTerm])
 
   // Pagination logic
   const totalItems = filteredUsers.length
@@ -46,10 +62,26 @@ export default function UserTable({ users }: { users: User[] }) {
       : 'bg-gradient-to-r from-gray-200 to-gray-300 text-gray-800 border border-gray-400 font-medium px-3 py-1 rounded-full'
   }
 
+  const handleMenuToggle = (userId: number, event: React.MouseEvent<HTMLButtonElement>) => {
+    if (openMenuId === userId) {
+      setOpenMenuId(null)
+      setMenuPosition(null)
+    } else {
+      const button = event.currentTarget
+      const rect = button.getBoundingClientRect()
+      setMenuPosition({
+        top: rect.bottom + window.scrollY + 8,
+        right: window.innerWidth - rect.right
+      })
+      setOpenMenuId(userId)
+    }
+  }
+
   const handleEdit = (user: User) => {
     setEditingUser(user)
     setShowEditModal(true)
     setOpenMenuId(null)
+    setMenuPosition(null)
   }
 
   const handleDelete = async (userId: number) => {
@@ -72,6 +104,7 @@ export default function UserTable({ users }: { users: User[] }) {
       alert('Error deleting user')
     }
     setOpenMenuId(null)
+    setMenuPosition(null)
   }
 
   const handleUpdateUser = async (e: React.FormEvent) => {
@@ -114,7 +147,7 @@ export default function UserTable({ users }: { users: User[] }) {
           </svg>
           <input
             type="text"
-            placeholder="Search by name, email, or subscription tier..."
+            placeholder="Search by name, email, subscription, points, scores, streak, or date..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-10 pr-4 py-4 bg-gray-50 border border-green-700 rounded-2xl text-gray-800 placeholder-gray-500 focus:outline-none focus:border-green-800 focus:bg-white focus:shadow-lg focus:shadow-green-800/20 transition-all duration-200"
@@ -122,11 +155,11 @@ export default function UserTable({ users }: { users: User[] }) {
         </div>
       </div>
 
-      {/* User Table */}
-      <div className=" rounded-3xl  overflow-hidden shadow-lg shadow-green-800/20">
+      {/* User Table with integrated Pagination */}
+      <div className="bg-white rounded-3xl border border-green-300 overflow-hidden shadow-lg shadow-green-800/10">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gradient-to-r from-green-100 to-green-200 border-b border-green-700">
+            <thead className="bg-gradient-to-r from-green-100 to-green-200 border-b border-green-300">
               <tr>
                 <th className="px-8 py-5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Display Name
@@ -157,7 +190,7 @@ export default function UserTable({ users }: { users: User[] }) {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-green-200">
+            <tbody className="divide-y divide-green-100 bg-white">
               {filteredUsers.length === 0 ? (
                 <tr>
                   <td colSpan={9} className="px-8 py-16 text-center text-gray-500">
@@ -169,7 +202,7 @@ export default function UserTable({ users }: { users: User[] }) {
                 </tr>
               ) : (
                 paginatedUsers.map((user) => (
-                  <tr key={user.id} className="hover:bg-gradient-to-r hover:from-green-100 hover:to-green-150 transition-all duration-200 group">
+                  <tr key={user.id} className="hover:bg-gradient-to-r hover:from-green-50 hover:to-white transition-all duration-200 group">
                     <td className="px-8 py-5 whitespace-nowrap text-sm text-gray-800 font-medium group-hover:text-green-800 transition-colors">
                       {user.display_name}
                     </td>
@@ -199,45 +232,15 @@ export default function UserTable({ users }: { users: User[] }) {
                     <td className="px-8 py-5 whitespace-nowrap text-sm text-gray-500 group-hover:text-gray-600 transition-colors">
                       {new Date(user.created_at).toLocaleDateString()}
                     </td>
-                    <td className="px-8 py-5 whitespace-nowrap text-sm relative">
+                    <td className="px-8 py-5 whitespace-nowrap text-sm">
                       <button
-                        onClick={() => setOpenMenuId(openMenuId === user.id ? null : user.id)}
+                        onClick={(e) => handleMenuToggle(user.id, e)}
                         className="text-gray-600 hover:text-green-800 p-2 rounded-xl hover:bg-green-200 transition-all duration-200 cursor-pointer group-hover:text-green-700"
                       >
                         <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                           <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
                         </svg>
                       </button>
-
-                      {/* Dropdown Menu */}
-                      {openMenuId === user.id && (
-                        <>
-                          <div
-                            className="fixed inset-0 z-10"
-                            onClick={() => setOpenMenuId(null)}
-                          />
-                          <div className="absolute right-0 mt-2 w-48 bg-white backdrop-blur-sm rounded-2xl shadow-lg border border-green-700 z-20">
-                            <button
-                              onClick={() => handleEdit(user)}
-                              className="w-full text-left px-5 py-4 text-sm text-gray-700 hover:bg-green-100 hover:text-green-800 transition-all duration-200 flex items-center gap-3 rounded-t-2xl cursor-pointer"
-                            >
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                              </svg>
-                              Edit User
-                            </button>
-                            <button
-                              onClick={() => handleDelete(user.id)}
-                              className="w-full text-left px-5 py-4 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 transition-all duration-200 flex items-center gap-3 rounded-b-2xl cursor-pointer"
-                            >
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                              </svg>
-                              Delete User
-                            </button>
-                          </div>
-                        </>
-                      )}
                     </td>
                   </tr>
                 ))
@@ -246,18 +249,60 @@ export default function UserTable({ users }: { users: User[] }) {
           </table>
         </div>
 
+        {/* Pagination - integrated inside the table container */}
+        {filteredUsers.length > 0 && (
+          <Pagination
+            totalItems={totalItems}
+            currentPage={currentPage}
+            itemsPerPage={itemsPerPage}
+            onPageChange={setCurrentPage}
+            onItemsPerPageChange={setItemsPerPage}
+          />
+        )}
       </div>
 
-      {/* Pagination */}
-      {filteredUsers.length > 0 && (
-        <Pagination
-          totalItems={totalItems}
-          currentPage={currentPage}
-          itemsPerPage={itemsPerPage}
-          onPageChange={setCurrentPage}
-          onItemsPerPageChange={setItemsPerPage}
-        />
-      )}
+      {/* Dropdown Menu - Rendered outside table with fixed positioning */}
+      {openMenuId !== null && menuPosition && (() => {
+        const selectedUser = users.find(u => u.id === openMenuId)
+        if (!selectedUser) return null
+        return (
+          <>
+            <div
+              className="fixed inset-0 z-30"
+              onClick={() => {
+                setOpenMenuId(null)
+                setMenuPosition(null)
+              }}
+            />
+            <div 
+              className="fixed w-48 bg-white backdrop-blur-sm rounded-2xl shadow-lg border border-green-700 z-40"
+              style={{ 
+                top: `${menuPosition.top}px`, 
+                right: `${menuPosition.right}px`
+              }}
+            >
+              <button
+                onClick={() => handleEdit(selectedUser)}
+                className="w-full text-left px-5 py-4 text-sm text-gray-700 hover:bg-green-100 hover:text-green-800 transition-all duration-200 flex items-center gap-3 rounded-t-2xl cursor-pointer"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                Edit User
+              </button>
+              <button
+                onClick={() => handleDelete(selectedUser.id)}
+                className="w-full text-left px-5 py-4 text-sm text-red-600 hover:bg-red-50 hover:text-red-700 transition-all duration-200 flex items-center gap-3 rounded-b-2xl cursor-pointer"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                Delete User
+              </button>
+            </div>
+          </>
+        )
+      })()}
 
       {/* Edit User Modal */}
       {showEditModal && editingUser && (

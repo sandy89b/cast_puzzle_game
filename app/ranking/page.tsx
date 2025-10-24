@@ -134,7 +134,7 @@ export default function RankingPage() {
               <h2 className="text-2xl font-bold bg-gradient-to-r from-green-700 via-green-800 to-green-700 bg-clip-text text-transparent">
                 Monthly Rankings
               </h2>
-              <div className="text-sm text-gray-800/70">
+              <div className="text-sm text-gray-800/70 font-bold">
                 Top {leaderboard.length} players
               </div>
             </div>
@@ -146,8 +146,8 @@ export default function RankingPage() {
                   key={player.id}
                   className={`relative overflow-hidden rounded-2xl p-6 transition-all duration-300 ${
                     player.isCurrentUser
-                      ? 'bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-800 shadow-lg shadow-green-800/20'
-                      : 'bg-white border-2 border-green-700 hover:border-green-800/50 hover:bg-green-50'
+                      ? 'bg-gradient-to-r from-green-50 to-green-100 border-1 border-green-800 shadow-lg shadow-green-800/20'
+                      : 'bg-white border-1 border-green-700 hover:border-green-800/50 hover:bg-green-50'
                   }`}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -168,7 +168,7 @@ export default function RankingPage() {
                           ? 'bg-gradient-to-r from-gray-300 to-gray-400 text-gray-800 shadow-lg shadow-gray-400/30'
                           : index === 2
                           ? 'bg-gradient-to-r from-green-700 to-green-800 text-white shadow-lg shadow-green-800/30'
-                          : 'bg-green-100 text-gray-800 border-2 border-green-800/40'
+                          : 'bg-green-100 text-gray-800 border-1 border-green-800/40'
                       }`}>
                         {index < 3 ? (
                           <span className="text-2xl">

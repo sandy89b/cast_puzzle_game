@@ -61,21 +61,42 @@ export async function POST(request: NextRequest) {
     // Check if puzzle already completed
     let completedQuery = supabase
       .from('game_sessions')
-      .select('id')
+      .select(`
+        *,
+        puzzle:puzzles(
+          *,
+          hints:puzzle_hints(*)
+        )
+      `)
       .eq('puzzle_id', (puzzle as any).id)
       .eq('status', 'completed')
 
     if (user) {
       completedQuery = completedQuery.eq('user_id', user.id)
+    } else if (body.session_token) {
+      completedQuery = completedQuery.eq('session_token', body.session_token)
     }
 
     const { data: completedSession } = await completedQuery.single()
 
     if (completedSession) {
-      return NextResponse.json(
-        { error: 'Puzzle already completed' },
-        { status: 422 }
-      )
+      // Return completed session data so user can see their results
+      const allHintIds = ((completedSession as any).puzzle?.hints || []).map((h: any) => h.id)
+      return NextResponse.json({
+        session: {
+          ulid: (completedSession as any).ulid,
+          puzzle_id: (completedSession as any).puzzle_id,
+          started_at: (completedSession as any).started_at,
+          completed_at: (completedSession as any).completed_at,
+          hints_unlocked: allHintIds, // Show all hints for completed puzzles
+          guesses: (completedSession as any).guesses || [],
+          status: 'completed',
+          final_score: (completedSession as any).final_score,
+          elapsed_seconds: (completedSession as any).elapsed_seconds,
+        },
+        session_token: (completedSession as any).session_token,
+        is_completed: true,
+      })
     }
 
     // Create new session

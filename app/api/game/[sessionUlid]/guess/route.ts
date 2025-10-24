@@ -59,11 +59,19 @@ export async function POST(
     }
 
     const updatedGuesses = [...guesses, newGuess]
+    const isGameOver = !isCorrect && attemptNumber >= maxAttempts
 
-    // Update session with new guess
+    // Update session with new guess, mark as completed if game is over (lost)
+    const sessionUpdate: any = { guesses: updatedGuesses }
+    if (isGameOver) {
+      sessionUpdate.status = 'completed'
+      sessionUpdate.completed_at = new Date().toISOString()
+      sessionUpdate.final_score = 0 // Lost game = 0 points
+    }
+
     await (supabase as any)
       .from('game_sessions')
-      .update({ guesses: updatedGuesses })
+      .update(sessionUpdate)
       .eq('ulid', sessionUlid)
 
     if (isCorrect) {
@@ -90,8 +98,8 @@ export async function POST(
       attempts_remaining: maxAttempts - attemptNumber,
       penalty,
       guesses: updatedGuesses,
-      game_over: attemptNumber >= maxAttempts,
-      solution: attemptNumber >= maxAttempts ? (session as any).puzzle.solution : null,
+      game_over: isGameOver,
+      solution: isGameOver ? (session as any).puzzle.solution : null,
     })
   } catch (error) {
     console.error('Error processing guess:', error)

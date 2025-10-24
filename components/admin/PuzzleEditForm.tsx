@@ -74,12 +74,12 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-8 shadow-lg">
-        <h2 className="text-xl font-bold text-[#083c09] mb-6">Basic Information</h2>
+      <div className="bg-white rounded-2xl border-2 border-gray-200 p-8 shadow-sm">
+        <h2 className="text-xl font-bold text-gray-800 mb-6">Basic Information</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium text-[#083c09] mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               Title (Display Name)
             </label>
             <input
@@ -88,12 +88,12 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
               value={formData.title}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 focus:outline-none transition-colors"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#083c09] mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               Solution (Answer)
             </label>
             <input
@@ -102,19 +102,19 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
               value={formData.solution}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 focus:outline-none transition-colors"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#083c09] mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               Type
             </label>
             <select
               name="puzzle_type"
               value={formData.puzzle_type}
               onChange={handleChange}
-              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 focus:outline-none transition-colors"
             >
               <option value="Movie">Movie</option>
               <option value="TV Show">TV Show</option>
@@ -123,14 +123,14 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#083c09] mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               Difficulty
             </label>
             <select
               name="difficulty"
               value={formData.difficulty}
               onChange={handleChange}
-              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 focus:outline-none transition-colors"
             >
               <option value="Easy">Easy</option>
               <option value="Standard">Standard</option>
@@ -140,7 +140,7 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#083c09] mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               Starting Points
             </label>
             <input
@@ -149,12 +149,12 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
               value={formData.starting_points}
               onChange={handleChange}
               min="0"
-              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 focus:outline-none transition-colors"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#083c09] mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               Hint Allowance
             </label>
             <input
@@ -164,19 +164,19 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
               onChange={handleChange}
               min="1"
               max="3"
-              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 focus:outline-none transition-colors"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#083c09] mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               Status
             </label>
             <select
               name="status"
               value={formData.status}
               onChange={handleChange}
-              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 focus:outline-none transition-colors"
             >
               <option value="draft">Draft</option>
               <option value="scheduled">Scheduled</option>
@@ -186,7 +186,7 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#083c09] mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               Publish Date
             </label>
             <input
@@ -194,19 +194,19 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
               name="publish_at"
               value={formData.publish_at}
               onChange={handleChange}
-              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 focus:outline-none transition-colors"
             />
           </div>
         </div>
       </div>
 
       {/* Hints Section */}
-      <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-8 shadow-lg">
-        <h2 className="text-xl font-bold text-[#083c09] mb-6">Hints (Actor Names)</h2>
+      <div className="bg-white rounded-2xl border-2 border-gray-200 p-8 shadow-sm">
+        <h2 className="text-xl font-bold text-gray-800 mb-6">Hints (Actor Names)</h2>
         
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[#083c09] mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               Hint 1 (5 points cost)
             </label>
             <input
@@ -214,12 +214,12 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
               name="hint1"
               value={formData.hint1}
               onChange={handleChange}
-              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 focus:outline-none transition-colors"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#083c09] mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               Hint 2 (10 points cost)
             </label>
             <input
@@ -227,12 +227,12 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
               name="hint2"
               value={formData.hint2}
               onChange={handleChange}
-              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 focus:outline-none transition-colors"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-[#083c09] mb-2">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
               Hint 3 (15 points cost)
             </label>
             <input
@@ -240,25 +240,25 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
               name="hint3"
               value={formData.hint3}
               onChange={handleChange}
-              className="w-full px-4 py-3 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] focus:outline-none focus:border-[#57bc45]"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 focus:outline-none transition-colors"
             />
           </div>
         </div>
       </div>
 
       {/* Action Buttons */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-end gap-3">
         <button
           type="button"
           onClick={() => router.back()}
-          className="px-6 py-3 border-2 border-[#57bc45]/40 text-[#083c09] rounded-xl hover:bg-[#57bc45]/10 transition-all duration-300 font-medium"
+          className="px-6 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 text-gray-700 rounded-xl transition-all duration-200 font-semibold cursor-pointer"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={loading}
-          className="px-8 py-3 bg-gradient-to-r from-[#57bc45] to-[#6fd854] hover:from-[#6fd854] hover:to-[#57bc45] text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-[#57bc45]/30 disabled:opacity-50"
+          className="px-8 py-3 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white font-bold rounded-xl transition-all duration-200 shadow-lg shadow-green-700/30 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
           {loading ? 'Updating...' : 'Update Puzzle'}
         </button>
