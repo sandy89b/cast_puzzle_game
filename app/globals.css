@@ -37,7 +37,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(87, 188, 69, 0.4);
+  background: #083c09;
   border-radius: 4px;
 }
 

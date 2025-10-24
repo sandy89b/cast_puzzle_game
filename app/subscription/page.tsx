@@ -104,27 +104,55 @@ export default function SubscriptionPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-[#57bc45]/30 border-t-[#57bc45] rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-[#083c09]">Loading...</p>
+          <div className="w-16 h-16 border-4 border-green-700/30 border-t-green-800 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-800">Loading...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f5f3f0] via-[#fefefe] to-[#f9f7f4] text-[#083c09]">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 text-gray-800 relative overflow-hidden">
+      {/* Decorative Stars Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-20 left-32 text-yellow-300/40">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="currentColor">
+            <path d="M30 0 L32 28 L60 30 L32 32 L30 60 L28 32 L0 30 L28 28 Z" />
+          </svg>
+        </div>
+        <div className="absolute top-32 right-48 text-yellow-300/30">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="currentColor">
+            <path d="M15 0 L16 14 L30 15 L16 16 L15 30 L14 16 L0 15 L14 14 Z" />
+          </svg>
+        </div>
+        <div className="absolute bottom-40 right-40 text-yellow-300/40">
+          <svg width="55" height="55" viewBox="0 0 55 55" fill="currentColor">
+            <path d="M27.5 0 L29 26 L55 27.5 L29 29 L27.5 55 L26 29 L0 27.5 L26 26 Z" />
+          </svg>
+        </div>
+        <div className="absolute top-60 left-16 text-yellow-300/25">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="currentColor">
+            <path d="M20 0 L21 19 L40 20 L21 21 L20 40 L19 21 L0 20 L19 19 Z" />
+          </svg>
+        </div>
+        <div className="absolute bottom-20 left-48 text-yellow-300/35">
+          <svg width="35" height="35" viewBox="0 0 35 35" fill="currentColor">
+            <path d="M17.5 0 L18 17 L35 17.5 L18 18 L17.5 35 L17 18 L0 17.5 L17 17 Z" />
+          </svg>
+        </div>
+      </div>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-12">
-          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
             ✨ Cast Party Plus
           </h1>
-          <p className="text-[#083c09]/70 text-lg">
+          <p className="text-gray-600 text-lg">
             Unlock premium features and maximize your puzzle-solving experience
           </p>
         </div>
 
-        <div className="relative overflow-hidden bg-white border-2 border-[#57bc45]/30 rounded-3xl p-8 sm:p-10 backdrop-blur-sm shadow-2xl shadow-[#57bc45]/10">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-[#57bc45]/10 rounded-full blur-3xl" />
+        <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-3xl p-8 sm:p-10 backdrop-blur-sm shadow-2xl shadow-green-800/20">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-green-50 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-40 h-40 bg-yellow-100/50 rounded-full blur-3xl" />
           
           <div className="relative">
@@ -132,12 +160,12 @@ export default function SubscriptionPage() {
             <div className="text-center mb-10">
               <div className="inline-flex items-center gap-3 mb-4">
                 <span className="text-5xl animate-pulse">⭐</span>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent">
+                <h2 className="text-3xl font-bold bg-gradient-to-r from-green-700 via-green-800 to-green-700 bg-clip-text text-transparent">
                   Current Plan
                 </h2>
               </div>
-              <p className="text-[#083c09]">
-                <span className={`font-bold text-xl ${profile?.subscription_tier === 'plus' ? 'text-[#57bc45]' : 'text-[#083c09]/60'}`}>
+              <p className="text-gray-800">
+                <span className={`font-bold text-xl ${profile?.subscription_tier === 'plus' ? 'text-green-800' : 'text-gray-800/60'}`}>
                   {profile?.subscription_tier === 'plus' ? '⭐ Plus Subscriber' : 'Free Tier'}
                 </span>
               </p>
@@ -146,9 +174,9 @@ export default function SubscriptionPage() {
             {profile?.subscription_tier === 'plus' ? (
               // Already subscribed
               <div className="space-y-6">
-                <div className="bg-gradient-to-r from-[#57bc45]/10 to-[#57bc45]/20 border-2 border-[#57bc45] rounded-2xl p-8 text-center shadow-lg shadow-[#57bc45]/20">
-                  <p className="text-[#083c09] text-lg font-semibold mb-2">✓ You're subscribed to Cast Party Plus</p>
-                  <p className="text-sm text-[#083c09]/80 leading-relaxed">
+                <div className="bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-800 rounded-2xl p-8 text-center shadow-lg shadow-green-800/20">
+                  <p className="text-gray-800 text-lg font-semibold mb-2">✓ You're subscribed to Cast Party Plus</p>
+                  <p className="text-sm text-gray-800/80 leading-relaxed">
                     Enjoy all premium features including streak bonuses, higher starting points, and more!
                   </p>
                 </div>
@@ -157,11 +185,11 @@ export default function SubscriptionPage() {
                   <button
                     onClick={handleManageSubscription}
                     disabled={processingPortal}
-                    className="inline-flex items-center gap-2 bg-white border-2 border-[#57bc45]/40 hover:border-[#57bc45] text-[#083c09] font-semibold py-3 px-8 rounded-xl transition-all duration-300 disabled:opacity-50 hover:bg-[#57bc45]/10"
+                    className="inline-flex items-center gap-2 bg-white border-2 border-green-700 hover:border-green-800 text-gray-800 font-semibold py-3 px-8 rounded-xl transition-all duration-300 disabled:opacity-50 hover:bg-green-50"
                   >
                     {processingPortal ? (
                       <>
-                        <div className="w-4 h-4 border-2 border-[#57bc45]/30 border-t-[#57bc45] rounded-full animate-spin"></div>
+                        <div className="w-4 h-4 border-2 border-green-700 border-t-green-800 rounded-full animate-spin"></div>
                         Loading...
                       </>
                     ) : (
@@ -170,7 +198,7 @@ export default function SubscriptionPage() {
                       </>
                     )}
                   </button>
-                  <p className="text-xs text-[#083c09]/60 mt-3">Cancel or update your billing information</p>
+                  <p className="text-xs text-gray-800/60 mt-3">Cancel or update your billing information</p>
                 </div>
               </div>
             ) : (
@@ -178,13 +206,13 @@ export default function SubscriptionPage() {
                 <div className="space-y-8">
                   {/* Tab Navigation */}
                   <div className="flex justify-center">
-                    <div className="inline-flex rounded-2xl bg-[#57bc45]/10 border-2 border-[#57bc45]/30 p-1">
+                    <div className="inline-flex rounded-2xl bg-green-50 border-2 border-green-700 p-1">
                       <button
                         onClick={() => setActiveTab('monthly')}
                         className={`px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 ${
                           activeTab === 'monthly'
-                            ? 'bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] text-white shadow-lg shadow-[#57bc45]/30'
-                            : 'text-[#083c09] hover:text-[#57bc45]'
+                            ? 'bg-gradient-to-r from-green-700 via-green-800 to-green-700 text-white shadow-lg shadow-green-800/30'
+                            : 'text-gray-800 hover:text-green-800'
                         }`}
                       >
                         Monthly
@@ -193,8 +221,8 @@ export default function SubscriptionPage() {
                         onClick={() => setActiveTab('annual')}
                         className={`px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 ${
                           activeTab === 'annual'
-                            ? 'bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] text-white shadow-lg shadow-[#57bc45]/30'
-                            : 'text-[#083c09] hover:text-[#57bc45]'
+                            ? 'bg-gradient-to-r from-green-700 via-green-800 to-green-700 text-white shadow-lg shadow-green-800/30'
+                            : 'text-gray-800 hover:text-green-800'
                         }`}
                       >
                         Annual
@@ -205,45 +233,45 @@ export default function SubscriptionPage() {
                 {/* Tab Content */}
                 <div className="max-w-2xl mx-auto">
                   {activeTab === 'monthly' ? (
-                    <div className="group relative overflow-hidden bg-white border-2 border-[#57bc45]/40 rounded-2xl p-8 hover:border-[#57bc45] transition-all duration-300 shadow-lg shadow-[#57bc45]/10">
-                      <div className="absolute top-0 right-0 w-24 h-24 bg-[#57bc45]/10 rounded-full blur-2xl" />
+                    <div className="group relative overflow-hidden bg-white border-2 border-green-700 rounded-2xl p-8 hover:border-green-800 transition-all duration-300 shadow-lg shadow-green-800/20">
+                      <div className="absolute top-0 right-0 w-24 h-24 bg-green-50 rounded-full blur-2xl" />
                       <div className="relative text-center">
-                        <h3 className="text-3xl font-bold text-[#083c09] mb-4">Monthly Plan</h3>
+                        <h3 className="text-3xl font-bold text-gray-800 mb-4">Monthly Plan</h3>
                         <div className="flex items-center justify-center gap-2 mb-6">
-                          <span className="text-5xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent">
+                          <span className="text-5xl font-bold bg-gradient-to-r from-green-700 via-green-800 to-green-700 bg-clip-text text-transparent">
                             $1.99
                           </span>
-                          <span className="text-[#083c09]/60 text-lg">/month</span>
+                          <span className="text-gray-800/60 text-lg">/month</span>
                         </div>
                         <button 
                           onClick={() => handleCheckout('monthly')}
                           disabled={processingCheckout}
-                          className="w-full bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] text-white font-bold py-4 px-8 rounded-xl shadow-lg shadow-[#57bc45]/30 hover:shadow-[#57bc45]/50 transition-all duration-300 ring-1 ring-[#57bc45]/50 text-lg disabled:opacity-50"
+                          className="w-full bg-gradient-to-r from-green-700 via-green-800 to-green-700 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-bold py-4 px-8 rounded-xl shadow-lg shadow-green-800/30 hover:shadow-green-800/50 transition-all duration-300 ring-1 ring-green-700/50 text-lg disabled:opacity-50"
                         >
                           {processingCheckout ? 'Processing...' : '✨ Subscribe Monthly'}
                         </button>
                       </div>
                     </div>
                   ) : (
-                    <div className="group relative overflow-hidden bg-white border-2 border-[#57bc45] rounded-2xl p-8 hover:border-[#57bc45] transition-all duration-300 shadow-xl shadow-[#57bc45]/20">
+                    <div className="group relative overflow-hidden bg-white border-2 border-green-800 rounded-2xl p-8 hover:border-green-800 transition-all duration-300 shadow-xl shadow-green-800/20">
                       <div className="absolute top-0 right-0 w-24 h-24 bg-yellow-100/50 rounded-full blur-2xl" />
                       <div className="relative text-center">
                         <div className="flex items-center justify-center gap-3 mb-4">
-                          <h3 className="text-3xl font-bold text-[#083c09]">Annual Plan</h3>
-                          <span className="inline-flex items-center gap-1 px-3 py-1 text-sm font-bold bg-yellow-400 text-[#083c09] rounded-full shadow-lg">
+                          <h3 className="text-3xl font-bold text-gray-800">Annual Plan</h3>
+                          <span className="inline-flex items-center gap-1 px-3 py-1 text-sm font-bold bg-yellow-400 text-gray-800 rounded-full shadow-lg">
                             ⭐ Save 16%
                           </span>
                         </div>
                         <div className="flex items-center justify-center gap-2 mb-6">
-                          <span className="text-5xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent">
+                          <span className="text-5xl font-bold bg-gradient-to-r from-green-700 via-green-800 to-green-700 bg-clip-text text-transparent">
                             $20.00
                           </span>
-                          <span className="text-[#083c09]/60 text-lg">/year</span>
+                          <span className="text-gray-800/60 text-lg">/year</span>
                         </div>
                         <button 
                           onClick={() => handleCheckout('annual')}
                           disabled={processingCheckout}
-                          className="w-full bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] text-white font-bold py-4 px-8 rounded-xl shadow-xl shadow-[#57bc45]/40 hover:shadow-[#57bc45]/60 transition-all duration-300 ring-2 ring-[#57bc45]/50 text-lg disabled:opacity-50"
+                          className="w-full bg-gradient-to-r from-green-700 via-green-800 to-green-700 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-bold py-4 px-8 rounded-xl shadow-xl shadow-green-800/40 hover:shadow-green-800/60 transition-all duration-300 ring-2 ring-green-700/50 text-lg disabled:opacity-50"
                         >
                           {processingCheckout ? 'Processing...' : '✨ Subscribe Annual'}
                         </button>
@@ -253,8 +281,8 @@ export default function SubscriptionPage() {
                 </div>
 
                 {/* Features List */}
-                <div className="border-t-2 border-[#57bc45]/30 pt-8">
-                  <h3 className="text-2xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent mb-6 text-center">
+                <div className="border-t-2 border-green-700 pt-8">
+                  <h3 className="text-2xl font-bold bg-gradient-to-r from-green-700 via-green-800 to-green-700 bg-clip-text text-transparent mb-6 text-center">
                     ✨ Subscriber Perks
                   </h3>
                   <div className="grid sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
@@ -266,17 +294,17 @@ export default function SubscriptionPage() {
                       'Ad-free experience',
                       'Priority support',
                     ].map((feature, index) => (
-                      <div key={index} className="flex items-start gap-3 p-4 rounded-xl bg-[#57bc45]/10 border-2 border-[#57bc45]/30 hover:border-[#57bc45]/50 transition-all duration-300">
-                        <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#57bc45]/30 text-[#57bc45] text-xs mt-0.5 shrink-0 border border-[#57bc45]/40">
+                      <div key={index} className="flex items-start gap-3 p-4 rounded-xl bg-green-50 border-2 border-green-700 hover:border-green-800/50 transition-all duration-300">
+                        <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-green-100 text-green-800 text-xs mt-0.5 shrink-0 border border-green-700">
                           ✓
                         </span>
-                        <span className="text-[#083c09] leading-relaxed">{feature}</span>
+                        <span className="text-gray-800 leading-relaxed">{feature}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="text-center text-sm text-[#083c09]/70 p-6 bg-[#57bc45]/10 rounded-2xl border-2 border-[#57bc45]/30">
+                <div className="text-center text-sm text-gray-800/70 p-6 bg-green-50 rounded-2xl border-2 border-green-700">
                   <p className="font-medium">Note: Stripe integration is required to process payments.</p>
                   <p className="mt-1">Add your Stripe keys to enable subscriptions.</p>
                 </div>
@@ -288,7 +316,7 @@ export default function SubscriptionPage() {
         <div className="mt-8 text-center">
           <Link 
             href="/" 
-            className="inline-flex items-center gap-2 text-sm text-[#083c09]/60 hover:text-[#57bc45] transition-colors duration-300"
+            className="inline-flex items-center gap-2 text-sm text-gray-800/60 hover:text-green-800 transition-colors duration-300"
           >
             <span>←</span> Back to game
           </Link>

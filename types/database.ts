@@ -146,6 +146,7 @@ export interface Database {
           title: string
           solution: string
           puzzle_type: string
+          puzzle_year: number
           difficulty: string | null
           starting_points: number
           hint_allowance: number
@@ -169,6 +170,7 @@ export interface Database {
           title: string
           solution: string
           puzzle_type?: string
+          puzzle_year: number
           difficulty?: string | null
           starting_points?: number
           hint_allowance?: number
@@ -192,6 +194,7 @@ export interface Database {
           title?: string
           solution?: string
           puzzle_type?: string
+          puzzle_year?: number
           difficulty?: string | null
           starting_points?: number
           hint_allowance?: number

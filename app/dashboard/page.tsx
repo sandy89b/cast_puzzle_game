@@ -110,7 +110,35 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 text-gray-800">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 text-gray-800 relative overflow-hidden">
+      {/* Decorative Stars Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-20 left-32 text-yellow-300/40">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="currentColor">
+            <path d="M30 0 L32 28 L60 30 L32 32 L30 60 L28 32 L0 30 L28 28 Z" />
+          </svg>
+        </div>
+        <div className="absolute top-32 right-48 text-yellow-300/30">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="currentColor">
+            <path d="M15 0 L16 14 L30 15 L16 16 L15 30 L14 16 L0 15 L14 14 Z" />
+          </svg>
+        </div>
+        <div className="absolute bottom-40 right-40 text-yellow-300/40">
+          <svg width="55" height="55" viewBox="0 0 55 55" fill="currentColor">
+            <path d="M27.5 0 L29 26 L55 27.5 L29 29 L27.5 55 L26 29 L0 27.5 L26 26 Z" />
+          </svg>
+        </div>
+        <div className="absolute top-60 left-16 text-yellow-300/25">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="currentColor">
+            <path d="M20 0 L21 19 L40 20 L21 21 L20 40 L19 21 L0 20 L19 19 Z" />
+          </svg>
+        </div>
+        <div className="absolute bottom-20 left-48 text-yellow-300/35">
+          <svg width="35" height="35" viewBox="0 0 35 35" fill="currentColor">
+            <path d="M17.5 0 L18 17 L35 17.5 L18 18 L17.5 35 L17 18 L0 17.5 L17 17 Z" />
+          </svg>
+        </div>
+      </div>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="text-center mb-12">
           <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">

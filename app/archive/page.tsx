@@ -45,7 +45,7 @@ export default function ArchivePage() {
           .eq('user_id', user.id)
           .single()
         
-        setProfile(profileData)
+        setProfile(profileData as Profile | null)
         
         // Load puzzles based on subscription tier
         let query = supabase
@@ -57,7 +57,7 @@ export default function ArchivePage() {
           .eq('status', 'archived')
           .order('puzzle_number', { ascending: true })
 
-        if ((profileData as any)?.subscription_tier === 'free') {
+        if ((profileData as Profile | null)?.subscription_tier === 'free') {
           // Free users can only see daily puzzles
           query = query.eq('archive_type', 'daily')
         }
@@ -100,8 +100,11 @@ export default function ArchivePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen text-gray-800 relative overflow-hidden bg-gradient-to-br from-[#f5f3f0] via-[#fefefe] to-[#f9f7f4] flex items-center justify-center">
-        <div className="text-gray-800 text-xl">Loading archive...</div>
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-green-700/30 border-t-green-800 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-800">Loading archive...</p>
+        </div>
       </div>
     )
   }
@@ -109,7 +112,7 @@ export default function ArchivePage() {
   // Check if user has access
   if (!profile || profile.subscription_tier === 'free') {
     return (
-      <div className="min-h-screen text-gray-800 relative overflow-hidden bg-gradient-to-br from-[#f5f3f0] via-[#fefefe] to-[#f9f7f4]">
+      <div className="min-h-screen text-gray-800 relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-100">
         {/* Decorative Stars Background */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div className="absolute top-20 left-32 text-yellow-300/40">
@@ -131,15 +134,15 @@ export default function ArchivePage() {
         
         <div className="container mx-auto px-4 py-16 relative z-10">
           <div className="max-w-2xl mx-auto text-center">
-            <h1 className="text-4xl font-bold text-[#57bc45] mb-6">Archive Access</h1>
-            <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-8 mb-8 shadow-lg shadow-green-300/30">
-              <h2 className="text-2xl font-semibold text-[#083c09] mb-4">Upgrade to Cast Party Plus</h2>
-              <p className="text-gray-700 mb-6">
+            <h1 className="text-4xl font-bold text-green-800 mb-6">Archive Access</h1>
+            <div className="bg-white rounded-2xl border-2 border-green-700 p-8 mb-8 shadow-lg shadow-green-800/20">
+              <h2 className="text-2xl font-semibold text-gray-800 mb-4">Upgrade to Cast Party Plus</h2>
+              <p className="text-gray-600 mb-6">
                 Unlock access to hundreds of past puzzles, bonus monthly puzzles, and ad-free gameplay.
               </p>
               <Link 
                 href="/subscription"
-                className="inline-block bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-[#57bc45]/40 hover:shadow-[#57bc45]/60 transition-all duration-300 ring-2 ring-[#57bc45]/50"
+                className="inline-block bg-gradient-to-r from-green-700 via-green-800 to-green-700 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-green-800/40 hover:shadow-green-800/60 transition-all duration-300 ring-2 ring-green-700/50"
               >
                 Upgrade Now
               </Link>
@@ -179,10 +182,10 @@ export default function ArchivePage() {
       
       <div className="container mx-auto px-4 py-8 relative z-10">
         <div className="max-w-6xl mx-auto">
-          <h1 className="text-4xl font-bold text-[#57bc45] mb-8">Puzzle Archive</h1>
+          <h1 className="text-4xl font-bold text-green-800 mb-8">Puzzle Archive</h1>
           
           {/* Search and Filter */}
-          <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 mb-8 shadow-lg shadow-green-300/30">
+          <div className="bg-white rounded-2xl border-2 border-transparent p-6 mb-8 shadow-lg shadow-green-800/20">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1">
                 <input
@@ -190,7 +193,7 @@ export default function ArchivePage() {
                   placeholder="Search puzzles..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full px-4 py-2 bg-gray-50 text-gray-800 rounded-xl border-2 border-gray-200 focus:border-[#57bc45] focus:outline-none transition-colors"
+                  className="w-full px-4 py-2 bg-gray-50 text-gray-800 rounded-xl border-2 border-gray-200 focus:border-green-800 focus:outline-none transition-colors"
                 />
               </div>
               <div className="flex gap-2">
@@ -198,7 +201,7 @@ export default function ArchivePage() {
                   onClick={() => setSelectedType('all')}
                   className={`px-4 py-2 rounded-xl transition-colors ${
                     selectedType === 'all' 
-                      ? 'bg-[#57bc45] text-white shadow-lg shadow-[#57bc45]/40' 
+                      ? 'bg-green-800 text-white shadow-lg shadow-green-800/40' 
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-2 border-gray-200'
                   }`}
                 >
@@ -218,7 +221,7 @@ export default function ArchivePage() {
                   onClick={() => setSelectedType('subscriber')}
                   className={`px-4 py-2 rounded-xl transition-colors ${
                     selectedType === 'subscriber' 
-                      ? 'bg-[#57bc45] text-white shadow-lg shadow-[#57bc45]/40' 
+                      ? 'bg-green-800 text-white shadow-lg shadow-green-800/40' 
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border-2 border-gray-200'
                   }`}
                 >
@@ -244,7 +247,7 @@ export default function ArchivePage() {
               <Link
                 key={puzzle.id}
                 href={`/archive/${puzzle.id}`}
-                className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 hover:border-[#57bc45] hover:shadow-lg hover:shadow-[#57bc45]/30 transition-all duration-300 group"
+                className="bg-white rounded-2xl border-2 border-green-700 p-6 hover:border-green-800 hover:shadow-lg hover:shadow-green-800/30 transition-all duration-300 group"
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-sm font-semibold text-gray-500">
@@ -255,13 +258,13 @@ export default function ArchivePage() {
                   </span>
                 </div>
                 
-                <h3 className="text-lg font-semibold text-[#083c09] mb-2 group-hover:text-[#57bc45] transition-colors">
+                {/* <h3 className="text-lg font-semibold text-[#083c09] mb-2 group-hover:text-[#57bc45] transition-colors">
                   {puzzle.title}
                 </h3>
                 
                 <p className="text-gray-600 text-sm mb-3">
                   {puzzle.solution}
-                </p>
+                </p> */}
                 
                 <div className="flex items-center justify-between text-sm text-gray-500">
                   <span className="capitalize">{puzzle.difficulty}</span>
@@ -276,9 +279,6 @@ export default function ArchivePage() {
               <p className="text-gray-600 text-xl">No puzzles found matching your criteria.</p>
             </div>
           )}
-
-          {/* Ad for free users (if any) */}
-          <AdBanner position="bottom" />
         </div>
       </div>
     </div>

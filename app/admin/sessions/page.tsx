@@ -29,7 +29,7 @@ export default function AdminSessionsPage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-green-700/30 border-t-green-800 rounded-full animate-spin mx-auto mb-4"></div>
+          <div className="w-16 h-16  rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-gray-800">Loading...</p>
         </div>
       </div>
@@ -44,7 +44,7 @@ export default function AdminSessionsPage() {
       </div>
 
       {error ? (
-        <div className="bg-rose-50 border-2 border-rose-300 rounded-xl p-4 text-rose-700">
+        <div className="bg-rose-50  rounded-xl p-4 text-rose-700">
           Error loading sessions: {error.message}
         </div>
       ) : (

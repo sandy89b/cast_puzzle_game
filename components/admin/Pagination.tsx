@@ -65,7 +65,7 @@ export default function Pagination({
   }
 
   return (
-    <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-lg">
+    <div className=" rounded-3xl  p-6 ">
       <div className="flex items-center justify-between gap-4">
         {/* Left spacer for layout balance */}
         <div className="flex-1"></div>
@@ -80,7 +80,7 @@ export default function Pagination({
               onItemsPerPageChange(value)
               onPageChange(1) // Reset to first page when changing items per page
             }}
-            className="px-4 py-2 text-sm rounded-lg bg-white text-gray-800 border-2 border-green-700 hover:border-green-800 focus:outline-none focus:border-green-800 transition-all duration-300 cursor-pointer"
+            className="px-4 py-2 text-sm rounded-2xl bg-white text-gray-800 border border-green-700 hover:border-green-800 focus:outline-none focus:border-green-800 transition-all duration-200 cursor-pointer"
           >
             {itemsPerPageOptions.map((option) => (
               <option key={option} value={option} className="bg-white text-gray-800">
@@ -108,7 +108,7 @@ export default function Pagination({
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className=" cursor-pointer p-2 rounded-lg bg-white text-gray-800 hover:bg-green-50 border-2 border-green-700 hover:border-green-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                className="cursor-pointer p-2 rounded-2xl bg-white text-gray-800 hover:bg-green-50 border border-green-700 hover:border-green-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
                 title="Previous page"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -123,12 +123,12 @@ export default function Pagination({
                     key={index}
                     onClick={() => typeof page === 'number' && handlePageChange(page)}
                     disabled={page === '...'}
-                    className={`min-w-[40px] px-3 py-2 text-sm rounded-lg transition-all duration-300 cursor-pointer ${
+                    className={`min-w-[40px] px-3 py-2 text-sm rounded-2xl transition-all duration-200 cursor-pointer ${
                       page === currentPage
                         ? 'bg-gradient-to-r from-green-700 to-green-800 text-white font-semibold shadow-lg shadow-green-800/30'
                         : page === '...'
-                        ? 'text-gray-800/50 cursor-default'
-                        : 'bg-white text-gray-800 hover:bg-green-50 border-2 border-green-700 hover:border-green-800'
+                        ? 'text-gray-500 cursor-default'
+                        : 'bg-white text-gray-800 hover:bg-green-50 border border-green-700 hover:border-green-800'
                     }`}
                   >
                     {page}
@@ -140,7 +140,7 @@ export default function Pagination({
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="p-2 rounded-lg bg-white text-gray-800 hover:bg-green-50 border-2 border-green-700 hover:border-green-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 cursor-pointer"
+                className="p-2 rounded-2xl bg-white text-gray-800 hover:bg-green-50 border border-green-700 hover:border-green-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
                 title="Next page"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -16,15 +16,43 @@ export default function HowToPlay() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-[#57bc45]/30 border-t-[#57bc45] rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-[#083c09]">Loading...</p>
+          <div className="w-16 h-16 border-4 border-green-700/30 border-t-green-800 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-800">Loading...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f5f3f0] via-[#fefefe] to-[#f9f7f4] text-[#083c09]">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 text-gray-800 relative overflow-hidden">
+      {/* Decorative Stars Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-20 left-32 text-yellow-300/40">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="currentColor">
+            <path d="M30 0 L32 28 L60 30 L32 32 L30 60 L28 32 L0 30 L28 28 Z" />
+          </svg>
+        </div>
+        <div className="absolute top-32 right-48 text-yellow-300/30">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="currentColor">
+            <path d="M15 0 L16 14 L30 15 L16 16 L15 30 L14 16 L0 15 L14 14 Z" />
+          </svg>
+        </div>
+        <div className="absolute bottom-40 right-40 text-yellow-300/40">
+          <svg width="55" height="55" viewBox="0 0 55 55" fill="currentColor">
+            <path d="M27.5 0 L29 26 L55 27.5 L29 29 L27.5 55 L26 29 L0 27.5 L26 26 Z" />
+          </svg>
+        </div>
+        <div className="absolute top-60 left-16 text-yellow-300/25">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="currentColor">
+            <path d="M20 0 L21 19 L40 20 L21 21 L20 40 L19 21 L0 20 L19 19 Z" />
+          </svg>
+        </div>
+        <div className="absolute bottom-20 left-48 text-yellow-300/35">
+          <svg width="35" height="35" viewBox="0 0 35 35" fill="currentColor">
+            <path d="M17.5 0 L18 17 L35 17.5 L18 18 L17.5 35 L17 18 L0 17.5 L17 17 Z" />
+          </svg>
+        </div>
+      </div>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Header */}
         <motion.div
@@ -33,10 +61,10 @@ export default function HowToPlay() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
             🎬 How to Play Cast Party
           </h1>
-          <p className="text-lg text-[#083c09]/70 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Master the art of movie title guessing with our daily puzzle game. Learn the rules, strategies, and tips to maximize your score!
           </p>
         </motion.div>
@@ -48,8 +76,8 @@ export default function HowToPlay() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <div className="bg-white rounded-3xl border-2 border-[#57bc45]/30 p-8 backdrop-blur-sm shadow-lg shadow-[#57bc45]/10">
-            <h2 className="text-2xl font-bold text-[#57bc45] mb-6 flex items-center gap-3">
+          <div className="bg-white rounded-3xl border-2 border-green-700 p-8 backdrop-blur-sm shadow-lg shadow-green-800/20">
+            <h2 className="text-2xl font-bold text-green-800 mb-6 flex items-center gap-3">
               <span className="text-3xl">🎬</span>
               Game Overview
             </h2>
@@ -58,15 +86,15 @@ export default function HowToPlay() {
                  <div className="flex items-start gap-3">
                   <span className="text-2xl">🎯</span>
                   <div>
-                    <h3 className="font-semibold text-[#083c09] mb-1">Daily Challenge</h3>
-                    <p className="text-[#083c09]/70 text-sm">One new movie or TV show puzzle every day. Test your knowledge of cinema!</p>
+                    <h3 className="font-semibold text-gray-800 mb-1">Daily Challenge</h3>
+                    <p className="text-gray-800/70 text-sm">One new movie or TV show puzzle every day. Test your knowledge of cinema!</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <span className="text-2xl">⏱️</span>
                   <div>
-                    <h3 className="font-semibold text-[#083c09] mb-1">Time Pressure</h3>
-                    <p className="text-[#083c09]/70 text-sm">Solve quickly to earn bonus points and climb the leaderboard.</p>
+                    <h3 className="font-semibold text-gray-800 mb-1">Time Pressure</h3>
+                    <p className="text-gray-800/70 text-sm">Solve quickly to earn bonus points and climb the leaderboard.</p>
                   </div>
                 </div>
               </div>
@@ -74,15 +102,15 @@ export default function HowToPlay() {
                 <div className="flex items-start gap-3">
                   <span className="text-2xl">💡</span>
                   <div>
-                    <h3 className="font-semibold text-[#083c09] mb-1">Smart Hints</h3>
-                    <p className="text-[#083c09]/70 text-sm">Use actor hints strategically - they cost points but can save your streak!</p>
+                    <h3 className="font-semibold text-gray-800 mb-1">Smart Hints</h3>
+                    <p className="text-gray-800/70 text-sm">Use actor hints strategically - they cost points but can save your streak!</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <span className="text-2xl">🏆</span>
                   <div>
-                    <h3 className="font-semibold text-[#083c09] mb-1">Competition</h3>
-                    <p className="text-[#083c09]/70 text-sm">Compete with players worldwide and maintain your daily streak.</p>
+                    <h3 className="font-semibold text-gray-800 mb-1">Competition</h3>
+                    <p className="text-gray-800/70 text-sm">Compete with players worldwide and maintain your daily streak.</p>
                   </div>
                 </div>
               </div>
@@ -97,47 +125,47 @@ export default function HowToPlay() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <h2 className="text-2xl font-bold text-[#57bc45] mb-8 flex items-center gap-3">
+          <h2 className="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
             <span className="text-3xl">📋</span>
             Step-by-Step Guide
           </h2>
           
           <div className="space-y-6">
             {/* Step 1 */}
-            <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-md">
+            <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-md">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-[#57bc45] to-[#6fd854] rounded-full flex items-center justify-center text-white font-bold text-sm">
+                <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-green-700 to-green-800 rounded-full flex items-center justify-center text-white font-bold text-sm">
                   1
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-[#083c09] mb-2">Start Your Game</h3>
-                  <p className="text-[#083c09]/70 mb-4">Each day brings a new puzzle. You'll see the category (like "1990s Movie" or "TV Show") and a masked title with only punctuation visible.</p>
-                  <div className="bg-[#57bc45]/10 rounded-lg p-4 border-2 border-[#57bc45]/30">
-                    <p className="text-[#57bc45] font-mono text-lg font-bold">_ _ _ _   _ _   _ _ _   _ _ _ _ _ _</p>
-                    <p className="text-[#083c09] text-sm mt-2">Example: "Back to the Future"</p>
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">Start Your Game</h3>
+                  <p className="text-gray-800/70 mb-4">Each day brings a new puzzle. You'll see the category (like "1990s Movie" or "TV Show") and a masked title with only punctuation visible.</p>
+                  <div className="bg-green-50 rounded-lg p-4 border-2 border-green-700">
+                    <p className="text-green-800 font-mono text-lg font-bold">_ _ _ _   _ _   _ _ _   _ _ _ _ _ _</p>
+                    <p className="text-gray-800 text-sm mt-2">Example: "Back to the Future"</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Step 2 */}
-            <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-md">
+            <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-md">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-[#57bc45] to-[#6fd854] rounded-full flex items-center justify-center text-white font-bold text-sm">
+                <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-green-700 to-green-800 rounded-full flex items-center justify-center text-white font-bold text-sm">
                   2
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-[#083c09] mb-2">Make Your Guess</h3>
-                  <p className="text-[#083c09]/70 mb-4">You have <strong className="text-[#57bc45]">2 attempts</strong> to guess the correct title. Type your answer and submit!</p>
-                  <div className="bg-[#57bc45]/10 rounded-lg p-4 border-2 border-[#57bc45]/30">
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">Make Your Guess</h3>
+                  <p className="text-gray-800/70 mb-4">You have <strong className="text-green-800">2 attempts</strong> to guess the correct title. Type your answer and submit!</p>
+                  <div className="bg-green-50 rounded-lg p-4 border-2 border-green-700">
                     <div className="flex gap-2 mb-2">
-                      <div className="bg-[#57bc45]/20 border-2 border-[#57bc45]/40 rounded px-3 py-1 text-sm text-[#083c09] font-medium">Attempt 1/2</div>
+                      <div className="bg-green-100 border-2 border-green-700 rounded px-3 py-1 text-sm text-gray-800 font-medium">Attempt 1/2</div>
                       <div className="bg-yellow-100 border-2 border-yellow-400 rounded px-3 py-1 text-sm text-yellow-700 font-medium">100 pts</div>
                     </div>
                     <input 
                       type="text" 
                       placeholder="Enter your guess..." 
-                      className="w-full bg-white border-2 border-[#57bc45]/40 rounded-lg px-3 py-2 text-[#083c09] placeholder-gray-400"
+                      className="w-full bg-white border-2 border-green-700 rounded-lg px-3 py-2 text-gray-800 placeholder-gray-400"
                       disabled
                     />
                   </div>
@@ -146,35 +174,35 @@ export default function HowToPlay() {
             </div>
 
             {/* Step 3 */}
-            <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-md">
+            <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-md">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-[#57bc45] to-[#6fd854] rounded-full flex items-center justify-center text-white font-bold text-sm">
+                <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-green-700 to-green-800 rounded-full flex items-center justify-center text-white font-bold text-sm">
                   3
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-[#083c09] mb-2">Use Hints Wisely</h3>
-                  <p className="text-[#083c09]/70 mb-4">Stuck? Buy hints to reveal actor names from the movie/show. Each hint costs points, so use them strategically!</p>
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">Use Hints Wisely</h3>
+                  <p className="text-gray-800/70 mb-4">Stuck? Buy hints to reveal actor names from the movie/show. Each hint costs points, so use them strategically!</p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="bg-[#57bc45]/10 rounded-lg p-3 border-2 border-[#57bc45]/30">
+                    <div className="bg-green-50 rounded-lg p-3 border-2 border-green-700">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-[#57bc45] font-semibold">Hint 1</span>
+                        <span className="text-green-800 font-semibold">Hint 1</span>
                         <span className="text-yellow-700 text-sm font-medium">-5 pts</span>
                       </div>
-                      <p className="text-[#083c09] text-sm">Michael J. Fox</p>
+                      <p className="text-gray-800 text-sm">Michael J. Fox</p>
                     </div>
-                    <div className="bg-[#57bc45]/10 rounded-lg p-3 border-2 border-[#57bc45]/30">
+                    <div className="bg-green-50 rounded-lg p-3 border-2 border-green-700">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-[#57bc45] font-semibold">Hint 2</span>
+                        <span className="text-green-800 font-semibold">Hint 2</span>
                         <span className="text-yellow-700 text-sm font-medium">-10 pts</span>
                       </div>
-                      <p className="text-[#083c09] text-sm">Christopher Lloyd</p>
+                      <p className="text-gray-800 text-sm">Christopher Lloyd</p>
                     </div>
-                    <div className="bg-[#57bc45]/10 rounded-lg p-3 border-2 border-[#57bc45]/30">
+                    <div className="bg-green-50 rounded-lg p-3 border-2 border-green-700">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-[#57bc45] font-semibold">Hint 3</span>
+                        <span className="text-green-800 font-semibold">Hint 3</span>
                         <span className="text-yellow-700 text-sm font-medium">-15 pts</span>
                       </div>
-                      <p className="text-[#083c09] text-sm">Robert Zemeckis</p>
+                      <p className="text-gray-800 text-sm">Robert Zemeckis</p>
                     </div>
                   </div>
                 </div>
@@ -182,23 +210,23 @@ export default function HowToPlay() {
             </div>
 
             {/* Step 4 */}
-            <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-md">
+            <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-md">
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-[#57bc45] to-[#6fd854] rounded-full flex items-center justify-center text-white font-bold text-sm">
+                <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-green-700 to-green-800 rounded-full flex items-center justify-center text-white font-bold text-sm">
                   4
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-xl font-semibold text-[#083c09] mb-2">Score & Compete</h3>
-                  <p className="text-[#083c09]/70 mb-4">Earn points for correct guesses, speed bonuses, and daily streaks. See how you rank against other players!</p>
-                  <div className="bg-[#57bc45]/10 rounded-lg p-4 border-2 border-[#57bc45]/30">
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">Score & Compete</h3>
+                  <p className="text-gray-800/70 mb-4">Earn points for correct guesses, speed bonuses, and daily streaks. See how you rank against other players!</p>
+                  <div className="bg-green-50 rounded-lg p-4 border-2 border-green-700">
                     <div className="grid grid-cols-2 gap-4 text-center">
                       <div>
-                        <div className="text-2xl font-bold text-[#57bc45]">95</div>
-                        <div className="text-[#083c09] text-sm">Final Score</div>
+                        <div className="text-2xl font-bold text-green-800">95</div>
+                        <div className="text-gray-800 text-sm">Final Score</div>
                       </div>
                       <div>
-                        <div className="text-2xl font-bold text-[#57bc45]">7</div>
-                        <div className="text-[#083c09] text-sm">Day Streak</div>
+                        <div className="text-2xl font-bold text-green-800">7</div>
+                        <div className="text-gray-800 text-sm">Day Streak</div>
                       </div>
                     </div>
                   </div>
@@ -215,51 +243,51 @@ export default function HowToPlay() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          <h2 className="text-2xl font-bold text-[#57bc45] mb-8 flex items-center gap-3">
+          <h2 className="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
             <span className="text-3xl">💰</span>
             Scoring System
           </h2>
           
           <div className="grid md:grid-cols-2 gap-6">
             {/* Starting Points */}
-            <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-md">
-              <h3 className="text-xl font-semibold text-[#083c09] mb-4 flex items-center gap-2">
+            <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-md">
+              <h3 className="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
                 <span className="text-2xl">🎯</span>
                 Starting Points
               </h3>
               <div className="space-y-3">
-                <div className="flex items-center justify-between p-3 bg-[#57bc45]/10 rounded-lg border border-[#57bc45]/20">
-                  <span className="text-[#083c09]">Free Players</span>
-                  <span className="text-[#57bc45] font-bold">100 pts</span>
+                <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-800/20">
+                  <span className="text-gray-800">Free Players</span>
+                  <span className="text-green-800 font-bold">100 pts</span>
                 </div>
-                <div className="flex items-center justify-between p-3 bg-[#57bc45]/20 rounded-lg border-2 border-[#57bc45]/40">
-                  <span className="text-[#083c09] font-medium">Subscribers</span>
-                  <span className="text-[#57bc45] font-bold">125 pts</span>
+                <div className="flex items-center justify-between p-3 bg-green-100 rounded-lg border-2 border-green-700">
+                  <span className="text-gray-800 font-medium">Subscribers</span>
+                  <span className="text-green-800 font-bold">125 pts</span>
                 </div>
               </div>
             </div>
 
             {/* Point Deductions */}
-            <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 p-6 shadow-md">
-              <h3 className="text-xl font-semibold text-[#083c09] mb-4 flex items-center gap-2">
+            <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-md">
+              <h3 className="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
                 <span className="text-2xl">➖</span>
                 Point Deductions
               </h3>
               <div className="space-y-3">
                 <div className="flex items-center justify-between p-3 bg-red-50 rounded-lg border-2 border-red-300">
-                  <span className="text-[#083c09]">Wrong Guess</span>
+                  <span className="text-gray-800">Wrong Guess</span>
                   <span className="text-red-600 font-bold">-5 pts</span>
                 </div>
                 <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg border border-yellow-300">
-                  <span className="text-[#083c09]">Hint 1</span>
+                  <span className="text-gray-800">Hint 1</span>
                   <span className="text-yellow-700 font-bold">-5 pts</span>
                 </div>
                 <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg border border-yellow-300">
-                  <span className="text-[#083c09]">Hint 2</span>
+                  <span className="text-gray-800">Hint 2</span>
                   <span className="text-yellow-700 font-bold">-10 pts</span>
                 </div>
                 <div className="flex items-center justify-between p-3 bg-yellow-50 rounded-lg border border-yellow-300">
-                  <span className="text-[#083c09]">Hint 3</span>
+                  <span className="text-gray-800">Hint 3</span>
                   <span className="text-yellow-700 font-bold">-15 pts</span>
                 </div>
               </div>
@@ -267,26 +295,26 @@ export default function HowToPlay() {
           </div>
 
           {/* Bonuses */}
-          <div className="mt-6 bg-gradient-to-br from-[#57bc45]/10 to-[#57bc45]/20 rounded-2xl border-2 border-[#57bc45] p-6 shadow-md">
-            <h3 className="text-xl font-semibold text-[#083c09] mb-4 flex items-center gap-2">
+          <div className="mt-6 bg-gradient-to-br from-green-50 to-green-100 rounded-2xl border-2 border-green-800 p-6 shadow-md">
+            <h3 className="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
               <span className="text-2xl">✨</span>
               Bonus Points
             </h3>
             <div className="grid md:grid-cols-3 gap-4">
-              <div className="text-center p-4 bg-white rounded-lg border border-[#57bc45]/30">
+              <div className="text-center p-4 bg-white rounded-lg border border-green-700">
                 <div className="text-2xl mb-2">⚡</div>
-                <div className="text-[#57bc45] font-bold mb-1">Speed Bonus</div>
-                <div className="text-[#083c09]/70 text-sm">+10 pts for solving under 30 seconds</div>
+                <div className="text-green-800 font-bold mb-1">Speed Bonus</div>
+                <div className="text-gray-800/70 text-sm">+10 pts for solving under 30 seconds</div>
               </div>
-              <div className="text-center p-4 bg-white rounded-lg border border-[#57bc45]/30">
+              <div className="text-center p-4 bg-white rounded-lg border border-green-700">
                 <div className="text-2xl mb-2">🎯</div>
-                <div className="text-[#57bc45] font-bold mb-1">First Try</div>
-                <div className="text-[#083c09]/70 text-sm">+10 pts for correct first guess</div>
+                <div className="text-green-800 font-bold mb-1">First Try</div>
+                <div className="text-gray-800/70 text-sm">+10 pts for correct first guess</div>
               </div>
-              <div className="text-center p-4 bg-white rounded-lg border border-[#57bc45]/30">
+              <div className="text-center p-4 bg-white rounded-lg border border-green-700">
                 <div className="text-2xl mb-2">🔥</div>
-                <div className="text-[#57bc45] font-bold mb-1">Streak Bonus</div>
-                <div className="text-[#083c09]/70 text-sm">+5 pts per day (subscribers only)</div>
+                <div className="text-green-800 font-bold mb-1">Streak Bonus</div>
+                <div className="text-gray-800/70 text-sm">+5 pts per day (subscribers only)</div>
               </div>
             </div>
           </div>
@@ -299,45 +327,45 @@ export default function HowToPlay() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <h2 className="text-2xl font-bold text-[#57bc45] mb-8 flex items-center gap-3">
+          <h2 className="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
             <span className="text-3xl">💡</span>
             Pro Tips & Strategies
           </h2>
           
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-4">
-              <div className="bg-white rounded-xl border-2 border-[#57bc45]/30 p-4 shadow-sm">
-                <h4 className="font-semibold text-[#083c09] mb-2 flex items-center gap-2">
+              <div className="bg-white rounded-xl border-2 border-green-700 p-4 shadow-sm">
+                <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
                   <span className="text-xl">🎯</span>
                   Start Smart
                 </h4>
-                <p className="text-[#083c09]/70 text-sm">Look at the category and visible punctuation first. "The" and "A" are common words that can help narrow down possibilities.</p>
+                <p className="text-gray-800/70 text-sm">Look at the category and visible punctuation first. "The" and "A" are common words that can help narrow down possibilities.</p>
               </div>
               
-              <div className="bg-white rounded-xl border-2 border-[#57bc45]/30 p-4 shadow-sm">
-                <h4 className="font-semibold text-[#083c09] mb-2 flex items-center gap-2">
+              <div className="bg-white rounded-xl border-2 border-green-700 p-4 shadow-sm">
+                <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
                   <span className="text-xl">⏰</span>
                   Time Management
                 </h4>
-                <p className="text-[#083c09]/70 text-sm">Don't rush your first guess. Take time to think, but remember speed bonuses reward quick solves!</p>
+                <p className="text-gray-800/70 text-sm">Don't rush your first guess. Take time to think, but remember speed bonuses reward quick solves!</p>
               </div>
             </div>
             
             <div className="space-y-4">
-              <div className="bg-white rounded-xl border-2 border-[#57bc45]/30 p-4 shadow-sm">
-                <h4 className="font-semibold text-[#083c09] mb-2 flex items-center gap-2">
+              <div className="bg-white rounded-xl border-2 border-green-700 p-4 shadow-sm">
+                <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
                   <span className="text-xl">💎</span>
                   Hint Strategy
                 </h4>
-                <p className="text-[#083c09]/70 text-sm">Use hints when you're stuck, but remember they cost points. Sometimes it's better to guess wrong than waste points on hints.</p>
+                <p className="text-gray-800/70 text-sm">Use hints when you're stuck, but remember they cost points. Sometimes it's better to guess wrong than waste points on hints.</p>
               </div>
               
-              <div className="bg-white rounded-xl border-2 border-[#57bc45]/30 p-4 shadow-sm">
-                <h4 className="font-semibold text-[#083c09] mb-2 flex items-center gap-2">
+              <div className="bg-white rounded-xl border-2 border-green-700 p-4 shadow-sm">
+                <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
                   <span className="text-xl">📚</span>
                   Learn Patterns
                 </h4>
-                <p className="text-[#083c09]/70 text-sm">Pay attention to common movie title patterns, especially in specific decades or genres mentioned in the category.</p>
+                <p className="text-gray-800/70 text-sm">Pay attention to common movie title patterns, especially in specific decades or genres mentioned in the category.</p>
               </div>
             </div>
           </div>
@@ -350,33 +378,33 @@ export default function HowToPlay() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          <h2 className="text-2xl font-bold text-[#57bc45] mb-8 flex items-center gap-3">
+          <h2 className="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
             <span className="text-3xl">⭐</span>
             Why Subscribe?
           </h2>
           
-          <div className="bg-white rounded-3xl border-2 border-[#57bc45]/30 p-8 shadow-lg">
+          <div className="bg-white rounded-3xl border-2 border-green-700 p-8 shadow-lg">
             <div className="grid md:grid-cols-2 gap-8">
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">🚫</span>
                   <div>
-                    <h3 className="font-semibold text-[#083c09]">Ad-Free Experience</h3>
-                    <p className="text-[#083c09]/70 text-sm">Play without interruptions and focus on the puzzle.</p>
+                    <h3 className="font-semibold text-gray-800">Ad-Free Experience</h3>
+                    <p className="text-gray-800/70 text-sm">Play without interruptions and focus on the puzzle.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">📚</span>
                   <div>
-                    <h3 className="font-semibold text-[#083c09]">Full Archive Access</h3>
-                    <p className="text-[#083c09]/70 text-sm">Play any past puzzle for practice and fun.</p>
+                    <h3 className="font-semibold text-gray-800">Full Archive Access</h3>
+                    <p className="text-gray-800/70 text-sm">Play any past puzzle for practice and fun.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">🎁</span>
                   <div>
-                    <h3 className="font-semibold text-[#083c09]">Monthly Bonus Puzzles</h3>
-                    <p className="text-[#083c09]/70 text-sm">5 new archive puzzles added every month.</p>
+                    <h3 className="font-semibold text-gray-800">Monthly Bonus Puzzles</h3>
+                    <p className="text-gray-800/70 text-sm">5 new archive puzzles added every month.</p>
                   </div>
                 </div>
               </div>
@@ -384,22 +412,22 @@ export default function HowToPlay() {
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">💰</span>
                   <div>
-                    <h3 className="font-semibold text-[#083c09]">Bonus Starting Points</h3>
-                    <p className="text-[#083c09]/70 text-sm">Start with 125 points instead of 100.</p>
+                    <h3 className="font-semibold text-gray-800">Bonus Starting Points</h3>
+                    <p className="text-gray-800/70 text-sm">Start with 125 points instead of 100.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">🔥</span>
                   <div>
-                    <h3 className="font-semibold text-[#083c09]">Streak Bonuses</h3>
-                    <p className="text-[#083c09]/70 text-sm">Earn +5 points per day for maintaining streaks.</p>
+                    <h3 className="font-semibold text-gray-800">Streak Bonuses</h3>
+                    <p className="text-gray-800/70 text-sm">Earn +5 points per day for maintaining streaks.</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">🏆</span>
                   <div>
-                    <h3 className="font-semibold text-[#083c09]">Premium Leaderboards</h3>
-                    <p className="text-[#083c09]/70 text-sm">Compete in subscriber-only rankings.</p>
+                    <h3 className="font-semibold text-gray-800">Premium Leaderboards</h3>
+                    <p className="text-gray-800/70 text-sm">Compete in subscriber-only rankings.</p>
                   </div>
                 </div>
               </div>
@@ -408,7 +436,7 @@ export default function HowToPlay() {
             <div className="mt-8 text-center">
               <Link
                 href="/subscription"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] text-white font-bold rounded-2xl shadow-lg shadow-[#57bc45]/30 hover:shadow-[#57bc45]/50 transition-all duration-300 ring-1 ring-[#57bc45]/50"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-green-700 via-green-800 to-green-700 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-bold rounded-2xl shadow-lg shadow-green-800/30 hover:shadow-green-800/50 transition-all duration-300 ring-1 ring-green-700/50"
               >
                 <span className="text-xl">✨</span>
                 Upgrade to Cast Party Plus
@@ -424,22 +452,22 @@ export default function HowToPlay() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
         >
-          <div className="bg-white rounded-3xl border-2 border-[#57bc45]/30 p-8 shadow-lg">
-            <h2 className="text-3xl font-bold text-[#57bc45] mb-4">✨ Ready to Play?</h2>
-            <p className="text-[#083c09]/70 mb-6 max-w-2xl mx-auto">
+          <div className="bg-white rounded-3xl border-2 border-green-700 p-8 shadow-lg">
+            <h2 className="text-3xl font-bold text-green-800 mb-4">✨ Ready to Play?</h2>
+            <p className="text-gray-800/70 mb-6 max-w-2xl mx-auto">
               Now that you know how to play, it's time to test your movie knowledge! Start with today's puzzle and see how you stack up against other players.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] text-white font-bold rounded-2xl shadow-lg shadow-[#57bc45]/30 hover:shadow-[#57bc45]/50 transition-all duration-300 ring-1 ring-[#57bc45]/50"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-green-700 via-green-800 to-green-700 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-bold rounded-2xl shadow-lg shadow-green-800/30 hover:shadow-green-800/50 transition-all duration-300 ring-1 ring-green-700/50"
               >
                 <span className="text-xl">🎬</span>
                 Play Today's Puzzle
               </Link>
               <Link
                 href="/auth/register"
-                className="inline-flex items-center gap-2 px-8 py-4 border-2 border-[#57bc45]/40 bg-white hover:bg-[#57bc45]/10 text-[#083c09] font-semibold rounded-2xl transition-all duration-300"
+                className="inline-flex items-center gap-2 px-8 py-4 border-2 border-green-700 bg-white hover:bg-green-50 text-gray-800 font-semibold rounded-2xl transition-all duration-300"
               >
                 <span className="text-xl">👤</span>
                 Create Account

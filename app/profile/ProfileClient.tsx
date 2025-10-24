@@ -59,25 +59,53 @@ export default function ProfileClient({ user, profile }: ProfileClientProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#f5f3f0] via-[#fefefe] to-[#f9f7f4] text-[#083c09]">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 text-gray-800 relative overflow-hidden">
+      {/* Decorative Stars Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-20 left-32 text-yellow-300/40">
+          <svg width="60" height="60" viewBox="0 0 60 60" fill="currentColor">
+            <path d="M30 0 L32 28 L60 30 L32 32 L30 60 L28 32 L0 30 L28 28 Z" />
+          </svg>
+        </div>
+        <div className="absolute top-32 right-48 text-yellow-300/30">
+          <svg width="30" height="30" viewBox="0 0 30 30" fill="currentColor">
+            <path d="M15 0 L16 14 L30 15 L16 16 L15 30 L14 16 L0 15 L14 14 Z" />
+          </svg>
+        </div>
+        <div className="absolute bottom-40 right-40 text-yellow-300/40">
+          <svg width="55" height="55" viewBox="0 0 55 55" fill="currentColor">
+            <path d="M27.5 0 L29 26 L55 27.5 L29 29 L27.5 55 L26 29 L0 27.5 L26 26 Z" />
+          </svg>
+        </div>
+        <div className="absolute top-60 left-16 text-yellow-300/25">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="currentColor">
+            <path d="M20 0 L21 19 L40 20 L21 21 L20 40 L19 21 L0 20 L19 19 Z" />
+          </svg>
+        </div>
+        <div className="absolute bottom-20 left-48 text-yellow-300/35">
+          <svg width="35" height="35" viewBox="0 0 35 35" fill="currentColor">
+            <path d="M17.5 0 L18 17 L35 17.5 L18 18 L17.5 35 L17 18 L0 17.5 L17 17 Z" />
+          </svg>
+        </div>
+      </div>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent mb-10">
+        <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-10">
           Profile Settings
         </h1>
 
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Profile Stats */}
           <div className="space-y-6">
-            <div className="relative overflow-hidden bg-white border-2 border-[#57bc45]/30 rounded-3xl p-8 backdrop-blur-sm shadow-lg shadow-gray-200/40">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#57bc45]/10 rounded-full blur-3xl" />
+            <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-3xl p-8 backdrop-blur-sm shadow-lg shadow-green-800/20">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-green-100 rounded-full blur-3xl" />
               
               <div className="relative">
-                <h2 className="text-xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent mb-6">
+                <h2 className="text-xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-6">
                   📊 Your Stats
                 </h2>
                 <div className="space-y-4">
-                  <div className="flex justify-between items-center p-4 rounded-2xl bg-gradient-to-r from-[#57bc45]/10 to-[#57bc45]/20 border-2 border-[#57bc45] shadow-md shadow-[#57bc45]/20">
-                    <span className="text-sm font-medium text-[#083c09]">Points Balance</span>
+                  <div className="flex justify-between items-center p-4 rounded-2xl bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-700 shadow-md shadow-green-800/20">
+                    <span className="text-sm font-medium text-gray-800">Points Balance</span>
                     <span className="text-2xl font-bold bg-gradient-to-r from-yellow-600 via-yellow-500 to-yellow-600 bg-clip-text text-transparent">
                       {profile?.points_balance || 0}
                     </span>
@@ -88,23 +116,23 @@ export default function ProfileClient({ user, profile }: ProfileClientProps) {
                       🔥 {profile?.current_streak || 0} days
                     </span>
                   </div>
-                  <div className="flex justify-between items-center p-4 rounded-2xl bg-[#57bc45]/10 border-2 border-[#57bc45]/30">
-                    <span className="text-sm font-medium text-[#083c09]">Longest Streak</span>
-                    <span className="text-lg font-semibold text-[#083c09]">{profile?.longest_streak || 0} days</span>
+                  <div className="flex justify-between items-center p-4 rounded-2xl bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-700 shadow-md shadow-green-800/20">
+                    <span className="text-sm font-medium text-gray-800">Longest Streak</span>
+                    <span className="text-lg font-semibold text-gray-800">{profile?.longest_streak || 0} days</span>
                   </div>
-                  <div className="flex justify-between items-center p-4 rounded-2xl bg-[#57bc45]/10 border-2 border-[#57bc45]/30">
-                    <span className="text-sm font-medium text-[#083c09]">Monthly Score</span>
-                    <span className="text-lg font-semibold text-[#083c09]">{profile?.monthly_score || 0}</span>
+                  <div className="flex justify-between items-center p-4 rounded-2xl bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-700 shadow-md shadow-green-800/20">
+                    <span className="text-sm font-medium text-gray-800">Monthly Score</span>
+                    <span className="text-lg font-semibold text-gray-800">{profile?.monthly_score || 0}</span>
                   </div>
-                  <div className="flex justify-between items-center p-4 rounded-2xl bg-[#57bc45]/10 border-2 border-[#57bc45]/30">
-                    <span className="text-sm font-medium text-[#083c09]">Lifetime Score</span>
-                    <span className="text-lg font-semibold text-[#083c09]">{profile?.lifetime_score || 0}</span>
+                  <div className="flex justify-between items-center p-4 rounded-2xl bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-700 shadow-md shadow-green-800/20">
+                    <span className="text-sm font-medium text-gray-800">Lifetime Score</span>
+                    <span className="text-lg font-semibold text-gray-800">{profile?.lifetime_score || 0}</span>
                   </div>
-                  <div className="flex justify-between items-center p-4 rounded-2xl bg-[#57bc45]/10 border-2 border-[#57bc45]/30">
-                    <span className="text-sm font-medium text-[#083c09]">Subscription</span>
+                  <div className="flex justify-between items-center p-4 rounded-2xl bg-gradient-to-r from-green-50 to-green-100 border-2 border-green-700 shadow-md shadow-green-800/20">
+                    <span className="text-sm font-medium text-gray-800">Subscription</span>
                     <span className={`text-xs font-bold uppercase px-4 py-2 rounded-xl ${
                       profile?.subscription_tier === 'plus'
-                        ? 'bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] text-white shadow-lg shadow-[#57bc45]/30 ring-1 ring-[#57bc45]/50'
+                        ? 'bg-gradient-to-r from-green-700 via-green-800 to-green-700 text-white shadow-lg shadow-green-800/30 ring-1 ring-green-700/50'
                         : 'bg-gray-200 text-gray-600'
                     }`}>
                       {profile?.subscription_tier === 'plus' ? '⭐ Plus' : 'Free'}
@@ -117,11 +145,11 @@ export default function ProfileClient({ user, profile }: ProfileClientProps) {
 
           {/* Profile Information */}
           <div className="space-y-6">
-            <div className="relative overflow-hidden bg-white border-2 border-[#57bc45]/30 rounded-3xl p-8 backdrop-blur-sm shadow-lg shadow-gray-200/40">
-              <div className="absolute top-0 left-0 w-32 h-32 bg-[#57bc45]/10 rounded-full blur-3xl" />
+            <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-3xl p-8 backdrop-blur-sm shadow-lg shadow-green-800/20">
+              <div className="absolute top-0 left-0 w-32 h-32 bg-green-100 rounded-full blur-3xl" />
               
               <div className="relative">
-                <h2 className="text-xl font-bold bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] bg-clip-text text-transparent mb-6">
+                <h2 className="text-xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-6">
                   👤 Account Information
                 </h2>
 
@@ -129,7 +157,7 @@ export default function ProfileClient({ user, profile }: ProfileClientProps) {
                   <div
                     className={`mb-4 px-4 py-3 rounded-xl text-sm font-medium border-2 ${
                       message.type === 'success'
-                        ? 'bg-[#57bc45]/20 border-[#57bc45] text-[#083c09] shadow-md shadow-[#57bc45]/20'
+                        ? 'bg-green-50 border-green-700 text-gray-800 shadow-md shadow-green-800/20'
                         : 'bg-rose-500/10 border-rose-500/40 text-rose-600'
                     }`}
                   >
@@ -139,7 +167,7 @@ export default function ProfileClient({ user, profile }: ProfileClientProps) {
 
                 <form onSubmit={handleUpdateProfile} className="space-y-5">
                   <div>
-                    <label htmlFor="email" className="block text-sm font-semibold text-[#083c09] mb-2">
+                    <label htmlFor="email" className="block text-sm font-semibold text-gray-800 mb-2">
                       Email Address
                     </label>
                     <input
@@ -152,7 +180,7 @@ export default function ProfileClient({ user, profile }: ProfileClientProps) {
                   </div>
 
                   <div>
-                    <label htmlFor="name" className="block text-sm font-semibold text-[#083c09] mb-2">
+                    <label htmlFor="name" className="block text-sm font-semibold text-gray-800 mb-2">
                       Display Name
                     </label>
                     <input
@@ -160,7 +188,7 @@ export default function ProfileClient({ user, profile }: ProfileClientProps) {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full px-4 py-3.5 bg-white border-2 border-[#57bc45]/40 rounded-xl text-[#083c09] placeholder-gray-400 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-[#57bc45] focus:ring-[#57bc45]/20"
+                      className="w-full px-4 py-3.5 bg-white border-2 border-green-700 rounded-xl text-gray-800 placeholder-gray-400 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-green-800 focus:ring-green-800/20"
                       placeholder="Your name"
                     />
                   </div>
@@ -168,7 +196,7 @@ export default function ProfileClient({ user, profile }: ProfileClientProps) {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-gradient-to-r from-[#57bc45] via-[#6fd854] to-[#57bc45] hover:from-[#6fd854] hover:via-[#57bc45] hover:to-[#6fd854] text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-[#57bc45]/30 hover:shadow-[#57bc45]/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-500 ring-1 ring-[#57bc45]/50"
+                    className="w-full bg-gradient-to-r from-green-700 via-green-800 to-green-700 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-green-800/30 hover:shadow-green-800/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-500 ring-1 ring-green-700/50"
                   >
                     {loading ? 'Saving...' : '✨ Update Profile'}
                   </button>

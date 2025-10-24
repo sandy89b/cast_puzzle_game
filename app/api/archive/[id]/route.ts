@@ -8,44 +8,43 @@ export async function GET(
   try {
     const { id } = await params
     const supabase = await createServerSupabaseClient()
+
+    // Get user profile
     const { data: { user } } = await supabase.auth.getUser()
     
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    let subscriptionTier = 'free'
+    if (user) {
+      const { data: profile } = await (supabase as any)
+        .from('player_profiles')
+        .select('subscription_tier')
+        .eq('user_id', user.id)
+        .single()
+      
+      subscriptionTier = profile?.subscription_tier || 'free'
     }
-
-    // Get user's subscription tier
-    const { data: profile } = await supabase
-      .from('player_profiles')
-      .select('subscription_tier')
-      .eq('user_id', user.id)
-      .single()
-    
-    const subscriptionTier = (profile as any)?.subscription_tier || 'free'
 
     // Get the puzzle
     const { data: puzzle, error } = await supabase
       .from('puzzles')
-      .select(`
-        *,
-        hints:puzzle_hints(*)
-      `)
+      .select('*, hints:puzzle_hints(*), scoring_profile:scoring_profiles(*)')
       .eq('id', id)
-      .eq('status', 'archived')
       .single()
 
-    if (error || !puzzle) {
-      return NextResponse.json({ error: 'Puzzle not found' }, { status: 404 })
+    if (error) {
+      return NextResponse.json({ error: error.message }, { status: 404 })
     }
 
     // Check access permissions
-    if ((puzzle as any).archive_type !== 'daily' && subscriptionTier !== 'plus') {
-      return NextResponse.json({ error: 'Access denied' }, { status: 403 })
+    const puzzleAccessTier = (puzzle as any).archive_access_tier || 'free'
+    if (puzzleAccessTier === 'plus' && subscriptionTier !== 'plus') {
+      return NextResponse.json(
+        { error: 'This puzzle requires a Plus subscription' },
+        { status: 403 }
+      )
     }
 
     return NextResponse.json({ puzzle })
   } catch (error) {
-    console.error('Archive puzzle API error:', error)
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to fetch puzzle' }, { status: 500 })
   }
 }

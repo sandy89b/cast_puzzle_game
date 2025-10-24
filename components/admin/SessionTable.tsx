@@ -29,38 +29,38 @@ export default function SessionTable({ sessions }: { sessions: Session[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-2xl border-2 border-[#57bc45]/30 overflow-hidden shadow-lg">
+      <div className="bg-white rounded-3xl border border-green-700 overflow-hidden shadow-lg shadow-green-800/20">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-[#57bc45]/20 border-b-2 border-[#57bc45]">
+            <thead className="bg-gradient-to-r from-green-100 to-green-200 border-b border-green-700">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
+                <th className="px-8 py-5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Session ID
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
+                <th className="px-8 py-5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Puzzle
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
+                <th className="px-8 py-5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
+                <th className="px-8 py-5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Score
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
+                <th className="px-8 py-5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Time
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
+                <th className="px-8 py-5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Guesses
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[#083c09] uppercase tracking-wider">
+                <th className="px-8 py-5 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                   Started At
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#57bc45]/20">
+            <tbody className="divide-y divide-green-200">
               {paginatedSessions.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-12 text-center text-[#083c09]/60">
+                  <td colSpan={7} className="px-8 py-16 text-center text-gray-500">
                     <div className="flex flex-col items-center gap-3">
                       <span className="text-4xl">🎮</span>
                       <p>No game sessions found</p>
@@ -73,35 +73,35 @@ export default function SessionTable({ sessions }: { sessions: Session[] }) {
                   const guessCount = Array.isArray(guesses) ? guesses.length : 0
                   
                   return (
-                    <tr key={session.id} className="hover:bg-[#57bc45]/10 transition-colors">
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09] font-mono">
+                    <tr key={session.id} className="hover:bg-gradient-to-r hover:from-green-100 hover:to-green-150 transition-all duration-200 group">
+                      <td className="px-8 py-5 whitespace-nowrap text-sm text-gray-700 font-mono group-hover:text-gray-800 transition-colors">
                         {session.ulid.slice(0, 12)}...
                       </td>
-                      <td className="px-6 py-4 text-sm text-[#083c09]">
+                      <td className="px-8 py-5 text-sm text-gray-700 group-hover:text-gray-800 transition-colors">
                         <div className="font-medium">{session.puzzles?.title || 'Unknown'}</div>
-                        <div className="text-xs text-[#083c09]/60">{session.puzzles?.solution}</div>
+                        <div className="text-xs text-gray-500 group-hover:text-gray-600 transition-colors">{session.puzzles?.solution}</div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
+                      <td className="px-8 py-5 whitespace-nowrap">
                         <span className={`px-3 py-1 text-xs rounded-full font-medium border ${
                           session.status === 'completed'
-                            ? 'bg-green-100 text-green-700 border-green-300'
+                            ? 'bg-gradient-to-r from-green-200 to-green-300 text-green-800 border-green-400'
                             : session.status === 'active'
-                            ? 'bg-blue-100 text-blue-700 border-blue-300'
-                            : 'bg-gray-100 text-gray-700 border-gray-300'
+                            ? 'bg-gradient-to-r from-blue-200 to-blue-300 text-blue-800 border-blue-400'
+                            : 'bg-gradient-to-r from-gray-200 to-gray-300 text-gray-800 border-gray-400'
                         }`}>
                           {session.status}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
+                      <td className="px-8 py-5 whitespace-nowrap text-sm text-gray-700 group-hover:text-gray-800 transition-colors">
                         <span className="font-bold">{session.final_score || 'N/A'}</span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
+                      <td className="px-8 py-5 whitespace-nowrap text-sm text-gray-700 group-hover:text-gray-800 transition-colors">
                         {session.elapsed_seconds ? `${session.elapsed_seconds}s` : 'N/A'}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]">
+                      <td className="px-8 py-5 whitespace-nowrap text-sm text-gray-700 group-hover:text-gray-800 transition-colors">
                         {guessCount} guess{guessCount !== 1 ? 'es' : ''}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-[#083c09]/60">
+                      <td className="px-8 py-5 whitespace-nowrap text-sm text-gray-500 group-hover:text-gray-600 transition-colors">
                         {new Date(session.started_at).toLocaleString()}
                       </td>
                     </tr>

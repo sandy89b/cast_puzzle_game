@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
     // Get user's subscription tier
     let subscriptionTier = 'free'
     if (user) {
-      const { data: profile } = await supabase
+      const { data: profile } = await (supabase as any)
         .from('player_profiles')
         .select('subscription_tier')
         .eq('user_id', user.id)
