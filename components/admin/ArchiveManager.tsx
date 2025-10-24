@@ -45,13 +45,13 @@ export default function ArchiveManager() {
       .order('puzzle_number', { ascending: false })
       .limit(1)
     
-    let nextNumber = (maxPuzzle?.[0]?.puzzle_number || 0) + 1
+    let nextNumber = ((maxPuzzle?.[0] as any)?.puzzle_number || 0) + 1
     
     // Assign numbers to puzzles without numbers
     for (const puzzle of puzzles.filter(p => !p.puzzle_number)) {
       await supabase
         .from('puzzles')
-        .update({ puzzle_number: nextNumber })
+        .update({ puzzle_number: nextNumber } as never)
         .eq('id', puzzle.id)
       
       nextNumber++
@@ -73,13 +73,13 @@ export default function ArchiveManager() {
     for (const puzzle of bonusPuzzles) {
       await supabase
         .from('puzzles')
-        .insert({
+        .insert([{
           ...puzzle,
           archive_type: 'bonus',
           is_scored: false,
           status: 'archived',
           released_at: new Date().toISOString(),
-        })
+        } as never])
     }
     
     loadPuzzles()

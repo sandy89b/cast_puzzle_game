@@ -46,7 +46,7 @@ export async function PATCH(
     // First, try to update with all fields
     let { data, error } = await supabase
       .from('puzzles')
-      .update(updateData as any)
+      .update(updateData as never)
       .eq('id', id)
       .select()
       .single()
@@ -58,7 +58,7 @@ export async function PATCH(
       
       const retryResult = await supabase
         .from('puzzles')
-        .update(updateDataWithoutTier)
+        .update(updateDataWithoutTier as never)
         .eq('id', id)
         .select()
         .single()

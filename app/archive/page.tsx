@@ -57,7 +57,7 @@ export default function ArchivePage() {
           .eq('status', 'archived')
           .order('puzzle_number', { ascending: true })
 
-        if (profileData?.subscription_tier === 'free') {
+        if ((profileData as any)?.subscription_tier === 'free') {
           // Free users can only see daily puzzles
           query = query.eq('archive_type', 'daily')
         }

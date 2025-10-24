@@ -21,7 +21,7 @@ export async function GET(
       .eq('user_id', user.id)
       .single()
     
-    const subscriptionTier = profile?.subscription_tier || 'free'
+    const subscriptionTier = (profile as any)?.subscription_tier || 'free'
 
     // Get the puzzle
     const { data: puzzle, error } = await supabase
@@ -39,7 +39,7 @@ export async function GET(
     }
 
     // Check access permissions
-    if (puzzle.archive_type !== 'daily' && subscriptionTier !== 'plus') {
+    if ((puzzle as any).archive_type !== 'daily' && subscriptionTier !== 'plus') {
       return NextResponse.json({ error: 'Access denied' }, { status: 403 })
     }
 

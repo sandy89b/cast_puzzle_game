@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
         .eq('user_id', user.id)
         .single()
       
-      subscriptionTier = profile?.subscription_tier || 'free'
+      subscriptionTier = (profile as any)?.subscription_tier || 'free'
     }
 
     // Build query based on subscription tier

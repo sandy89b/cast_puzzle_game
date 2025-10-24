@@ -50,7 +50,7 @@ export default function ArchivePuzzlePage() {
           *,
           hints:puzzle_hints(*)
         `)
-        .eq('id', params.id)
+        .eq('id', (params.id as string))
         .eq('status', 'archived')
         .single()
 
@@ -66,7 +66,7 @@ export default function ArchivePuzzlePage() {
         .eq('user_id', user.id)
         .single()
 
-      if (puzzleData.archive_type !== 'daily' && profile?.subscription_tier !== 'plus') {
+      if ((puzzleData as any).archive_type !== 'daily' && (profile as any)?.subscription_tier !== 'plus') {
         router.push('/archive')
         return
       }
