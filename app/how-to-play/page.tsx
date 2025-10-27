@@ -76,35 +76,35 @@ export default function HowToPlay() {
           </svg>
         </div>
       </div>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Header */}
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-12"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
             🎬 How to Play Cast Party
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base lg:text-lg text-gray-600 max-w-2xl mx-auto px-4">
             Master the art of movie title guessing with our daily puzzle game. Learn the rules, strategies, and tips to maximize your score!
           </p>
         </motion.div>
 
         {/* Game Overview */}
         <motion.section
-          className="mb-12"
+          className="mb-8 sm:mb-12"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <div className="bg-white rounded-3xl border-2 border-green-700 p-8 backdrop-blur-sm shadow-lg shadow-green-800/20">
-            <h2 className="text-2xl font-bold text-green-800 mb-6 flex items-center gap-3">
-              <span className="text-3xl">🎬</span>
+          <div className="bg-white rounded-2xl sm:rounded-3xl border-2 border-green-700 p-4 sm:p-6 lg:p-8 backdrop-blur-sm shadow-lg shadow-green-800/20">
+            <h2 className="text-xl sm:text-2xl font-bold text-green-800 mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
+              <span className="text-2xl sm:text-3xl">🎬</span>
               Game Overview
             </h2>
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
               <div className="space-y-4">
                  <div className="flex items-start gap-3">
                   <span className="text-2xl">🎯</span>
@@ -143,17 +143,17 @@ export default function HowToPlay() {
 
         {/* Step by Step Guide */}
         <motion.section
-          className="mb-12"
+          className="mb-8 sm:mb-12"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <h2 className="text-2xl font-bold text-green-800 mb-8 flex items-center gap-3">
-            <span className="text-3xl">📋</span>
+          <h2 className="text-xl sm:text-2xl font-bold text-green-800 mb-6 sm:mb-8 flex items-center gap-2 sm:gap-3">
+            <span className="text-2xl sm:text-3xl">📋</span>
             Step-by-Step Guide
           </h2>
           
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {/* Step 1 */}
             <div className="bg-white rounded-2xl border-2 border-green-700 p-6 shadow-md">
               <div className="flex items-start gap-4">

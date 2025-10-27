@@ -141,26 +141,26 @@ export default function SubscriptionPage() {
           </svg>
         </div>
       </div>
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="text-center mb-8 sm:mb-12">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
              Cast Party Plus
           </h1>
-          <p className="text-gray-600 text-lg">
+          <p className="text-gray-600 text-sm sm:text-base lg:text-lg px-4">
             Unlock premium features and maximize your puzzle-solving experience
           </p>
         </div>
 
-        <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-3xl p-8 sm:p-10 backdrop-blur-sm shadow-2xl shadow-green-800/20">
+        <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-10 backdrop-blur-sm shadow-2xl shadow-green-800/20">
           <div className="absolute top-0 right-0 w-48 h-48 bg-green-50 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-40 h-40 bg-yellow-100/50 rounded-full blur-3xl" />
           
           <div className="relative">
             {/* Current Plan Status */}
-            <div className="text-center mb-10">
-              <div className="inline-flex items-center gap-3 mb-4">
-                <span className="text-5xl animate-pulse">⭐</span>
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-green-700 via-green-800 to-green-700 bg-clip-text text-transparent">
+            <div className="text-center mb-6 sm:mb-10">
+              <div className="inline-flex items-center gap-2 sm:gap-3 mb-4">
+                <span className="text-4xl sm:text-5xl animate-pulse">⭐</span>
+                <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-green-700 via-green-800 to-green-700 bg-clip-text text-transparent">
                   Current Plan
                 </h2>
               </div>
@@ -206,10 +206,10 @@ export default function SubscriptionPage() {
                 <div className="space-y-8">
                   {/* Tab Navigation */}
                   <div className="flex justify-center">
-                    <div className="inline-flex rounded-2xl bg-green-50 border-2 border-green-700 p-1">
+                    <div className="inline-flex rounded-xl sm:rounded-2xl bg-green-50 border-2 border-green-700 p-1 w-full sm:w-auto">
                       <button
                         onClick={() => setActiveTab('monthly')}
-                        className={`px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 ${
+                        className={`flex-1 sm:flex-initial px-4 sm:px-6 py-2 sm:py-3 rounded-lg sm:rounded-xl text-sm font-semibold transition-all duration-300 ${
                           activeTab === 'monthly'
                             ? 'bg-gradient-to-r from-green-700 via-green-800 to-green-700 text-white shadow-lg shadow-green-800/30'
                             : 'text-gray-800 hover:text-green-800'
@@ -219,7 +219,7 @@ export default function SubscriptionPage() {
                       </button>
                       <button
                         onClick={() => setActiveTab('annual')}
-                        className={`px-6 py-3 rounded-xl text-sm font-semibold transition-all duration-300 ${
+                        className={`flex-1 sm:flex-initial px-4 sm:px-6 py-2 sm:py-3 rounded-lg sm:rounded-xl text-sm font-semibold transition-all duration-300 ${
                           activeTab === 'annual'
                             ? 'bg-gradient-to-r from-green-700 via-green-800 to-green-700 text-white shadow-lg shadow-green-800/30'
                             : 'text-gray-800 hover:text-green-800'

@@ -131,7 +131,7 @@ export function evaluateGuess(guess: string, solution: string): BoardSlot[] {
         letterCountsPerWord[solutionWordIdx][guessChar] -= 1
       }
     } else {
-      result.push({ type: 'letter', char: guessChar, state: 'present', solution: solutionChar, guessWordIdx, solutionWordIdx })
+      result.push({ type: 'letter', char: guessChar, state: 'present', solution: solutionChar })
     }
   })
 

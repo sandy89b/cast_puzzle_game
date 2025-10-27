@@ -65,46 +65,49 @@ export default function Pagination({
   }
 
   return (
-    <div className="border-t border-green-300 bg-gradient-to-r from-green-50 to-white px-6 py-4">
-      <div className="flex items-center justify-center gap-4">
-        {/* Items per page dropdown - left side */}
-        <div className="flex items-center gap-3 mr-auto">
-          <span className="text-sm text-gray-600 font-medium">Show:</span>
-          <select
-            value={itemsPerPage === totalItems ? 'all' : itemsPerPage}
-            onChange={(e) => {
-              const value = e.target.value === 'all' ? totalItems : Number(e.target.value)
-              onItemsPerPageChange(value)
-              onPageChange(1) // Reset to first page when changing items per page
-            }}
-            className="px-3 py-2 text-sm rounded-lg bg-white text-gray-800 border border-green-300 hover:border-green-500 focus:outline-none focus:border-green-700 transition-all duration-200 cursor-pointer"
-          >
-            {itemsPerPageOptions.map((option) => (
-              <option key={option} value={option} className="bg-white text-gray-800">
-                {option}
-              </option>
-            ))}
-          </select>
+    <div className="border-t border-green-300 bg-gradient-to-r from-green-50 to-white px-3 sm:px-6 py-3 sm:py-4">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+        {/* Items per page dropdown and info */}
+        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 w-full sm:w-auto">
+          <div className="flex items-center gap-2">
+            <span className="text-xs sm:text-sm text-gray-600 font-medium">Show:</span>
+            <select
+              value={itemsPerPage === totalItems ? 'all' : itemsPerPage}
+              onChange={(e) => {
+                const value = e.target.value === 'all' ? totalItems : Number(e.target.value)
+                onItemsPerPageChange(value)
+                onPageChange(1) // Reset to first page when changing items per page
+              }}
+              className="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm rounded-lg bg-white text-gray-800 border border-green-300 hover:border-green-500 focus:outline-none focus:border-green-700 transition-all duration-200 cursor-pointer"
+            >
+              {itemsPerPageOptions.map((option) => (
+                <option key={option} value={option} className="bg-white text-gray-800">
+                  {option}
+                </option>
+              ))}
+            </select>
+          </div>
           
           {/* Page info */}
-          <div className="text-sm text-gray-600">
+          <div className="text-xs sm:text-sm text-gray-600 text-center sm:text-left">
             Showing <span className="text-green-800 font-semibold">{startItem}</span> to{' '}
             <span className="text-green-800 font-semibold">{endItem}</span> of{' '}
-            <span className="text-green-800 font-semibold">{totalItems}</span> items
+            <span className="text-green-800 font-semibold">{totalItems}</span>
           </div>
         </div>
 
-        {/* Page navigation - center */}
+        {/* Page navigation */}
         {totalPages > 1 && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 sm:gap-2">
             {/* Previous button */}
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
-              className="px-4 py-2 text-sm text-gray-700 hover:text-green-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer font-medium"
+              className="px-2 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm text-gray-700 hover:text-green-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer font-medium"
               title="Previous page"
             >
-              ← Previous
+              <span className="hidden sm:inline">← Previous</span>
+              <span className="sm:hidden">←</span>
             </button>
 
             {/* Page numbers */}
@@ -114,7 +117,7 @@ export default function Pagination({
                   key={index}
                   onClick={() => typeof page === 'number' && handlePageChange(page)}
                   disabled={page === '...'}
-                  className={`min-w-[40px] h-10 px-3 text-sm rounded-full transition-all duration-200 font-medium ${
+                  className={`min-w-[32px] sm:min-w-[40px] h-8 sm:h-10 px-2 sm:px-3 text-xs sm:text-sm rounded-full transition-all duration-200 font-medium ${
                     page === currentPage
                       ? 'bg-green-700 text-white cursor-pointer'
                       : page === '...'
@@ -131,10 +134,11 @@ export default function Pagination({
             <button
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
-              className="px-4 py-2 text-sm text-gray-700 hover:text-green-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer font-medium"
+              className="px-2 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm text-gray-700 hover:text-green-800 disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer font-medium"
               title="Next page"
             >
-              Next →
+              <span className="hidden sm:inline">Next →</span>
+              <span className="sm:hidden">→</span>
             </button>
           </div>
         )}

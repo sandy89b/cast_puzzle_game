@@ -115,26 +115,26 @@ export default function RankingPage() {
         </div>
       </div>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
+        <div className="text-center mb-8 sm:mb-12">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
             🏆 Top Players
           </h1>
-          <p className="text-gray-600 text-lg">
+          <p className="text-gray-600 text-sm sm:text-base lg:text-lg px-4">
             Monthly leaderboard - compete with the best puzzle solvers
           </p>
         </div>
 
-        <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-3xl p-8 sm:p-10 backdrop-blur-sm shadow-2xl shadow-green-800/20">
+        <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-10 backdrop-blur-sm shadow-2xl shadow-green-800/20">
           <div className="absolute top-0 right-0 w-48 h-48 bg-green-50 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-40 h-40 bg-yellow-100/50 rounded-full blur-3xl" />
           
           <div className="relative">
             {/* Header */}
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-bold bg-gradient-to-r from-green-700 via-green-800 to-green-700 bg-clip-text text-transparent">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-0 mb-6 sm:mb-8">
+              <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-green-700 via-green-800 to-green-700 bg-clip-text text-transparent">
                 Monthly Rankings
               </h2>
-              <div className="text-sm text-gray-800/70 font-bold">
+              <div className="text-xs sm:text-sm text-gray-800/70 font-bold">
                 Top {leaderboard.length} players
               </div>
             </div>
@@ -144,7 +144,7 @@ export default function RankingPage() {
               {leaderboard.map((player, index) => (
                 <motion.div
                   key={player.id}
-                  className={`relative overflow-hidden rounded-2xl p-6 transition-all duration-300 ${
+                  className={`relative overflow-hidden rounded-xl sm:rounded-2xl p-4 sm:p-6 transition-all duration-300 ${
                     player.isCurrentUser
                       ? 'bg-gradient-to-r from-green-50 to-green-100 border-1 border-green-800 shadow-lg shadow-green-800/20'
                       : 'bg-white border-1 border-green-700 hover:border-green-800/50 hover:bg-green-50'
@@ -158,10 +158,10 @@ export default function RankingPage() {
                     <div className="absolute top-0 right-0 w-20 h-20 bg-green-100 rounded-full blur-2xl" />
                   )}
                   
-                  <div className="relative flex items-center justify-between">
-                    <div className="flex items-center gap-4">
+                  <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div className="flex items-center gap-3 sm:gap-4 w-full sm:w-auto">
                       {/* Position */}
-                      <div className={`flex items-center justify-center w-12 h-12 rounded-xl font-bold text-lg ${
+                      <div className={`flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl font-bold text-base sm:text-lg flex-shrink-0 ${
                         index === 0
                           ? 'bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-800 shadow-lg shadow-yellow-500/30'
                           : index === 1
@@ -171,7 +171,7 @@ export default function RankingPage() {
                           : 'bg-green-100 text-gray-800 border-1 border-green-800/40'
                       }`}>
                         {index < 3 ? (
-                          <span className="text-2xl">
+                          <span className="text-xl sm:text-2xl">
                             {index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉'}
                           </span>
                         ) : (
@@ -180,34 +180,34 @@ export default function RankingPage() {
                       </div>
 
                       {/* Player Info */}
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h3 className={`text-lg font-bold ${
+                      <div className="flex-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 mb-1">
+                          <h3 className={`text-base sm:text-lg font-bold truncate ${
                             player.isCurrentUser ? 'text-gray-800' : 'text-gray-800'
                           }`}>
                             {player.name}
                           </h3>
                           {player.subscriptionTier === 'plus' && (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-yellow-400 text-gray-800 rounded-full shadow-lg">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold bg-yellow-400 text-gray-800 rounded-full shadow-lg flex-shrink-0">
                               ⭐ Plus
                             </span>
                           )}
                           {player.isCurrentUser && (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-bold bg-gradient-to-r from-green-700 to-green-800 text-white rounded-full shadow-lg">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-bold bg-gradient-to-r from-green-700 to-green-800 text-white rounded-full shadow-lg flex-shrink-0">
                               You
                             </span>
                           )}
                         </div>
-                        <div className="flex items-center gap-4 text-sm text-gray-800/70">
-                          <span>🔥 {player.streak} day streak</span>
-                          <span>🏆 Best: {player.longestStreak} days</span>
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 text-xs sm:text-sm text-gray-800/70">
+                          <span className="whitespace-nowrap">🔥 {player.streak} day streak</span>
+                          <span className="whitespace-nowrap">🏆 Best: {player.longestStreak} days</span>
                         </div>
                       </div>
                     </div>
 
                     {/* Score */}
-                    <div className="text-right">
-                      <div className={`text-2xl font-bold ${
+                    <div className="text-left sm:text-right w-full sm:w-auto flex items-center justify-between sm:block">
+                      <div className={`text-xl sm:text-2xl font-bold ${
                         player.isCurrentUser ? 'text-green-800' : 'text-green-800'
                       }`}>
                         {player.score.toLocaleString()}
@@ -222,8 +222,8 @@ export default function RankingPage() {
             </div>
 
             {/* Footer */}
-            <div className="mt-8 pt-6 border-t-2 border-green-700">
-              <div className="text-center text-sm text-gray-800/70">
+            <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t-2 border-green-700">
+              <div className="text-center text-xs sm:text-sm text-gray-800/70 px-4">
                 <p className="mb-2">💡 <strong className="text-gray-800">Tip:</strong> Play daily puzzles to climb the leaderboard!</p>
                 <p>Monthly scores reset at the beginning of each month.</p>
               </div>

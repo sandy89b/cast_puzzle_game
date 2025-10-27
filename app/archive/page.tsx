@@ -132,11 +132,11 @@ export default function ArchivePage() {
           </div>
         </div>
         
-        <div className="container mx-auto px-4 py-16 relative z-10">
+        <div className="container mx-auto px-4 py-8 sm:py-16 relative z-10">
           <div className="max-w-2xl mx-auto text-center">
-            <h1 className="text-4xl font-bold text-green-800 mb-6">Archive Access</h1>
-            <div className="bg-white rounded-2xl border-2 border-green-700 p-8 mb-8 shadow-lg shadow-green-800/20">
-              <h2 className="text-2xl font-semibold text-gray-800 mb-4">Upgrade to Cast Party Plus</h2>
+            <h1 className="text-3xl sm:text-4xl font-bold text-green-800 mb-6">Archive Access</h1>
+            <div className="bg-white rounded-2xl border-2 border-green-700 p-4 sm:p-8 mb-8 shadow-lg shadow-green-800/20">
+              <h2 className="text-xl sm:text-2xl font-semibold text-gray-800 mb-4">Upgrade to Cast Party Plus</h2>
               <p className="text-gray-600 mb-6">
                 Unlock access to hundreds of past puzzles, bonus monthly puzzles, and ad-free gameplay.
               </p>
@@ -180,13 +180,13 @@ export default function ArchivePage() {
         </div>
       </div>
       
-      <div className="container mx-auto px-4 py-8 relative z-10">
+      <div className="container mx-auto px-4 py-6 sm:py-8 relative z-10">
         <div className="max-w-6xl mx-auto">
-          <h1 className="text-4xl font-bold text-green-800 mb-8">Puzzle Archive</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold text-green-800 mb-6 sm:mb-8">Puzzle Archive</h1>
           
           {/* Search and Filter */}
-          <div className="rounded-3xl p-4 mb-8">
-            <div className="flex flex-col md:flex-row gap-4">
+          <div className="rounded-2xl sm:rounded-3xl p-2 sm:p-4 mb-6 sm:mb-8">
+            <div className="flex flex-col md:flex-row gap-3 sm:gap-4">
               <div className="flex-1">
                 <div className="relative">
                   <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">

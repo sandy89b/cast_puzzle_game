@@ -44,11 +44,6 @@ export async function POST(request: NextRequest) {
         }
 
         console.log('Processing checkout.session.completed for user:', userId)
-        console.log('Session data:', {
-          customer: session.customer,
-          subscription: session.subscription,
-          payment_status: session.payment_status
-        })
 
         // Only process if payment is successful
         if (session.payment_status !== 'paid') {

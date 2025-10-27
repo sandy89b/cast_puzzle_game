@@ -288,13 +288,13 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
 
   if (!puzzle) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-6">
+      <div className="min-h-screen flex items-center justify-center px-4 sm:px-6">
         <div className="text-center max-w-md">
-          <div className="text-7xl mb-6 animate-bounce">🎬</div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
+          <div className="text-5xl sm:text-6xl lg:text-7xl mb-4 sm:mb-6 animate-bounce">🎬</div>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-3 sm:mb-4">
             No Puzzle Available
           </h1>
-          <p className="text-gray-500">Check back later for the daily puzzle!</p>
+          <p className="text-sm sm:text-base text-gray-500">Check back later for the daily puzzle!</p>
         </div>
       </div>
     )
@@ -338,105 +338,106 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
       {/* Hollywood Spotlights Background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Left spotlight */}
-        <div className="absolute top-0 left-0 w-96 h-96 opacity-20">
+        <div className="absolute top-0 left-0 w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 opacity-10 sm:opacity-15 lg:opacity-20">
           <div className="absolute inset-0 bg-gradient-radial from-yellow-400/30 via-yellow-300/20 to-transparent rounded-full blur-3xl"></div>
-          <div className="absolute top-8 left-8 w-2 h-32 bg-gradient-to-b from-yellow-400 to-transparent rounded-full blur-sm"></div>
+          <div className="absolute top-8 left-8 w-2 h-32 bg-gradient-to-b from-yellow-400 to-transparent rounded-full blur-sm hidden sm:block"></div>
         </div>
         {/* Right spotlight */}
-        <div className="absolute top-0 right-0 w-96 h-96 opacity-20">
+        <div className="absolute top-0 right-0 w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 opacity-10 sm:opacity-15 lg:opacity-20">
           <div className="absolute inset-0 bg-gradient-radial from-yellow-400/30 via-yellow-300/20 to-transparent rounded-full blur-3xl"></div>
-          <div className="absolute top-8 right-8 w-2 h-32 bg-gradient-to-b from-yellow-400 to-transparent rounded-full blur-sm"></div>
+          <div className="absolute top-8 right-8 w-2 h-32 bg-gradient-to-b from-yellow-400 to-transparent rounded-full blur-sm hidden sm:block"></div>
         </div>
-        {/* Subtle stars scattered */}
-        <div className="absolute top-20 left-1/4 text-yellow-300/20">
+        {/* Subtle stars scattered - hidden on mobile for cleaner look */}
+        <div className="hidden md:block absolute top-20 left-1/4 text-yellow-300/20">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
             <path d="M10 0 L11 9 L20 10 L11 11 L10 20 L9 11 L0 10 L9 9 Z" />
           </svg>
         </div>
-        <div className="absolute top-40 right-1/3 text-yellow-300/15">
+        <div className="hidden md:block absolute top-40 right-1/3 text-yellow-300/15">
           <svg width="15" height="15" viewBox="0 0 15 15" fill="currentColor">
             <path d="M7.5 0 L8 7 L15 7.5 L8 8 L7.5 15 L7 8 L0 7.5 L7 7 Z" />
           </svg>
         </div>
-        <div className="absolute bottom-1/3 left-1/3 text-yellow-300/10">
+        <div className="hidden lg:block absolute bottom-1/3 left-1/3 text-yellow-300/10">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
             <path d="M6 0 L6.5 6 L12 6 L6.5 6 L6 12 L5.5 6 L0 6 L5.5 6 Z" />
           </svg>
         </div>
         
         {/* Small star right center */}
-        <div className="absolute top-1/2 right-24 text-yellow-300/30">
-          <svg width="25" height="25" viewBox="0 0 25 25" fill="currentColor">
+        <div className="hidden md:block absolute top-1/2 right-16 sm:right-24 text-yellow-300/30">
+          <svg width="20" height="20" viewBox="0 0 25 25" fill="currentColor" className="w-4 h-4 sm:w-6 sm:h-6">
             <path d="M12.5 0 L13 12 L25 12.5 L13 13 L12.5 25 L12 13 L0 12.5 L12 12 Z" />
           </svg>
         </div>
         
         {/* Large star bottom right */}
-        <div className="absolute bottom-40 right-40 text-yellow-300/40">
+        <div className="hidden lg:block absolute bottom-40 right-40 text-yellow-300/40">
           <svg width="55" height="55" viewBox="0 0 55 55" fill="currentColor">
             <path d="M27.5 0 L29 26 L55 27.5 L29 29 L27.5 55 L26 29 L0 27.5 L26 26 Z" />
           </svg>
         </div>
         
         {/* Tiny star bottom left */}
-        <div className="absolute bottom-32 left-56 text-yellow-300/25">
+        <div className="hidden md:block absolute bottom-32 left-32 sm:left-56 text-yellow-300/25">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
             <path d="M10 0 L10.5 9.5 L20 10 L10.5 10.5 L10 20 L9.5 10.5 L0 10 L9.5 9.5 Z" />
           </svg>
         </div>
       </div>
       
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:gap-8 px-3 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-12 relative z-10 w-full">
         <motion.header
-          className="flex flex-col gap-6 text-center lg:text-left"
+          className="flex flex-col gap-4 sm:gap-6 text-center lg:text-left"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
           <div className="flex flex-col items-center gap-4 lg:flex-row lg:justify-between">
-            <div className="flex items-center gap-6">
-              <div className="w-28 h-28 rounded-xl overflow-hidden shadow-lg shadow-green-800/30 ring-2 ring-green-700/40">
+            <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6 w-full lg:w-auto">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-xl overflow-hidden shadow-lg shadow-green-800/30 ring-2 ring-green-700/40 shrink-0">
                 <img 
                   src="/logo.png" 
                   alt="Cast Party" 
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div>
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent leading-tight whitespace-nowrap">
+              <div className="flex-1">
+                <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent leading-tight">
                   Your Daily Movie & TV Word Game
                 </h1>
               </div>
             </div>
-            <div className="flex flex-wrap items-center justify-end gap-3 w-3/4">
+            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3 w-full lg:w-auto">
               <a
                 href="https://instagram.com/castpartygame"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-green-700 bg-green-50 px-4 py-2.5 text-sm font-medium text-green-800 hover:text-green-900 transition-all duration-300 hover:border-green-800 hover:bg-green-100 whitespace-nowrap"
+                className="inline-flex items-center justify-center text-center gap-2 rounded-xl border-2 border-green-700 bg-green-50 px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-medium text-green-800 hover:text-green-900 transition-all duration-300 hover:border-green-800 hover:bg-green-100"
               >
-               Follow us on IG for<br /> a free daily hint!
+               <span className="hidden sm:inline">Follow us on IG for<br/> a free daily hint!</span>
+               <span className="sm:hidden">Follow us on IG for<br /> a free daily hint!</span>
               </a>
 
             </div>
           </div>
           {!isAuthenticated && (
-            <div className="flex flex-wrap justify-center gap-3 text-sm lg:justify-start">
+            <div className="flex flex-wrap justify-center gap-2 sm:gap-3 text-sm lg:justify-start">
               <Link
                 href="/auth/login"
-                className="inline-flex items-center rounded-xl border-2 border-green-700 bg-white px-5 py-2.5 font-medium text-gray-700 transition-all duration-300 hover:border-green-800 hover:bg-green-50 hover:text-green-800"
+                className="inline-flex items-center rounded-xl border-2 border-green-700 bg-white px-4 sm:px-5 py-2 sm:py-2.5 font-medium text-gray-700 transition-all duration-300 hover:border-green-800 hover:bg-green-50 hover:text-green-800 text-xs sm:text-sm"
               >
                 Log in to track your streak
               </Link>
               <Link
                 href="/auth/register"
-                className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-5 py-2.5 font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 ring-1 ring-green-700/50"
+                className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-4 sm:px-5 py-2 sm:py-2.5 font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 ring-1 ring-green-700/50 text-xs sm:text-sm"
               >
                 <span>✨</span> Create free account
               </Link>
             </div>
           )}
-          <p className="mx-auto max-w-3xl text-sm leading-relaxed text-gray-600 lg:mx-0 whitespace-nowrap">
+          <p className="mx-auto max-w-3xl text-xs sm:text-sm leading-relaxed text-gray-600 lg:mx-0 px-2 sm:px-0">
           Test your knowledge of film and TV. Each hint reveals an additional actor/actress, but costs points. Some answers will be obvious, others devious!
 
           </p>
@@ -445,13 +446,13 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
         {statusMessage && (
           <motion.div
             key={`${statusTone}-${statusMessage.text}`}
-            className={`rounded-2xl px-5 py-4 text-sm font-medium ${statusClasses}`}
+            className={`rounded-xl sm:rounded-2xl px-4 sm:px-5 py-3 sm:py-4 text-xs sm:text-sm font-medium ${statusClasses}`}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <div className="flex flex-col gap-3">
-              <p>{statusMessage.text}</p>
+            <div className="flex flex-col gap-2 sm:gap-3">
+              <p className="break-words">{statusMessage.text}</p>
               
               {/* Show share button when puzzle is solved */}
               {solved && completionData && puzzle && (
@@ -471,55 +472,55 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
         )}
 
         <motion.main
-          className="grid gap-6 lg:grid-cols-[1.65fr,1fr]"
+          className="grid gap-4 sm:gap-6 lg:grid-cols-[1.65fr,1fr]"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.1, ease: 'easeOut' }}
         >
-          <section className="space-y-6">
-            <div className="relative overflow-hidden rounded-3xl border-2 border-green-700 bg-white p-6 sm:p-8 backdrop-blur-sm shadow-lg shadow-green-800/20">
+          <section className="space-y-4 sm:space-y-6 w-full min-w-0">
+            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-green-700 bg-white p-3 sm:p-6 lg:p-8 backdrop-blur-sm shadow-lg shadow-green-800/20">
               <div className="absolute top-0 right-0 w-40 h-40 bg-green-100/30 rounded-full blur-3xl" />
               
-              <div className="relative flex flex-col gap-6">
+              <div className="relative flex flex-col gap-4 sm:gap-6">
                 {!gameStarted ? (
                   // Start Game Section
-                  <div className="text-center py-12">
-                    <div className="mb-8">
-                      <div className="w-24 h-24 mx-auto mb-6 rounded-2xl overflow-hidden shadow-lg shadow-green-800/30 ring-2 ring-green-700/40">
+                  <div className="text-center py-8 sm:py-12">
+                    <div className="mb-6 sm:mb-8">
+                      <div className="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-4 sm:mb-6 rounded-2xl overflow-hidden shadow-lg shadow-green-800/30 ring-2 ring-green-700/40">
                         <img 
                           src="/logo.png" 
                           alt="Cast Party" 
                           className="w-full h-full object-cover"
                         />
                       </div>
-                      <h2 className="text-3xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-4">
+                      <h2 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-3 sm:mb-4 px-4">
                          Ready to Play?
                       </h2>
-                      <p className="text-gray-600 mb-8 max-w-md mx-auto">
+                      <p className="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8 max-w-md mx-auto px-4">
                         You have {maxAttempts} attempts to guess the title of the movie or TV show. Use hints wisely to maximize your score! Don't forget to check out our subscriber bonuses!
                       </p>
                     </div>
                     
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8 px-4">
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-green-800 mb-1">{points}</div>
+                        <div className="text-xl sm:text-2xl font-bold text-green-800 mb-1">{points}</div>
                         <div className="text-xs text-green-800 uppercase tracking-wider">Starting Points</div>
                       </div>
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-green-800 mb-1">{maxAttempts}</div>
+                        <div className="text-xl sm:text-2xl font-bold text-green-800 mb-1">{maxAttempts}</div>
                         <div className="text-xs text-green-800 uppercase tracking-wider">Attempts</div>
                       </div>
                       <div className="text-center">
-                        <div className="text-2xl font-bold text-green-800 mb-1">{puzzle.hint_allowance}</div>
+                        <div className="text-xl sm:text-2xl font-bold text-green-800 mb-1">{puzzle.hint_allowance}</div>
                         <div className="text-xs text-green-800 uppercase tracking-wider">Hints Available</div>
                       </div>
                     </div>
 
                     <button
                       onClick={startGame}
-                      className="inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-12 py-4 text-lg font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 hover:scale-105 ring-1 ring-green-700/50 cursor-pointer"
+                      className="inline-flex items-center gap-2 sm:gap-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-8 sm:px-12 py-3 sm:py-4 text-base sm:text-lg font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 hover:scale-105 ring-1 ring-green-700/50 cursor-pointer"
                     >
-                      <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <svg className="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         {/* Clapperboard base - black and white */}
                         <rect x="2" y="8" width="20" height="13" rx="2" fill="white" stroke="black" strokeWidth="1"/>
                         {/* Clapperboard top stripes - black and white */}
@@ -538,55 +539,55 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                 ) : (
                   // Game Board Section
                   <>
-                    <div className="flex items-center justify-between text-xs uppercase tracking-widest font-semibold">
-                      <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-700 text-green-800">
-                        <span className="text-green-700">📝</span> Attempt {attemptIndex + 1} / {maxAttempts}
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-widest font-semibold">
+                      <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-700 text-green-800 text-xs">
+                        <span className="text-green-700">📝</span> <span className="hidden sm:inline">Attempt {attemptIndex + 1} / {maxAttempts}</span><span className="sm:hidden">{attemptIndex + 1}/{maxAttempts}</span>
                       </span>
                       {solved && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-100 border-2 border-green-700 text-green-800">
+                        <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-green-100 border-2 border-green-700 text-green-800 text-xs">
                           <span>✓</span> Solved
                         </span>
                       )}
                       {!solved && attemptIndex >= maxAttempts - 1 && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 border-2 border-rose-400 text-rose-700 animate-pulse">
-                          <span>⚠️</span> Final Attempt
+                        <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-rose-50 border-2 border-rose-400 text-rose-700 animate-pulse text-xs">
+                          <span>⚠️</span> <span className="hidden sm:inline">Final Attempt</span><span className="sm:hidden">Final</span>
                         </span>
                       )}
                     </div>
                     
                     {/* Puzzle Category */}
-                    <div className="text-center">
-                      <h2 className="text-2xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
+                    <div className="text-center px-2">
+                      <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
                         {puzzle.puzzle_year} {puzzle.puzzle_type}
                       </h2>
                     </div>
                     
                     <GameBoard rows={rows} />
                     
-                    <form className="flex flex-col gap-3 sm:flex-row" onSubmit={(e) => { e.preventDefault(); submitGuess(); }}>
+                    <form className="flex flex-col gap-2 sm:gap-3" onSubmit={(e) => { e.preventDefault(); submitGuess(); }}>
                       <input
                         value={guess}
                         onChange={(e) => setGuess(e.target.value)}
                         type="text"
                         placeholder="Enter your best guess..."
-                        className="w-full rounded-xl border-2 border-green-700 bg-white px-5 py-3.5 text-base text-gray-800 placeholder-gray-400 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-green-800 focus:ring-green-200/50 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full rounded-xl border-2 border-green-700 bg-white px-4 sm:px-5 py-3 sm:py-3.5 text-sm sm:text-base text-gray-800 placeholder-gray-400 outline-none ring-2 ring-transparent transition-all duration-300 focus:border-green-800 focus:ring-green-200/50 disabled:opacity-50 disabled:cursor-not-allowed"
                         disabled={solved || attemptIndex >= maxAttempts}
                       />
                       <button
                         type="submit"
-                        className="shrink-0 rounded-xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none disabled:cursor-not-allowed disabled:opacity-50 ring-1 ring-green-700/50 cursor-pointer"
+                        className="w-full sm:w-auto shrink-0 rounded-xl bg-gradient-to-r from-green-700 via-green-800 to-green-700 px-6 sm:px-8 py-3 sm:py-3.5 text-sm font-bold text-white shadow-lg shadow-green-800/30 transition-all duration-300 hover:from-green-600 hover:via-green-700 hover:to-green-600 hover:shadow-green-800/50 disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none disabled:cursor-not-allowed disabled:opacity-50 ring-1 ring-green-700/50 cursor-pointer"
                         disabled={solved || attemptIndex >= maxAttempts}
                       >
                         Submit Guess
                       </button>
                     </form>
                     
-                    <div className="flex flex-wrap items-center gap-3 text-xs">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-700 text-green-800">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-xs justify-center sm:justify-start">
+                      <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-700 text-green-800">
                         <span className="text-green-700">📏</span> {solutionLetters.length} letters
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-700 text-green-800">
-                        <span className="text-green-700">💡</span> {hintsUnlocked.length}/{puzzle.hint_allowance} hints unlocked
+                      <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-700 text-green-800">
+                        <span className="text-green-700">💡</span> {hintsUnlocked.length}/{puzzle.hint_allowance} hints
                       </span>
                     </div>
                   </>
@@ -595,15 +596,15 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
             </div>
 
             {gameStarted && (
-              <div className="relative overflow-hidden rounded-3xl border-2 border-green-700 bg-white p-6 sm:p-8 backdrop-blur-sm shadow-lg shadow-green-800/20">
+              <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-green-700 bg-white p-3 sm:p-6 lg:p-8 backdrop-blur-sm shadow-lg shadow-green-800/20">
                 <div className="absolute top-0 left-0 w-32 h-32 bg-green-100/30 rounded-full blur-3xl" />
                 
                 <div className="relative">
-                  <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-lg font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
+                  <div className="flex items-center justify-between mb-4 sm:mb-6">
+                    <h2 className="text-base sm:text-lg font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
                       💡 Available Hints
                     </h2>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-100 border-2 border-green-700 text-xs font-semibold text-green-800">
+                    <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-green-100 border-2 border-green-700 text-xs font-semibold text-green-800">
                       <span>💰</span> {points} pts
                     </span>
                   </div>
@@ -618,7 +619,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
             )}
           </section>
 
-          <aside className="space-y-6">
+          <aside className="space-y-4 sm:space-y-6">
             <ScoreSummary 
               points={points} 
               streak={profile?.current_streak || 0} 

@@ -19,24 +19,24 @@ const tileClasses = {
 
 export default function GameBoard({ rows }: GameBoardProps) {
   return (
-    <div className="flex flex-col gap-3 py-4">
+    <div className="flex flex-col gap-1.5 sm:gap-2 md:gap-3 py-3 sm:py-4 overflow-x-auto">
       {rows.map((row, rowIndex) => (
         <motion.div
           key={rowIndex}
-          className="flex justify-center gap-1.5"
+          className="flex justify-center gap-0.5 sm:gap-1 md:gap-1.5 min-w-min mx-auto"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: rowIndex * 0.1, ease: 'easeOut' }}
         >
           {row.map((tile, tileIndex) => {
             if (tile.state === 'space') {
-              return <div key={`space-${tileIndex}`} className="w-3" />
+              return <div key={`space-${tileIndex}`} className="w-1.5 sm:w-2 md:w-3" />
             }
 
             return (
               <motion.div
                 key={`tile-${tileIndex}`}
-                className={`grid h-14 w-11 place-items-center rounded-xl text-lg font-bold uppercase tracking-wider ${tileClasses[tile.state as keyof typeof tileClasses] || tileClasses.empty}`}
+                className={`grid h-9 w-6 sm:h-12 sm:w-9 md:h-14 md:w-11 place-items-center rounded-md sm:rounded-lg md:rounded-xl text-sm sm:text-base md:text-lg font-bold uppercase tracking-wider ${tileClasses[tile.state as keyof typeof tileClasses] || tileClasses.empty}`}
                 initial={{ scale: 0.8, opacity: 0, rotateY: -90 }}
                 animate={{
                   scale: 1,

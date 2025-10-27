@@ -88,15 +88,15 @@ export default function ProfileClient({ user, profile }: ProfileClientProps) {
           </svg>
         </div>
       </div>
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent mb-6 sm:mb-10">
           Profile Settings
         </h1>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
           {/* Profile Stats */}
-          <div className="space-y-6">
-            <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-3xl p-8 backdrop-blur-sm shadow-lg shadow-green-800/20 h-full">
+          <div className="space-y-4 sm:space-y-6">
+            <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 backdrop-blur-sm shadow-lg shadow-green-800/20 h-full">
               <div className="absolute top-0 right-0 w-32 h-32 bg-green-100 rounded-full blur-3xl" />
               
               <div className="relative h-full flex flex-col">
@@ -145,7 +145,7 @@ export default function ProfileClient({ user, profile }: ProfileClientProps) {
 
           {/* Profile Information */}
           <div className="space-y-4">
-            <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-3xl p-6 backdrop-blur-sm shadow-lg shadow-green-800/20">
+            <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-2xl sm:rounded-3xl p-4 sm:p-6 backdrop-blur-sm shadow-lg shadow-green-800/20">
               <div className="absolute top-0 left-0 w-32 h-32 bg-green-100 rounded-full blur-3xl" />
               
               <div className="relative">
@@ -198,13 +198,13 @@ export default function ProfileClient({ user, profile }: ProfileClientProps) {
                     disabled={loading}
                     className="w-full bg-gradient-to-r from-green-700 via-green-800 to-green-700 hover:from-green-600 hover:via-green-700 hover:to-green-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-green-800/30 hover:shadow-green-800/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-500 ring-1 ring-green-700/50 cursor-pointer"
                   >
-                    {loading ? 'Saving...' : '✨ Update Profile'}
+                    {loading ? 'Saving...' : ' Update Profile'}
                   </button>
                 </form>
               </div>
             </div>
 
-            <div className="relative overflow-hidden bg-rose-50 border-2 border-rose-300 rounded-3xl p-6 backdrop-blur-sm shadow-lg shadow-rose-200/40">
+            <div className="relative overflow-hidden bg-rose-50 border-2 border-rose-300 rounded-2xl sm:rounded-3xl p-4 sm:p-6 backdrop-blur-sm shadow-lg shadow-rose-200/40">
               <div className="absolute top-0 right-0 w-32 h-32 bg-rose-200/30 rounded-full blur-3xl" />
               
               <div className="relative">

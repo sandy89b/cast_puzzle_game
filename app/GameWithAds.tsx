@@ -55,7 +55,7 @@ export default function GameWithAds({ puzzle, profile, leaderboard, isAuthentica
   const shouldShowAds = userTier === 'free' && AD_PLACEMENT_STRATEGY.HOME.maxAds > 0
 
   return (
-    <div className="min-h-screen pb-20">
+    <div className="min-h-screen pb-16 sm:pb-20">
       {/* Main Game Component */}
       <DailyGame
         puzzle={puzzle}
@@ -67,7 +67,7 @@ export default function GameWithAds({ puzzle, profile, leaderboard, isAuthentica
 
       {/* After Puzzle Ad - Clean placement below puzzle after completion */}
       {shouldShowAds && showPostGameAd && (
-        <div className="max-w-4xl mx-auto px-4">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <AfterPuzzleAd showCTA={true} />
         </div>
       )}

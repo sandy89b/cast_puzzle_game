@@ -61,20 +61,20 @@ export default function AdminSidebar() {
   ]
 
   return (
-    <aside className={`${isCollapsed ? 'w-20' : 'w-64'} min-h-screen bg-white border-r border-green-700 shadow-lg shadow-green-800/20 transition-all duration-300`}>
-      <div className="p-6 relative">
-        <div className="flex items-center justify-between mb-2">
+    <aside className={`${isCollapsed ? 'w-14 sm:w-16 md:w-20' : 'w-16 sm:w-20 md:w-64'} min-h-screen bg-white border-r border-green-700 shadow-lg shadow-green-800/20 transition-all duration-300 flex-shrink-0`}>
+      <div className="p-2 sm:p-3 md:p-6 relative">
+        <div className="flex items-center justify-between mb-1 sm:mb-2">
           {!isCollapsed && (
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
+            <h1 className="hidden md:block text-xl lg:text-2xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
               Admin Panel
             </h1>
           )}
           <button
             onClick={() => setIsCollapsed(!isCollapsed)}
-            className={`${isCollapsed ? 'mx-auto' : ''} p-2 rounded-lg hover:bg-green-100 transition-colors text-green-800 cursor-pointer`}
+            className={`${isCollapsed ? 'mx-auto' : 'hidden md:block'} p-1.5 sm:p-2 rounded-lg hover:bg-green-100 transition-colors text-green-800 cursor-pointer`}
             title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {isCollapsed ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" />
               ) : (
@@ -84,11 +84,11 @@ export default function AdminSidebar() {
           </button>
         </div>
         {!isCollapsed && (
-          <p className="text-green-800 text-sm font-medium">Cast Party Game</p>
+          <p className="hidden md:block text-green-800 text-xs sm:text-sm font-medium">Cast Party Game</p>
         )}
       </div>
 
-      <nav className="px-3 space-y-1">
+      <nav className="px-1 sm:px-2 md:px-3 space-y-0.5 sm:space-y-1">
         {navItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== '/admin' && item.href !== '/' && pathname?.startsWith(item.href))
           
@@ -96,15 +96,15 @@ export default function AdminSidebar() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-3'} px-4 py-3 rounded-2xl transition-all duration-200 ${
+              className={`flex items-center ${isCollapsed ? 'justify-center' : 'justify-center md:justify-start md:gap-3'} px-2 sm:px-3 md:px-4 py-2 sm:py-2.5 md:py-3 rounded-xl md:rounded-2xl transition-all duration-200 ${
                 isActive
                   ? 'bg-gradient-to-r from-green-100 to-green-200 text-gray-800 border-l-2 border-green-700 shadow-md shadow-green-700/20'
                   : 'text-gray-600 hover:bg-green-50 hover:text-gray-800'
               }`}
-              title={isCollapsed ? item.label : ''}
+              title={item.label}
             >
-              <span className={isActive ? 'text-green-800' : 'text-gray-500'}>{item.icon}</span>
-              {!isCollapsed && <span className="font-medium">{item.label}</span>}
+              <span className={`${isActive ? 'text-green-800' : 'text-gray-500'} flex-shrink-0`}>{item.icon}</span>
+              {!isCollapsed && <span className="hidden md:inline font-medium text-sm">{item.label}</span>}
             </Link>
           )
         })}
