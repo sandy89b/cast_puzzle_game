@@ -198,7 +198,7 @@ export default function ArchivePuzzlePage() {
               </div>
               <div className="flex-1 min-w-0 text-center sm:text-left">
                 <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent leading-tight break-words">
-                  Archive #{puzzle.puzzle_number} - {puzzle.title}
+                  Archive #{puzzle.puzzle_number} 
                 </h1>
                 <p className="text-green-700 text-xs sm:text-sm mt-1 sm:mt-2">
                   <span className="inline-block">🗂️ Practice Mode</span> <span className="hidden sm:inline">-</span> <span className="inline-block">{puzzle.archive_type} • {puzzle.puzzle_type}</span>
