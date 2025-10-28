@@ -451,7 +451,7 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
 
           {/* File Upload */}
           <div className="space-y-3">
-            <label className="block text-gray-800 font-semibold text-sm flex items-center gap-2">
+            <label className="flex items-center gap-2 text-gray-800 font-semibold text-sm">
               <span className="text-base">📁</span>
               Upload CSV or Excel File
             </label>

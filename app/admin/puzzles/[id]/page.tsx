@@ -39,8 +39,8 @@ export default function ViewPuzzlePage() {
       }
 
       // Sort hints by sequence for consistency
-      if (data.puzzle_hints && Array.isArray(data.puzzle_hints)) {
-        data.puzzle_hints.sort((a: any, b: any) => a.sequence - b.sequence)
+      if ((data as any).puzzle_hints && Array.isArray((data as any).puzzle_hints)) {
+        (data as any).puzzle_hints.sort((a: any, b: any) => a.sequence - b.sequence)
       }
 
       setPuzzle(data)
