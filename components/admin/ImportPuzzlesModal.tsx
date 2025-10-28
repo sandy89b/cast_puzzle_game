@@ -102,14 +102,12 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
       }
       
       // Get year/decade value from YEARS column as string
-      // Valid formats: "1980" or "1980~1998" or "1965-1970" or "2022-present"
+      // Valid formats: "1980" or "1980-1998" or "1965-1970" or "2022-present"
       let yearValue = getFieldValue(puzzle, ['years', 'decade_aired', 'decade/aired'])
       if (!yearValue) {
         yearValue = new Date().getFullYear().toString()
       }
-      // Handle year ranges and convert to database format (using tilde)
-      // Replace all hyphens with tildes, including "2022-present" -> "2022~present"
-      yearValue = yearValue.replace(/-/g, '~')
+      // Year values are stored as-is (hyphens are kept for year ranges)
       
       // Get the type/category (Movie or TV Show) and normalize it
       const categoryValue = getFieldValue(puzzle, ['category', 'puzzle_type', 'type']) || 'movie'
@@ -195,14 +193,12 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
             }
             
             // Get year/decade value from YEARS column as string
-            // Valid formats: "1980" or "1980~1998" or "1965-1970" or "2022-present"
+            // Valid formats: "1980" or "1980-1998" or "1965-1970" or "2022-present"
             let yearValue = getFieldValue(puzzle, ['years', 'decade_aired', 'decade/aired'])
             if (!yearValue) {
               yearValue = new Date().getFullYear().toString()
             }
-            // Handle year ranges and convert to database format (using tilde)
-            // Replace all hyphens with tildes, including "2022-present" -> "2022~present"
-            yearValue = yearValue.replace(/-/g, '~')
+            // Year values are stored as-is (hyphens are kept for year ranges)
             
             // Get the type/category (Movie or TV Show) and normalize it
             const categoryValue = getFieldValue(puzzle, ['category', 'puzzle_type', 'type']) || 'movie'
@@ -441,7 +437,7 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
             <ul className="text-gray-700 text-sm space-y-1.5 list-disc list-inside">
               <li><strong className="text-gray-800">ANSWER</strong> (required): The movie/show title - used as both title and solution</li>
               <li><strong className="text-gray-800">CATEGORY</strong> (optional): Movie or TV Show (default: movie)</li>
-              <li><strong className="text-gray-800">YEARS</strong> (optional): Year or year range. Valid formats: "1980" (single year), "1965-1970" (year range), or "2022-present" (ongoing shows). Hyphens are automatically converted to tildes. Default: current year</li>
+              <li><strong className="text-gray-800">YEARS</strong> (optional): Year or year range. Valid formats: "1980" (single year), "1965-1970" (year range), or "2022-present" (ongoing shows). Default: current year</li>
               <li><strong className="text-gray-800">HINT #1, HINT #2, HINT #3</strong> (optional): Actor names or other hints</li>
               <li><strong className="text-gray-800">difficulty</strong> (optional): easy, medium, or hard (default: medium)</li>
               <li><strong className="text-gray-800">starting_points</strong> (optional): Starting points (default: 100)</li>
