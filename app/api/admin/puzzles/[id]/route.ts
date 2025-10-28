@@ -55,12 +55,11 @@ export async function PATCH(
 
     const updateData: Record<string, any> = { ...puzzleData }
 
-    // Handle archive_type field (convert to is_scored and archive_access_tier if needed)
+    // Handle archive_type field and set related fields
     if (body.archive_type) {
-      const { archive_type, ...rest } = body
-      Object.assign(updateData, rest)
-      updateData.is_scored = archive_type === 'daily'
-      updateData.archive_access_tier = archive_type === 'daily' ? 'free' : 'plus'
+      updateData.archive_type = body.archive_type
+      updateData.is_scored = body.archive_type === 'daily'
+      updateData.archive_access_tier = body.archive_type === 'daily' ? 'free' : 'plus'
     }
 
     // Update puzzle

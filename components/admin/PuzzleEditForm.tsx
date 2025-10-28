@@ -24,6 +24,7 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
     starting_points: puzzle.starting_points || 100,
     hint_allowance: puzzle.hint_allowance || 3,
     status: puzzle.status || 'draft',
+    archive_type: puzzle.archive_type || 'daily',
     publish_at: puzzle.publish_at ? new Date(puzzle.publish_at).toISOString().slice(0, 16) : '',
     hint1,
     hint2,
@@ -54,6 +55,7 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
           starting_points: parseInt(formData.starting_points.toString()),
           hint_allowance: parseInt(formData.hint_allowance.toString()),
           status: formData.status,
+          archive_type: formData.archive_type,
           publish_at: formData.publish_at || null,
           hints: hints, // Include hints in the same request
         }),
@@ -192,6 +194,22 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
               <option value="scheduled">Scheduled</option>
               <option value="live">Live</option>
               <option value="archived">Archived</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Archive Type
+            </label>
+            <select
+              name="archive_type"
+              value={formData.archive_type}
+              onChange={handleChange}
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 focus:outline-none transition-colors"
+            >
+              <option value="daily">Daily (Free Access)</option>
+              <option value="subscriber">Archived (Subscriber Access)</option>
+              <option value="bonus">Bonus Content</option>
             </select>
           </div>
 
