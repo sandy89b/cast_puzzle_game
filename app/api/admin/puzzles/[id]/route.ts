@@ -11,16 +11,32 @@ export async function GET(
 
     const { data, error } = await supabase
       .from('puzzles')
-      .select('*, hints:puzzle_hints(*)')
+      .select(`
+        *,
+        puzzle_hints (
+          id,
+          sequence,
+          label,
+          body,
+          cost
+        )
+      `)
       .eq('id', id)
       .single()
 
     if (error) {
+      console.error('Error fetching puzzle:', error)
       return NextResponse.json({ error: error.message }, { status: 500 })
+    }
+
+    // Sort hints by sequence
+    if (data && (data as any).puzzle_hints && Array.isArray((data as any).puzzle_hints)) {
+      (data as any).puzzle_hints.sort((a: any, b: any) => a.sequence - b.sequence)
     }
 
     return NextResponse.json({ puzzle: data })
   } catch (error) {
+    console.error('GET puzzle error:', error)
     return NextResponse.json({ error: 'Failed to fetch puzzle' }, { status: 500 })
   }
 }

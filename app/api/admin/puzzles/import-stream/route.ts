@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
                   title: puzzle.title,
                   solution: puzzle.solution,
                   puzzle_type: puzzle.puzzle_type || 'movie',
-                  puzzle_year: puzzle.puzzle_year || new Date().getFullYear(),
+                  puzzle_year: puzzle.puzzle_year || new Date().getFullYear().toString(),
                   difficulty: puzzle.difficulty || 'medium',
                   starting_points: puzzle.starting_points || 100,
                   hint_allowance: puzzle.hint_allowance || 3,

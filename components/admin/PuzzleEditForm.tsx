@@ -6,6 +6,16 @@ import { useRouter } from 'next/navigation'
 export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
+  
+  // Extract hints safely from puzzle data
+  const hints = puzzle.puzzle_hints || []
+  const hint1 = hints.find((h: any) => h.sequence === 1)?.body || ''
+  const hint2 = hints.find((h: any) => h.sequence === 2)?.body || ''
+  const hint3 = hints.find((h: any) => h.sequence === 3)?.body || ''
+  
+  // Log hints for debugging
+  console.log('Puzzle hints loaded:', { hints, hint1, hint2, hint3 })
+  
   const [formData, setFormData] = useState({
     title: puzzle.title || '',
     solution: puzzle.solution || '',
@@ -15,9 +25,9 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
     hint_allowance: puzzle.hint_allowance || 3,
     status: puzzle.status || 'draft',
     publish_at: puzzle.publish_at ? new Date(puzzle.publish_at).toISOString().slice(0, 16) : '',
-    hint1: puzzle.puzzle_hints?.find((h: any) => h.sequence === 1)?.body || '',
-    hint2: puzzle.puzzle_hints?.find((h: any) => h.sequence === 2)?.body || '',
-    hint3: puzzle.puzzle_hints?.find((h: any) => h.sequence === 3)?.body || '',
+    hint1,
+    hint2,
+    hint3,
   })
 
   const handleSubmit = async (e: React.FormEvent) => {

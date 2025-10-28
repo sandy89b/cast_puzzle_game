@@ -13,7 +13,7 @@ interface ParsedPuzzle {
   title: string
   solution: string
   puzzle_type: string
-  puzzle_year?: number
+  puzzle_year?: string
   difficulty: string
   starting_points: number
   hint_allowance: number
@@ -54,6 +54,7 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
     }
     return ''
   }
+
 
   const parseCSV = (text: string): ParsedPuzzle[] => {
     const lines = text.split('\n').filter(line => line.trim())
@@ -98,8 +99,16 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
       // Get the type/category (Movie or TV Show)
       const puzzleType = getFieldValue(puzzle, ['category', 'puzzle_type', 'type']) || 'Movie'
       
-      // Get puzzle year as number for database
-      const puzzleYear = parseInt(getFieldValue(puzzle, ['puzzle_year', 'year', 'release_year']) || yearValue?.match(/\d{4}/)?.[0] || new Date().getFullYear().toString())
+      // Get puzzle year as text - store exactly as provided in CSV
+      // Valid formats: "1980" or "1980~1998"
+      let puzzleYear = getFieldValue(puzzle, ['puzzle_year', 'year', 'release_year'])
+      if (!puzzleYear && yearValue) {
+        // Use the yearValue as-is if puzzle_year is not provided
+        puzzleYear = yearValue
+      }
+      if (!puzzleYear) {
+        puzzleYear = new Date().getFullYear().toString()
+      }
       
       // Title is the movie/show name itself
       const title = movieShowName
@@ -174,8 +183,16 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
             // Get the type/category (Movie or TV Show)
             const puzzleType = getFieldValue(puzzle, ['category', 'puzzle_type', 'type']) || 'Movie'
             
-            // Get puzzle year as number for database
-            const puzzleYear = parseInt(getFieldValue(puzzle, ['puzzle_year', 'year', 'release_year']) || yearValue?.match(/\d{4}/)?.[0] || new Date().getFullYear().toString())
+            // Get puzzle year as text - store exactly as provided in Excel
+            // Valid formats: "1980" or "1980~1998"
+            let puzzleYear = getFieldValue(puzzle, ['puzzle_year', 'year', 'release_year'])
+            if (!puzzleYear && yearValue) {
+              // Use the yearValue as-is if puzzle_year is not provided
+              puzzleYear = yearValue
+            }
+            if (!puzzleYear) {
+              puzzleYear = new Date().getFullYear().toString()
+            }
             
             // Title is the movie/show name itself
             const title = movieShowName
@@ -336,8 +353,9 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
   const downloadTemplate = (format: 'csv' | 'xlsx') => {
     if (format === 'csv') {
       const template = `title,solution,puzzle_type,puzzle_year,difficulty,starting_points,hint_allowance,status,hint1,hint1_cost,hint2,hint2_cost,hint3,hint3_cost
-"The Shawshank Redemption","The Shawshank Redemption",movie,1994,medium,100,3,draft,"Tim Robbins",5,"Morgan Freeman",10,"Directed by Frank Darabont",15
-"Breaking Bad","Breaking Bad",tv_show,2008,hard,125,3,draft,"Bryan Cranston",5,"Aaron Paul",10,"Created by Vince Gilligan",15`
+"The Shawshank Redemption","The Shawshank Redemption",movie,"1994",medium,100,3,draft,"Tim Robbins",5,"Morgan Freeman",10,"Directed by Frank Darabont",15
+"Breaking Bad","Breaking Bad",tv_show,"2008~2013",hard,125,3,draft,"Bryan Cranston",5,"Aaron Paul",10,"Created by Vince Gilligan",15
+"Back to the Future","Back to the Future",movie,"1985",medium,100,3,draft,"Michael J. Fox",5,"Christopher Lloyd",10,"Directed by Robert Zemeckis",15`
 
       const blob = new Blob([template], { type: 'text/csv' })
       const url = window.URL.createObjectURL(blob)
@@ -350,9 +368,10 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
       // Create Excel template
       const data = [
         ['title', 'solution', 'puzzle_type', 'puzzle_year', 'difficulty', 'starting_points', 'hint_allowance', 'status', 'hint1', 'hint1_cost', 'hint2', 'hint2_cost', 'hint3', 'hint3_cost'],
-        ['The Shawshank Redemption', 'The Shawshank Redemption', 'movie', 1994, 'medium', 100, 3, 'draft', 'Tim Robbins', 5, 'Morgan Freeman', 10, 'Directed by Frank Darabont', 15],
-        ['Breaking Bad', 'Breaking Bad', 'tv_show', 2008, 'hard', 125, 3, 'draft', 'Bryan Cranston', 5, 'Aaron Paul', 10, 'Created by Vince Gilligan', 15],
-        ['Inception', 'Inception', 'movie', 2010, 'hard', 120, 3, 'live', 'Leonardo DiCaprio', 5, 'Directed by Christopher Nolan', 10, 'Dream within a dream', 15],
+        ['The Shawshank Redemption', 'The Shawshank Redemption', 'movie', '1994', 'medium', 100, 3, 'draft', 'Tim Robbins', 5, 'Morgan Freeman', 10, 'Directed by Frank Darabont', 15],
+        ['Breaking Bad', 'Breaking Bad', 'tv_show', '2008~2013', 'hard', 125, 3, 'draft', 'Bryan Cranston', 5, 'Aaron Paul', 10, 'Created by Vince Gilligan', 15],
+        ['Inception', 'Inception', 'movie', '2010', 'hard', 120, 3, 'live', 'Leonardo DiCaprio', 5, 'Directed by Christopher Nolan', 10, 'Dream within a dream', 15],
+        ['Friends', 'Friends', 'tv_show', '1994~2004', 'medium', 100, 3, 'draft', 'Jennifer Aniston', 5, 'Courteney Cox', 10, 'Matthew Perry', 15],
       ]
       
       const worksheet = XLSX.utils.aoa_to_sheet(data)
@@ -400,7 +419,7 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
               <li><strong className="text-gray-800">title</strong> (required): The display title of the puzzle</li>
               <li><strong className="text-gray-800">solution</strong> (required): The actual answer</li>
               <li><strong className="text-gray-800">puzzle_type</strong> (optional): movie or tv_show (default: movie)</li>
-              <li><strong className="text-gray-800">puzzle_year</strong> (optional): Release year (default: current year)</li>
+              <li><strong className="text-gray-800">puzzle_year</strong> (optional): Year or year range - stored exactly as provided. Valid formats: "1980" (single year) or "1980~1998" (year range with ~). Default: current year</li>
               <li><strong className="text-gray-800">difficulty</strong> (optional): easy, medium, or hard</li>
               <li><strong className="text-gray-800">starting_points</strong> (optional): Starting points (default: 100)</li>
               <li><strong className="text-gray-800">hint_allowance</strong> (optional): Number of hints (default: 3)</li>

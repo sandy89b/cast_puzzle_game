@@ -19,15 +19,31 @@ export default function EditPuzzlePage() {
 
       const { data, error } = await supabase
         .from('puzzles')
-        .select('*, puzzle_hints(*)')
+        .select(`
+          *,
+          puzzle_hints (
+            id,
+            sequence,
+            label,
+            body,
+            cost
+          )
+        `)
         .eq('id', puzzleId)
         .single()
 
       if (error || !data) {
+        console.error('Error fetching puzzle:', error)
         router.push('/admin/puzzles')
         return
       }
 
+      // Sort hints by sequence for consistency
+      if (data.puzzle_hints && Array.isArray(data.puzzle_hints)) {
+        data.puzzle_hints.sort((a: any, b: any) => a.sequence - b.sequence)
+      }
+
+      console.log('Loaded puzzle with hints:', data)
       setPuzzle(data)
       setLoading(false)
     }
