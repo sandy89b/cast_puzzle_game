@@ -136,7 +136,7 @@ export default function ViewPuzzlePage() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-semibold text-gray-600 block mb-1">Type</label>
-                  <p className="text-gray-900">{puzzle.puzzle_type}</p>
+                  <p className="text-gray-900">{puzzle.puzzle_type === 'tv_show' ? 'TV Show' : 'Movie'}</p>
                 </div>
                 <div>
                   <label className="text-sm font-semibold text-gray-600 block mb-1">Difficulty</label>

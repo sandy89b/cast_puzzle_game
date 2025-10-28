@@ -201,7 +201,7 @@ export default function ArchivePuzzlePage() {
                   Archive #{puzzle.puzzle_number} 
                 </h1>
                 <p className="text-green-700 text-xs sm:text-sm mt-1 sm:mt-2">
-                  <span className="inline-block">🗂️ Practice Mode</span> <span className="hidden sm:inline">-</span> <span className="inline-block">{puzzle.archive_type} • {puzzle.puzzle_type}</span>
+                  <span className="inline-block">🗂️ Practice Mode</span> <span className="hidden sm:inline">-</span> <span className="inline-block">{puzzle.archive_type} • {puzzle.puzzle_type === 'tv_show' ? 'TV Show' : 'Movie'}</span>
                 </p>
               </div>
             </div>
@@ -252,7 +252,7 @@ export default function ArchivePuzzlePage() {
                 {/* Puzzle Category */}
                 <div className="text-center -mt-1 sm:-mt-2">
                   <h2 className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
-                    {puzzle.puzzle_year} {puzzle.puzzle_type}
+                    {puzzle.puzzle_year} {puzzle.puzzle_type === 'tv_show' ? 'TV Show' : 'Movie'}
                   </h2>
                 </div>
                 

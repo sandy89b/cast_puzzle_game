@@ -558,7 +558,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                     {/* Puzzle Category */}
                     <div className="text-center px-2">
                       <h2 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent">
-                        {puzzle.puzzle_year} {puzzle.puzzle_type}
+                        {puzzle.puzzle_year} {puzzle.puzzle_type === 'tv_show' ? 'TV Show' : 'Movie'}
                       </h2>
                     </div>
                     

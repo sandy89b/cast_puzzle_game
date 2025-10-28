@@ -15,6 +15,9 @@ export async function POST(request: NextRequest) {
 
     const { puzzles } = await request.json()
 
+    console.log(`=== SERVER RECEIVED ${puzzles?.length || 0} PUZZLES ===`)
+    console.log('Received puzzles:', JSON.stringify(puzzles, null, 2))
+
     if (!puzzles || !Array.isArray(puzzles) || puzzles.length === 0) {
       return new Response(JSON.stringify({ error: 'No puzzles provided' }), {
         status: 400,
@@ -51,32 +54,40 @@ export async function POST(request: NextRequest) {
 
               // Validate required fields
               if (!puzzle.title || !puzzle.solution) {
+                console.log(`Skipping puzzle ${i + 1}: Missing title or solution`, puzzle)
                 errors.push(`Skipped row ${i + 1}: Missing title or solution`)
                 errorCount++
                 continue
               }
 
+              const insertData = {
+                title: puzzle.title,
+                solution: puzzle.solution,
+                puzzle_type: puzzle.puzzle_type || 'movie',
+                puzzle_year: puzzle.puzzle_year || new Date().getFullYear().toString(),
+                difficulty: puzzle.difficulty || 'medium',
+                starting_points: puzzle.starting_points || 100,
+                hint_allowance: puzzle.hint_allowance || 3,
+                status: puzzle.status || 'draft',
+              }
+              
+              console.log(`Inserting puzzle ${i + 1}:`, insertData)
+
               // Insert puzzle
               const { data: insertedPuzzle, error: puzzleError } = await (supabase as any)
                 .from('puzzles')
-                .insert({
-                  title: puzzle.title,
-                  solution: puzzle.solution,
-                  puzzle_type: puzzle.puzzle_type || 'movie',
-                  puzzle_year: puzzle.puzzle_year || new Date().getFullYear().toString(),
-                  difficulty: puzzle.difficulty || 'medium',
-                  starting_points: puzzle.starting_points || 100,
-                  hint_allowance: puzzle.hint_allowance || 3,
-                  status: puzzle.status || 'draft',
-                })
+                .insert(insertData)
                 .select()
                 .single()
 
               if (puzzleError) {
-                errors.push(`Error importing "${puzzle.title}": ${puzzleError.message}`)
+                console.error(`Database error for puzzle ${i + 1}:`, puzzleError)
+                errors.push(`Error importing "${puzzle.title}" (${puzzle.puzzle_type}): ${puzzleError.message}`)
                 errorCount++
                 continue
               }
+              
+              console.log(`Successfully inserted puzzle ${i + 1}:`, insertedPuzzle)
 
               // Insert hints if they exist
               const hints: any[] = []

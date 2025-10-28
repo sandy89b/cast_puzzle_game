@@ -41,7 +41,7 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
 
   const normalizeColumnName = (name: string): string => {
     // Normalize column names to handle various formats
-    const normalized = name.toLowerCase().trim().replace(/\s+/g, '_').replace(/[#]/g, '')
+    const normalized = name.toLowerCase().trim().replace(/\s+/g, '_').replace(/[#]/g, '').replace(/\//g, '_')
     return normalized
   }
 
@@ -89,49 +89,58 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
         puzzle[header] = value
       })
 
+      console.log(`CSV Row ${i} raw data:`, puzzle)
+
       // Try multiple column name variations
-      // Get the movie/show name from MOVIE/TV_SHOW column - this is BOTH the title and solution
-      const movieShowName = getFieldValue(puzzle, ['movie/tv_show', 'movie_tv_show', 'solution', 'answer', 'name', 'movie'])
+      // Get the movie/show name from ANSWER column - this is BOTH the title and solution
+      const movieShowName = getFieldValue(puzzle, ['answer', 'movie/tv_show', 'movie_tv_show', 'solution', 'name', 'movie'])
       
-      // Get year/decade value from DECADE/AIRED or YEARS columns (for metadata)
-      const yearValue = getFieldValue(puzzle, ['decade/aired', 'decade_aired', 'years'])
-      
-      // Get the type/category (Movie or TV Show)
-      const puzzleType = getFieldValue(puzzle, ['category', 'puzzle_type', 'type']) || 'Movie'
-      
-      // Get puzzle year as text - store exactly as provided in CSV
-      // Valid formats: "1980" or "1980~1998"
-      let puzzleYear = getFieldValue(puzzle, ['puzzle_year', 'year', 'release_year'])
-      if (!puzzleYear && yearValue) {
-        // Use the yearValue as-is if puzzle_year is not provided
-        puzzleYear = yearValue
+      // Skip rows with empty answer
+      if (!movieShowName) {
+        console.log(`CSV Row ${i}: SKIPPED - No answer/title found`)
+        continue
       }
-      if (!puzzleYear) {
-        puzzleYear = new Date().getFullYear().toString()
+      
+      // Get year/decade value from YEARS column as string
+      // Valid formats: "1980" or "1980~1998" or "1965-1970" or "2022-present"
+      let yearValue = getFieldValue(puzzle, ['years', 'decade_aired', 'decade/aired'])
+      if (!yearValue) {
+        yearValue = new Date().getFullYear().toString()
       }
+      // Handle year ranges and convert to database format (using tilde)
+      // Replace all hyphens with tildes, including "2022-present" -> "2022~present"
+      yearValue = yearValue.replace(/-/g, '~')
+      
+      // Get the type/category (Movie or TV Show) and normalize it
+      const categoryValue = getFieldValue(puzzle, ['category', 'puzzle_type', 'type']) || 'movie'
+      const puzzleType = categoryValue.toLowerCase().replace(/\s+/g, '_')
       
       // Title is the movie/show name itself
       const title = movieShowName
       const solution = movieShowName
       
-      puzzles.push({
+      const parsedPuzzle = {
         title: title,
         solution: solution,
         puzzle_type: puzzleType,
-        puzzle_year: puzzleYear,
+        puzzle_year: yearValue,
         difficulty: getFieldValue(puzzle, ['difficulty', 'level']) || 'medium',
         starting_points: parseInt(getFieldValue(puzzle, ['starting_points', 'points', 'start_points']) || '100'),
         hint_allowance: parseInt(getFieldValue(puzzle, ['hint_allowance', 'hints', 'max_hints']) || '3'),
         status: getFieldValue(puzzle, ['status', 'state']) || 'draft',
-        hint1: getFieldValue(puzzle, ['hint1', 'hint_1', 'hint_1', 'hint1_text']),
+        hint1: getFieldValue(puzzle, ['hint_#1', 'hint1', 'hint_1', 'hint1_text']),
         hint1_cost: parseInt(getFieldValue(puzzle, ['hint1_cost', 'hint_1_cost', 'hint1cost']) || '5'),
-        hint2: getFieldValue(puzzle, ['hint2', 'hint_2', 'hint_2', 'hint2_text']),
+        hint2: getFieldValue(puzzle, ['hint_#2', 'hint2', 'hint_2', 'hint2_text']),
         hint2_cost: parseInt(getFieldValue(puzzle, ['hint2_cost', 'hint_2_cost', 'hint2cost']) || '10'),
-        hint3: getFieldValue(puzzle, ['hint3', 'hint_3', 'hint_3', 'hint3_text']),
+        hint3: getFieldValue(puzzle, ['hint_#3', 'hint3', 'hint_3', 'hint3_text']),
         hint3_cost: parseInt(getFieldValue(puzzle, ['hint3_cost', 'hint_3_cost', 'hint3cost']) || '15'),
-      })
+      }
+      
+      console.log(`CSV Row ${i}: Category="${categoryValue}" -> Type="${puzzleType}", Year="${yearValue}", Title="${title}"`)
+      puzzles.push(parsedPuzzle)
     }
 
+    console.log(`CSV parsed ${puzzles.length} puzzles:`, puzzles)
     return puzzles
   }
 
@@ -173,49 +182,58 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
               puzzle[header] = row[index] !== undefined && row[index] !== null ? String(row[index]).trim() : ''
             })
             
+            console.log(`Excel Row ${i} raw data:`, puzzle)
+            
             // Try multiple column name variations
-            // Get the movie/show name from MOVIE/TV_SHOW column - this is BOTH the title and solution
-            const movieShowName = getFieldValue(puzzle, ['movie/tv_show', 'movie_tv_show', 'solution', 'answer', 'name', 'movie'])
+            // Get the movie/show name from ANSWER column - this is BOTH the title and solution
+            const movieShowName = getFieldValue(puzzle, ['answer', 'movie/tv_show', 'movie_tv_show', 'solution', 'name', 'movie'])
             
-            // Get year/decade value from DECADE/AIRED or YEARS columns (for metadata)
-            const yearValue = getFieldValue(puzzle, ['decade/aired', 'decade_aired', 'years'])
-            
-            // Get the type/category (Movie or TV Show)
-            const puzzleType = getFieldValue(puzzle, ['category', 'puzzle_type', 'type']) || 'Movie'
-            
-            // Get puzzle year as text - store exactly as provided in Excel
-            // Valid formats: "1980" or "1980~1998"
-            let puzzleYear = getFieldValue(puzzle, ['puzzle_year', 'year', 'release_year'])
-            if (!puzzleYear && yearValue) {
-              // Use the yearValue as-is if puzzle_year is not provided
-              puzzleYear = yearValue
+            // Skip rows with empty answer
+            if (!movieShowName) {
+              console.log(`Excel Row ${i}: SKIPPED - No answer/title found`)
+              continue
             }
-            if (!puzzleYear) {
-              puzzleYear = new Date().getFullYear().toString()
+            
+            // Get year/decade value from YEARS column as string
+            // Valid formats: "1980" or "1980~1998" or "1965-1970" or "2022-present"
+            let yearValue = getFieldValue(puzzle, ['years', 'decade_aired', 'decade/aired'])
+            if (!yearValue) {
+              yearValue = new Date().getFullYear().toString()
             }
+            // Handle year ranges and convert to database format (using tilde)
+            // Replace all hyphens with tildes, including "2022-present" -> "2022~present"
+            yearValue = yearValue.replace(/-/g, '~')
+            
+            // Get the type/category (Movie or TV Show) and normalize it
+            const categoryValue = getFieldValue(puzzle, ['category', 'puzzle_type', 'type']) || 'movie'
+            const puzzleType = categoryValue.toLowerCase().replace(/\s+/g, '_')
             
             // Title is the movie/show name itself
             const title = movieShowName
             const solution = movieShowName
             
-            puzzles.push({
+            const parsedPuzzle = {
               title: title,
               solution: solution,
               puzzle_type: puzzleType,
-              puzzle_year: puzzleYear,
+              puzzle_year: yearValue,
               difficulty: getFieldValue(puzzle, ['difficulty', 'level']) || 'medium',
               starting_points: parseInt(getFieldValue(puzzle, ['starting_points', 'points', 'start_points']) || '100'),
               hint_allowance: parseInt(getFieldValue(puzzle, ['hint_allowance', 'hints', 'max_hints']) || '3'),
               status: getFieldValue(puzzle, ['status', 'state']) || 'draft',
-              hint1: getFieldValue(puzzle, ['hint1', 'hint_1', 'hint_1', 'hint1_text']),
+              hint1: getFieldValue(puzzle, ['hint_#1', 'hint1', 'hint_1', 'hint1_text']),
               hint1_cost: parseInt(getFieldValue(puzzle, ['hint1_cost', 'hint_1_cost', 'hint1cost']) || '5'),
-              hint2: getFieldValue(puzzle, ['hint2', 'hint_2', 'hint_2', 'hint2_text']),
+              hint2: getFieldValue(puzzle, ['hint_#2', 'hint2', 'hint_2', 'hint2_text']),
               hint2_cost: parseInt(getFieldValue(puzzle, ['hint2_cost', 'hint_2_cost', 'hint2cost']) || '10'),
-              hint3: getFieldValue(puzzle, ['hint3', 'hint_3', 'hint_3', 'hint3_text']),
+              hint3: getFieldValue(puzzle, ['hint_#3', 'hint3', 'hint_3', 'hint3_text']),
               hint3_cost: parseInt(getFieldValue(puzzle, ['hint3_cost', 'hint_3_cost', 'hint3cost']) || '15'),
-            })
+            }
+            
+            console.log(`Excel Row ${i}: Category="${categoryValue}" -> Type="${puzzleType}", Year="${yearValue}", Title="${title}"`)
+            puzzles.push(parsedPuzzle)
           }
           
+          console.log(`Excel parsed ${puzzles.length} puzzles:`, puzzles)
           resolve(puzzles)
         } catch (err: any) {
           reject(err)
@@ -272,6 +290,9 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
     })
 
     try {
+      console.log(`=== IMPORTING ${previewData.length} PUZZLES ===`)
+      console.log('Puzzles to import:', previewData)
+      
       // Use the streaming API endpoint
       const response = await fetch('/api/admin/puzzles/import-stream', {
         method: 'POST',
@@ -352,10 +373,11 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
 
   const downloadTemplate = (format: 'csv' | 'xlsx') => {
     if (format === 'csv') {
-      const template = `title,solution,puzzle_type,puzzle_year,difficulty,starting_points,hint_allowance,status,hint1,hint1_cost,hint2,hint2_cost,hint3,hint3_cost
-"The Shawshank Redemption","The Shawshank Redemption",movie,"1994",medium,100,3,draft,"Tim Robbins",5,"Morgan Freeman",10,"Directed by Frank Darabont",15
-"Breaking Bad","Breaking Bad",tv_show,"2008~2013",hard,125,3,draft,"Bryan Cranston",5,"Aaron Paul",10,"Created by Vince Gilligan",15
-"Back to the Future","Back to the Future",movie,"1985",medium,100,3,draft,"Michael J. Fox",5,"Christopher Lloyd",10,"Directed by Robert Zemeckis",15`
+      const template = `YEARS,CATEGORY,ANSWER,HINT #1,HINT #2,HINT #3
+"1965-1970","TV Show","I DREAM OF JEANNIE","Bill Daily","Larry Hagman","Barbara Eden"
+"1980","Movie","THE SHINING","Danny Lloyd","Shelley Duvall","Jack Nicholson"
+"1990","Movie","EDWARD SCISSORHANDS","Anthony Michael Hall","Winona Ryder","Johnny Depp"
+"2022-present","TV Show","ABBOTT ELEMENTARY","Tyler James Williams","Quinta Brunson","Janelle James"`
 
       const blob = new Blob([template], { type: 'text/csv' })
       const url = window.URL.createObjectURL(blob)
@@ -367,11 +389,12 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
     } else {
       // Create Excel template
       const data = [
-        ['title', 'solution', 'puzzle_type', 'puzzle_year', 'difficulty', 'starting_points', 'hint_allowance', 'status', 'hint1', 'hint1_cost', 'hint2', 'hint2_cost', 'hint3', 'hint3_cost'],
-        ['The Shawshank Redemption', 'The Shawshank Redemption', 'movie', '1994', 'medium', 100, 3, 'draft', 'Tim Robbins', 5, 'Morgan Freeman', 10, 'Directed by Frank Darabont', 15],
-        ['Breaking Bad', 'Breaking Bad', 'tv_show', '2008~2013', 'hard', 125, 3, 'draft', 'Bryan Cranston', 5, 'Aaron Paul', 10, 'Created by Vince Gilligan', 15],
-        ['Inception', 'Inception', 'movie', '2010', 'hard', 120, 3, 'live', 'Leonardo DiCaprio', 5, 'Directed by Christopher Nolan', 10, 'Dream within a dream', 15],
-        ['Friends', 'Friends', 'tv_show', '1994~2004', 'medium', 100, 3, 'draft', 'Jennifer Aniston', 5, 'Courteney Cox', 10, 'Matthew Perry', 15],
+        ['YEARS', 'CATEGORY', 'ANSWER', 'HINT #1', 'HINT #2', 'HINT #3'],
+        ['1965-1970', 'TV Show', 'I DREAM OF JEANNIE', 'Bill Daily', 'Larry Hagman', 'Barbara Eden'],
+        ['1980', 'Movie', 'THE SHINING', 'Danny Lloyd', 'Shelley Duvall', 'Jack Nicholson'],
+        ['1990', 'Movie', 'EDWARD SCISSORHANDS', 'Anthony Michael Hall', 'Winona Ryder', 'Johnny Depp'],
+        ['2014-2019', 'TV Show', 'BROAD CITY', 'Bob Balaban', 'Hannibal Buress', 'Abbi Jacobson'],
+        ['2022-present', 'TV Show', 'ABBOTT ELEMENTARY', 'Tyler James Williams', 'Quinta Brunson', 'Janelle James'],
       ]
       
       const worksheet = XLSX.utils.aoa_to_sheet(data)
@@ -416,16 +439,14 @@ export default function ImportPuzzlesModal({ isOpen, onClose, onSuccess }: Impor
               Your CSV or Excel file should include the following columns:
             </p>
             <ul className="text-gray-700 text-sm space-y-1.5 list-disc list-inside">
-              <li><strong className="text-gray-800">title</strong> (required): The display title of the puzzle</li>
-              <li><strong className="text-gray-800">solution</strong> (required): The actual answer</li>
-              <li><strong className="text-gray-800">puzzle_type</strong> (optional): movie or tv_show (default: movie)</li>
-              <li><strong className="text-gray-800">puzzle_year</strong> (optional): Year or year range - stored exactly as provided. Valid formats: "1980" (single year) or "1980~1998" (year range with ~). Default: current year</li>
-              <li><strong className="text-gray-800">difficulty</strong> (optional): easy, medium, or hard</li>
+              <li><strong className="text-gray-800">ANSWER</strong> (required): The movie/show title - used as both title and solution</li>
+              <li><strong className="text-gray-800">CATEGORY</strong> (optional): Movie or TV Show (default: movie)</li>
+              <li><strong className="text-gray-800">YEARS</strong> (optional): Year or year range. Valid formats: "1980" (single year), "1965-1970" (year range), or "2022-present" (ongoing shows). Hyphens are automatically converted to tildes. Default: current year</li>
+              <li><strong className="text-gray-800">HINT #1, HINT #2, HINT #3</strong> (optional): Actor names or other hints</li>
+              <li><strong className="text-gray-800">difficulty</strong> (optional): easy, medium, or hard (default: medium)</li>
               <li><strong className="text-gray-800">starting_points</strong> (optional): Starting points (default: 100)</li>
               <li><strong className="text-gray-800">hint_allowance</strong> (optional): Number of hints (default: 3)</li>
               <li><strong className="text-gray-800">status</strong> (optional): draft, scheduled, live, or archived (default: draft)</li>
-              <li><strong className="text-gray-800">hint1, hint2, hint3</strong> (optional): Hint text</li>
-              <li><strong className="text-gray-800">hint1_cost, hint2_cost, hint3_cost</strong> (optional): Cost for each hint</li>
             </ul>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <button
