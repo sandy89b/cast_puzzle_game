@@ -20,6 +20,7 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
     title: puzzle.title || '',
     solution: puzzle.solution || '',
     puzzle_type: puzzle.puzzle_type || 'Movie',
+    puzzle_year: puzzle.puzzle_year || new Date().getFullYear().toString(),
     difficulty: puzzle.difficulty || 'Standard',
     starting_points: puzzle.starting_points || 100,
     hint_allowance: puzzle.hint_allowance || 3,
@@ -51,6 +52,7 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
           title: formData.title,
           solution: formData.solution,
           puzzle_type: formData.puzzle_type,
+          puzzle_year: formData.puzzle_year,
           difficulty: formData.difficulty,
           starting_points: parseInt(formData.starting_points.toString()),
           hint_allowance: parseInt(formData.hint_allowance.toString()),
@@ -132,6 +134,22 @@ export default function PuzzleEditForm({ puzzle }: { puzzle: any }) {
               <option value="TV Show">TV Show</option>
               <option value="Classic Film">Classic Film</option>
             </select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">
+              Year <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              name="puzzle_year"
+              value={formData.puzzle_year}
+              onChange={handleChange}
+              required
+              placeholder="e.g., 1985 or 1990s or 2020-2024"
+              className="w-full px-4 py-3 bg-white border-2 border-gray-300 hover:border-gray-400 focus:border-green-600 rounded-xl text-gray-800 placeholder-gray-400 focus:outline-none transition-colors"
+            />
+            <p className="text-xs text-gray-500 mt-1">Can be a year (1985), decade (1990s), or range (2020-2024)</p>
           </div>
 
           <div>

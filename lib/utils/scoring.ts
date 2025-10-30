@@ -61,8 +61,12 @@ export class ScoreCalculator {
   }
 
   private calculateWrongGuessPenalty(tier: string, wrongGuessCount: number): number {
-    // Each wrong guess deducts 5 points (regardless of tier)
-    return wrongGuessCount * 5
+    // First wrong guess: -5 points
+    // Second wrong guess: -15 points
+    if (wrongGuessCount === 0) return 0
+    if (wrongGuessCount === 1) return 5
+    if (wrongGuessCount >= 2) return 5 + 15 // Total: 20 points for 2 wrong guesses
+    return 0
   }
 
   private calculateSpeedBonus(

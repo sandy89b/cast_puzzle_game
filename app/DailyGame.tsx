@@ -36,6 +36,8 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
   } | null>(null)
   const [startTime, setStartTime] = useState<Date | null>(null)
   const [gameStarted, setGameStarted] = useState(false)
+  const [elapsedSeconds, setElapsedSeconds] = useState(0)
+  const [firstGuessNoHints, setFirstGuessNoHints] = useState(true)
 
   const maxAttempts = 2
 
@@ -52,7 +54,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
     if (puzzle) {
       // Initialize game state but don't start automatically
       const tier = profile?.subscription_tier || 'free'
-      const startingPoints = tier === 'plus' ? 125 : 100
+      const startingPoints = tier === 'plus' ? 75 : 50
       setPoints(startingPoints)
       setRows(Array.from({ length: maxAttempts }, () => createEmptyRow()))
       setAttemptIndex(0)
@@ -61,8 +63,24 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
       setStatusMessage(null)
       setSolved(false)
       setGameStarted(false)
+      setElapsedSeconds(0)
+      setFirstGuessNoHints(true)
     }
   }, [puzzle])
+
+  // Timer effect
+  useEffect(() => {
+    if (!gameStarted || solved || attemptIndex >= maxAttempts) return
+    
+    const interval = setInterval(() => {
+      if (startTime) {
+        const elapsed = Math.floor((Date.now() - startTime.getTime()) / 1000)
+        setElapsedSeconds(elapsed)
+      }
+    }, 1000)
+    
+    return () => clearInterval(interval)
+  }, [gameStarted, startTime, solved, attemptIndex, maxAttempts])
 
   const createEmptyRow = () => {
     return boardTemplate.map((slot) => {
@@ -195,7 +213,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
         // Complete the game
         if (startTime) {
           const elapsed = Math.floor((Date.now() - startTime.getTime()) / 1000)
-          const correctOnFirstGuess = attemptIndex === 0
+          const correctOnFirstGuess = attemptIndex === 0 && firstGuessNoHints
           
           // Save completion data for sharing
           setCompletionData({
@@ -208,7 +226,7 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ 
-              elapsed_seconds: elapsed,
+              elapsed_seconds: elapsedSeconds, // Use the tracked elapsed seconds
               correct_on_first_guess: correctOnFirstGuess
             }),
           })
@@ -277,6 +295,11 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
         setPoints(points - hintCost)
         setHintsUnlocked(data.hints_unlocked)
         setStatusMessage({ type: 'success', text: `${hint.label || `Hint ${hint.sequence}`} unlocked. (-${hintCost} points)` })
+        
+        // Track that hints were used before first guess
+        if (attemptIndex === 0) {
+          setFirstGuessNoHints(false)
+        }
       } else {
         setStatusMessage({ type: 'error', text: data.error || 'Failed to unlock hint.' })
       }
@@ -540,19 +563,29 @@ export default function DailyGame({ puzzle, profile, leaderboard, isAuthenticate
                   // Game Board Section
                   <>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-widest font-semibold">
-                      <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-700 text-green-800 text-xs">
-                        <span className="text-green-700">📝</span> <span className="hidden sm:inline">Attempt {attemptIndex + 1} / {maxAttempts}</span><span className="sm:hidden">{attemptIndex + 1}/{maxAttempts}</span>
-                      </span>
-                      {solved && (
-                        <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-green-100 border-2 border-green-700 text-green-800 text-xs">
-                          <span>✓</span> Solved
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-green-50 border-2 border-green-700 text-green-800 text-xs">
+                          <span className="text-green-700">📝</span> <span className="hidden sm:inline">Attempt {attemptIndex + 1} / {maxAttempts}</span><span className="sm:hidden">{attemptIndex + 1}/{maxAttempts}</span>
                         </span>
-                      )}
-                      {!solved && attemptIndex >= maxAttempts - 1 && (
-                        <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-rose-50 border-2 border-rose-400 text-rose-700 animate-pulse text-xs">
-                          <span>⚠️</span> <span className="hidden sm:inline">Final Attempt</span><span className="sm:hidden">Final</span>
-                        </span>
-                      )}
+                        {!solved && attemptIndex < maxAttempts && (
+                          <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-blue-50 border-2 border-blue-600 text-blue-800 text-xs">
+                            <span className="text-blue-600">⏱️</span> 
+                            <span className="font-mono">{Math.floor(elapsedSeconds / 60)}:{(elapsedSeconds % 60).toString().padStart(2, '0')}</span>
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {solved && (
+                          <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-green-100 border-2 border-green-700 text-green-800 text-xs">
+                            <span>✓</span> Solved
+                          </span>
+                        )}
+                        {!solved && attemptIndex >= maxAttempts - 1 && (
+                          <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-rose-50 border-2 border-rose-400 text-rose-700 animate-pulse text-xs">
+                            <span>⚠️</span> <span className="hidden sm:inline">Final Attempt</span><span className="sm:hidden">Final</span>
+                          </span>
+                        )}
+                      </div>
                     </div>
                     
                     {/* Puzzle Category */}

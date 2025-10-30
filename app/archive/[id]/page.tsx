@@ -7,7 +7,8 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import GameBoard from '@/components/GameBoard'
 import HintList from '@/components/HintList'
-import { buildBoardTemplate, evaluateGuess } from '@/lib/utils/game'
+import { buildBoardTemplate, evaluateGuess, isGuessCorrect } from '@/lib/utils/game'
+import { getDifficultyIcon, getDifficultyColor } from '@/lib/utils/difficulty'
 import type { BoardSlot } from '@/types/game'
 
 import type { PuzzleHint } from '@/types/game'
@@ -100,12 +101,13 @@ export default function ArchivePuzzlePage() {
       return
     }
 
+    // Use the proper isGuessCorrect function that normalizes both strings
+    const win = isGuessCorrect(guess, puzzle.solution)
+    
     const evaluation = evaluateGuess(guess, puzzle.solution)
     const newRows = [...rows]
     newRows[attemptIndex] = evaluation
     setRows(newRows)
-
-    const win = evaluation.every(slot => slot.state === 'correct' || slot.state === 'space')
     
     if (win) {
       setSolved(true)
@@ -200,8 +202,18 @@ export default function ArchivePuzzlePage() {
                 <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-green-800 via-green-700 to-green-800 bg-clip-text text-transparent leading-tight break-words">
                   Archive #{puzzle.puzzle_number} 
                 </h1>
-                <p className="text-green-700 text-xs sm:text-sm mt-1 sm:mt-2">
-                  <span className="inline-block">🗂️ Practice Mode</span> <span className="hidden sm:inline">-</span> <span className="inline-block">{puzzle.archive_type} • {puzzle.puzzle_type === 'tv_show' ? 'TV Show' : 'Movie'}</span>
+                <p className="text-green-700 text-xs sm:text-sm mt-1 sm:mt-2 flex flex-wrap items-center gap-1 justify-center sm:justify-start">
+                  <span className="inline-block">🗂️ Practice Mode</span> 
+                  <span className="hidden sm:inline">-</span> 
+                  <span className="inline-block">{puzzle.archive_type} • {puzzle.puzzle_type === 'tv_show' ? 'TV Show' : 'Movie'}</span>
+                  {puzzle.difficulty && (
+                    <>
+                      <span className="hidden sm:inline">•</span>
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold border ${getDifficultyColor(puzzle.difficulty)}`}>
+                        {getDifficultyIcon(puzzle.difficulty)} {puzzle.difficulty}
+                      </span>
+                    </>
+                  )}
                 </p>
               </div>
             </div>

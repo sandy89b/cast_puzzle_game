@@ -10,7 +10,7 @@ interface ScoreSummaryProps {
 }
 
 export default function ScoreSummary({ points, streak, puzzle, subscriptionTier = 'free' }: ScoreSummaryProps) {
-  const startingPoints = subscriptionTier === 'plus' ? 125 : 100
+  const startingPoints = subscriptionTier === 'plus' ? 75 : 50
 
   return (
     <div className="relative overflow-hidden bg-white border-2 border-green-700 rounded-2xl sm:rounded-3xl p-4 sm:p-6 backdrop-blur-sm shadow-lg shadow-green-800/20">

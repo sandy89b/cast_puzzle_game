@@ -16,6 +16,7 @@ export async function POST(request: NextRequest) {
         title: puzzleData.title,
         solution: puzzleData.solution,
         puzzle_type: puzzleData.puzzle_type,
+        puzzle_year: puzzleData.puzzle_year,
         difficulty: puzzleData.difficulty || 'Standard',
         starting_points: puzzleData.starting_points || 100,
         hint_allowance: puzzleData.hint_allowance || 3,

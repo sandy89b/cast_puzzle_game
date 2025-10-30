@@ -19,45 +19,47 @@ const tileClasses = {
 
 export default function GameBoard({ rows }: GameBoardProps) {
   return (
-    <div className="flex flex-col gap-1.5 sm:gap-2 md:gap-3 py-3 sm:py-4 overflow-x-auto">
+    <div className="flex flex-col gap-1.5 sm:gap-2 md:gap-3 py-3 sm:py-4 w-full">
       {rows.map((row, rowIndex) => (
         <motion.div
           key={rowIndex}
-          className="flex justify-center gap-0.5 sm:gap-1 md:gap-1.5 min-w-min mx-auto"
+          className="flex justify-center gap-0.5 sm:gap-1 md:gap-1.5 mx-auto w-full overflow-x-auto px-1"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: rowIndex * 0.1, ease: 'easeOut' }}
         >
-          {row.map((tile, tileIndex) => {
-            if (tile.state === 'space') {
-              return <div key={`space-${tileIndex}`} className="w-1.5 sm:w-2 md:w-3" />
-            }
+          <div className="flex gap-0.5 sm:gap-1 md:gap-1.5 mx-auto">
+            {row.map((tile, tileIndex) => {
+              if (tile.state === 'space') {
+                return <div key={`space-${tileIndex}`} className="w-1.5 sm:w-2 md:w-3 flex-shrink-0" />
+              }
 
-            return (
-              <motion.div
-                key={`tile-${tileIndex}`}
-                className={`grid h-9 w-6 sm:h-12 sm:w-9 md:h-14 md:w-11 place-items-center rounded-md sm:rounded-lg md:rounded-xl text-sm sm:text-base md:text-lg font-bold uppercase tracking-wider ${tileClasses[tile.state as keyof typeof tileClasses] || tileClasses.empty}`}
-                initial={{ scale: 0.8, opacity: 0, rotateY: -90 }}
-                animate={{
-                  scale: 1,
-                  opacity: 1,
-                  rotateY: 0,
-                }}
-                whileHover={{
-                  scale: 1.08,
-                  y: -3,
-                  transition: { duration: 0.2 }
-                }}
-                transition={{ 
-                  duration: 0.4, 
-                  delay: rowIndex * 0.1 + tileIndex * 0.04, 
-                  ease: [0.34, 1.56, 0.64, 1]
-                }}
-              >
-                {tile.char}
-              </motion.div>
-            )
-          })}
+              return (
+                <motion.div
+                  key={`tile-${tileIndex}`}
+                  className={`grid h-8 w-5 sm:h-12 sm:w-9 md:h-14 md:w-11 flex-shrink-0 place-items-center rounded-md sm:rounded-lg md:rounded-xl text-xs sm:text-base md:text-lg font-bold uppercase tracking-wider ${tileClasses[tile.state as keyof typeof tileClasses] || tileClasses.empty}`}
+                  initial={{ scale: 0.8, opacity: 0, rotateY: -90 }}
+                  animate={{
+                    scale: 1,
+                    opacity: 1,
+                    rotateY: 0,
+                  }}
+                  whileHover={{
+                    scale: 1.08,
+                    y: -3,
+                    transition: { duration: 0.2 }
+                  }}
+                  transition={{ 
+                    duration: 0.4, 
+                    delay: rowIndex * 0.1 + tileIndex * 0.04, 
+                    ease: [0.34, 1.56, 0.64, 1]
+                  }}
+                >
+                  {tile.char}
+                </motion.div>
+              )
+            })}
+          </div>
         </motion.div>
       ))}
     </div>
